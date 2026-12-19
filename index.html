@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الريادة الاجتماعية</title>
+<meta name="claude:search" content="لوحة عربية لمدير المشروع عن حسابات مبادرات الريادة الاجتماعية على السوشيال ميديا: نظرة مجمعة بفلاتر ومؤشرات، بطاقات المنتجات وتقرير كل منتج، متجر سلة، النشرات البريدية، وخطة الدمج مع مقترح المساقات الخمسة. خلفية رمادية فاتحة وبطاقات بيضاء ولون أخضر مزرق.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f4f6f8; --card:#ffffff; --soft:#f3f5f7; --soft2:#eef1f4;
+  --ink:#0f172a; --ink2:#334155; --muted:#64748b; --faint:#94a3b8; --line:#e8ebef;
+  --brand:#0f766e; --brand2:#0b5f58; --brandsoft:#e3f3ef;
+  --ok:#15803d; --oksoft:#e8f7ee; --warn:#c2410c; --warnsoft:#fff3e6; --amber:#b45309; --bad:#be123c; --badsoft:#fdecef; --blue:#0369a1; --bluesoft:#e7f3fb;
+  --shadow:0 1px 2px rgba(15,23,42,.04),0 4px 14px rgba(15,23,42,.05);
+  --r:16px;
+}
+body.dark{
+  color-scheme:dark;
+  --bg:#0d1117; --card:#161b22; --soft:#1c222b; --soft2:#222a34;
+  --ink:#e6edf3; --ink2:#c9d1d9; --muted:#8b949e; --faint:#6e7681; --line:#2a313b;
+  --brandsoft:#0f2e2b; --oksoft:#0f2a1a; --warnsoft:#2e1f0f; --badsoft:#2e1218; --bluesoft:#0f2333;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;font-size:15px;line-height:1.7}
+.n{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* header */
+header.top{position:sticky;top:0;z-index:30;background:var(--card);border-bottom:1px solid var(--line)}
+.brandrow{display:flex;align-items:center;gap:12px;padding:14px 0 8px}
+.mark{width:44px;height:44px;border-radius:12px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:700;font-size:21px;flex:none}
+.brandrow h1{margin:0;font-size:19px;font-weight:700;line-height:1.3}
+.brandrow .sub{color:var(--muted);font-size:12.5px}
+.tools{margin-inline-start:auto;display:flex;gap:8px;align-items:center}
+.search{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:0 12px;height:40px;background:var(--card);min-width:240px}
+.search:focus-within{border-color:var(--brand)}
+.search input{border:0;outline:0;font-size:14px;width:100%;background:transparent}
+.ib{height:40px;width:40px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;display:grid;place-items:center;font-size:15px;color:var(--ink2)}
+.ib:hover{border-color:var(--brand)}
+nav.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;padding:6px 0 10px}
+nav.tabs button{border:0;background:transparent;padding:8px 16px;cursor:pointer;color:var(--ink2);font-weight:500;font-size:14.5px;border-radius:12px;white-space:nowrap}
+nav.tabs button .c{display:inline-block;background:var(--brandsoft);color:var(--brand2);border-radius:20px;font-size:11.5px;padding:0 8px;margin-inline-start:6px;font-weight:600}
+nav.tabs button[aria-selected="true"]{background:var(--soft);color:var(--brand);font-weight:600}
+@media (max-width:700px){.brandrow{flex-wrap:wrap}.tools{width:100%}.search{flex:1;min-width:0}}
+
+main{padding:20px 0 70px}
+section.tab{display:none}
+section.tab.on{display:block}
+.card{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.mt{margin-top:16px}
+@media (max-width:980px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.g2,.g3,.g4{grid-template-columns:1fr}}
+
+/* filters */
+.filters{display:flex;flex-direction:column;gap:12px}
+.frow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.frow .fl{color:var(--muted);font-size:14px;min-width:52px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 16px;cursor:pointer;font-size:14px;color:var(--ink2)}
+.chip:hover{border-color:var(--brand)}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+.sel{border:0;background:var(--soft);border-radius:12px;padding:7px 12px;font-size:14px;min-width:150px;cursor:pointer}
+.reset{border:0;background:var(--badsoft);color:var(--bad);border-radius:12px;padding:6px 14px;cursor:pointer;font-size:13.5px;font-weight:600}
+.count{display:inline-block;background:var(--soft);border-radius:10px;padding:2px 10px;font-size:13px;color:var(--ink2)}
+
+/* kpis */
+.kpi{position:relative}
+.kpi .ic{position:absolute;inset-inline-end:18px;top:18px;width:34px;height:34px;border-radius:10px;background:var(--brandsoft);color:var(--brand);display:grid;place-items:center;font-size:15px}
+.kpi .lab{color:var(--muted);font-size:14px}
+.kpi .val{font-size:32px;font-weight:700;line-height:1.25;margin:8px 0 6px}
+.kpi .val small{font-size:15px;font-weight:500;color:var(--ink2);margin-inline-start:4px}
+.kpi .meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;border-radius:8px;padding:1px 9px;font-size:12.5px;font-weight:600;line-height:22px;white-space:nowrap}
+.p-ok{background:var(--oksoft);color:var(--ok)} .p-warn{background:var(--warnsoft);color:var(--warn)} .p-bad{background:var(--badsoft);color:var(--bad)} .p-mute{background:var(--soft);color:var(--muted)} .p-brand{background:var(--brandsoft);color:var(--brand2)} .p-blue{background:var(--bluesoft);color:var(--blue)}
+body.dark .p-brand{color:#5eead4} body.dark .p-ok{color:#4ade80}
+
+.ct{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ct h3{margin:0;font-size:17px;font-weight:700}
+.ct .hint{font-size:12.5px;color:var(--faint)}
+
+/* bars */
+.bars{display:flex;flex-direction:column;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(90px,140px) 1fr 54px 82px;align-items:center;gap:10px;font-size:14px}
+.bar.click{cursor:pointer;border-radius:8px}
+.bar.click:hover .nm{color:var(--brand)}
+.bar .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:7px}
+.bar .tr{height:12px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar .fl{height:100%;border-radius:8px;min-width:4px}
+.bar .vv{font-weight:600;text-align:left}
+.bar .pc{color:var(--muted);font-size:12.5px;text-align:left}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;display:inline-block}
+@media (max-width:640px){.bar{grid-template-columns:96px 1fr 44px 70px;font-size:13px}}
+
+/* donut */
+.donutbox{display:flex;flex-direction:column;align-items:center;gap:14px}
+.donut{position:relative;width:210px;height:210px}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut .ctr{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.donut .ctr b{display:block;font-size:30px;line-height:1.1}
+.donut .ctr span{font-size:12.5px;color:var(--muted)}
+.legend{width:100%;display:flex;flex-direction:column;gap:9px}
+.legend .li{display:grid;grid-template-columns:auto 1fr auto auto;gap:10px;align-items:center;font-size:14px;cursor:pointer;padding:2px 4px;border-radius:8px}
+.legend .li:hover{background:var(--soft)}
+.legend .li .sq{width:11px;height:11px;border-radius:3px}
+.legend .li .v{font-weight:600}
+.legend .li .p{color:var(--muted);font-size:12.5px;min-width:44px;text-align:left}
+
+/* summary */
+.sumhead{font-weight:700;font-size:15px;margin:12px 0 6px}
+.sumhead.ok{color:var(--ok)} .sumhead.bad{color:var(--bad)} .sumhead.br{color:var(--brand)}
+.sl{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink2);padding:4px 0}
+.sl i{font-style:normal;flex:none;width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.sl i.ok{background:var(--oksoft);color:var(--ok)} .sl i.bad{background:var(--badsoft);color:var(--bad)} .sl i.br{background:var(--brandsoft);color:var(--brand)}
+
+/* matrix */
+.mx{overflow-x:auto}
+.mx table{border-collapse:separate;border-spacing:0 6px;width:100%;min-width:860px;font-size:13.5px}
+.mx th{color:var(--muted);font-weight:500;font-size:12.5px;text-align:center;padding:4px 6px;white-space:nowrap}
+.mx th:first-child{text-align:right}
+.mx td{text-align:center;padding:0 4px}
+.mx td:first-child{text-align:right;white-space:nowrap;padding-inline-end:14px}
+.mx tr.r{cursor:pointer}
+.mx tr.r:hover td:first-child{color:var(--brand)}
+.mx .cell{display:inline-block;min-width:58px;border-radius:8px;padding:5px 6px;font-weight:600;font-size:12.5px}
+.mx .nil{color:var(--faint)}
+
+/* product cards */
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+@media (max-width:760px){.pgrid{grid-template-columns:1fr}}
+.pc-card{display:flex;flex-direction:column;gap:6px}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.pc-top h4{margin:0;font-size:18px;font-weight:700;display:flex;align-items:center;gap:8px}
+.pc-desc{color:var(--muted);font-size:13.5px;margin-top:-2px}
+.pc-mid{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:6px}
+.pc-total{font-size:30px;font-weight:700;line-height:1.1}
+.pc-acc{color:var(--muted);font-size:13px}
+.stack{display:flex;height:9px;border-radius:6px;overflow:hidden;background:var(--soft);margin:8px 0 4px;direction:ltr}
+.stack div{height:100%}
+.pchips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-start}
+.pchip{background:var(--soft);border-radius:8px;padding:2px 9px;font-size:12.5px;display:inline-flex;align-items:center;gap:6px}
+.pchip b{font-weight:600}
+.star{font-size:13.5px;color:var(--ink2);margin-top:4px}
+.pc-foot{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;margin-top:8px}
+.link{background:none;border:0;color:var(--brand);font-weight:600;cursor:pointer;font-size:14px;padding:0}
+
+/* detail */
+.dnav{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.dnav .btn{border:0;background:var(--soft);border-radius:12px;padding:8px 14px;cursor:pointer;font-weight:600;font-size:14px}
+.dnav .btn:hover{color:var(--brand)}
+.dnav select{border:0;background:var(--soft);border-radius:12px;padding:8px 12px;min-width:200px}
+.dh h2{margin:0;font-size:30px;font-weight:700}
+.dh .pills{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.tile{background:var(--soft);border-radius:12px;padding:12px 14px}
+.tile .tl{font-size:12.5px;color:var(--muted)}
+.tile .tv{font-size:22px;font-weight:700;margin-top:2px}
+.tile .ts{font-size:12px;color:var(--muted)}
+.insight{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14.5px;box-shadow:var(--shadow)}
+.insight .s{color:#f59e0b;flex:none}
+.platcard{border-top:4px solid var(--pc)}
+
+/* salla */
+.seg{display:inline-flex;background:var(--soft);border-radius:12px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:9px;padding:5px 14px;cursor:pointer;font-size:13.5px;color:var(--ink2)}
+.seg button.on{background:var(--card);color:var(--brand);font-weight:600;box-shadow:var(--shadow)}
+.cols{display:flex;align-items:flex-end;gap:8px;height:190px;padding-top:22px;direction:rtl}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:0}
+.col .cb{width:62%;max-width:34px;border-radius:7px 7px 3px 3px}
+.col .cv{font-size:11px;font-weight:600;color:var(--ink2)}
+.col .cl{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.funnel{display:flex;flex-direction:column;gap:12px}
+.fr{display:grid;grid-template-columns:110px 1fr 56px;gap:10px;align-items:center;font-size:14px}
+.fr .ftr{height:30px;background:var(--soft);border-radius:9px;overflow:hidden;display:flex;justify-content:flex-start}
+.fr .ff{height:100%;border-radius:9px;color:#fff;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:flex-start;padding:0 10px;min-width:52px}
+.fr .fp{text-align:left;font-weight:600}
+.srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:560px){.srcs{grid-template-columns:1fr}}
+
+/* newsletters */
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:var(--r);padding:16px 20px;color:#92400e}
+body.dark .warnbox{background:#2a2110;border-color:#5c4513;color:#fcd34d}
+.warnbox b{display:block;margin-bottom:6px}
+.warnbox div{font-size:14px;padding:2px 0}
+.warnbox .r{color:var(--bad)}
+.nl{border-top:4px solid var(--nc)}
+.nl h3{margin:0;font-size:18px}
+.nl .aud{color:var(--muted);font-size:13.5px}
+.subh{font-size:14px;color:var(--muted);margin:14px 0 10px}
+.linechart svg{width:100%;height:auto;display:block}
+.lgd{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-size:13.5px;margin-top:6px}
+.lgd span{display:inline-flex;align-items:center;gap:6px}
+
+/* merge */
+.umb{border-top:4px solid var(--uc)}
+.umb .uh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:12px}
+.umb .uh h3{margin:0;font-size:18px}
+.umb .uh .us{color:var(--muted);font-size:13.5px}
+.umb .uh .ut{font-size:26px;font-weight:700;color:var(--uc);line-height:1.1;text-align:left}
+.umb .uh .uc2{font-size:12.5px;color:var(--muted);text-align:left}
+.mem{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.mem .mn{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mem .ma{font-size:13px;color:var(--muted);margin-top:2px}
+.mem .mv{font-weight:700;font-size:16px;flex:none}
+.bio{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.bio:last-child{border-bottom:0}
+.bio .bn{font-weight:700;min-width:110px;display:flex;align-items:center;gap:8px}
+.ol{margin:0;padding-inline-start:20px}
+.ol li{padding:3px 0;font-size:14.5px;color:var(--ink2)}
+.mix{display:flex;height:34px;border-radius:10px;overflow:hidden;color:#fff;font-size:13px;font-weight:600}
+.mix div{display:grid;place-items:center}
+.plt{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.plt:last-child{border-bottom:0}
+.plt b{display:flex;align-items:center;gap:8px}
+.lede{background:var(--brandsoft);border-radius:var(--r);padding:16px 20px;color:var(--ink2);font-size:15px}
+.lede b{color:var(--ink)}
+.dec{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.dec:last-child{border-bottom:0}
+.dec .dn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--brandsoft);color:var(--brand2);display:grid;place-items:center;font-weight:700;font-size:13px}
+.done{text-decoration:line-through;color:var(--muted)}
+.empty{color:var(--muted);text-align:center;padding:30px}
+
+@media print{
+  header.top{position:static}
+  .tools,nav.tabs,.filters .reset{display:none}
+  body{background:#fff}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brandrow">
+    <div>
+      <h1>لوحة الريادة الاجتماعية</h1>
+      <div class="sub">٢٢ مبادرة · ٦١ حساباً · ٢٠٢٦</div>
+    </div>
+    <div class="tools">
+      <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="ابحث عن منتج..." aria-label="ابحث عن منتج"></label>
+      <button class="ib" id="darkBtn" title="الوضع الداكن" aria-label="الوضع الداكن">◐</button>
+      <button class="ib" id="printBtn" title="طباعة" aria-label="طباعة">⎙</button>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-t="ov" aria-selected="true">النظرة المجمّعة</button>
+    <button role="tab" data-t="pr" aria-selected="false">المنتجات<span class="c n">22</span></button>
+    <button role="tab" data-t="sa" aria-selected="false">متجر سلة</button>
+    <button role="tab" data-t="nl" aria-selected="false">النشرات<span class="c n">3</span></button>
+    <button role="tab" data-t="mg" aria-selected="false">خطة الدمج</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section class="tab on" id="t-ov"></section>
+  <section class="tab" id="t-pr"></section>
+  <section class="tab" id="t-sa"></section>
+  <section class="tab" id="t-nl"></section>
+  <section class="tab" id="t-mg"></section>
+</main>
+
+<script>
+/* ============ البيانات ============ */
+const PL = {
+  x:{n:'إكس',c:'#111827'}, ig:{n:'إنستجرام',c:'#db2777'}, tg:{n:'تليجرام',c:'#0ea5e9'},
+  yt:{n:'يوتيوب',c:'#dc2626'}, fb:{n:'فيسبوك',c:'#1d4ed8'}, sc:{n:'ساوند كلاود',c:'#f97316'},
+  wa:{n:'واتساب',c:'#16a34a'}, li:{n:'لينكدإن',c:'#0a66c2'}, tt:{n:'تيك توك',c:'#6b7280'}
+};
+const PL_ORDER = ['x','ig','tg','yt','fb','sc','wa','li','tt'];
+const TR = {
+  snd:{n:'الصوتيات',c:'#0f766e'}, read:{n:'القراءة',c:'#4f46e5'}, corp:{n:'المؤسسي',c:'#7c3aed'},
+  sh:{n:'العلم الشرعي',c:'#d97706'}, app:{n:'التطبيقات',c:'#2563eb'}
+};
+const TR_ORDER = ['snd','read','sh','app','corp'];
+const ST = {
+  a:{n:'نشط',p:'p-ok',c:'#16a34a'}, s:{n:'موسمي / متذبذب',p:'p-warn',c:'#f59e0b'},
+  x:{n:'متوقف',p:'p-bad',c:'#e11d48'}, n:{n:'لم يُحلّل بعد',p:'p-blue',c:'#0284c7'}
+};
+const DEC = ['يبقى مستقلاً','ضمن منصت','دمج تحت قراء الجرد','دمج تحت نديم','دمج تحت المحصل','يبقى (منتج)','تحويل لسيرة'];
+
+/* id, الاسم, المسار, الحالة, الحسابات, آخر نشاط إنستجرام, التوزيع, الوصف, الملاحظة, القرار, الإجراء, المظلة الحالية, مساق المقترح */
+const INITS = [
+ {id:'nadeem', n:'نديم', tr:'corp', st:'a', acc:7, last:'2026-12-09', b:{x:36647,fb:7400,ig:24300,tg:4320,yt:14527,wa:1400,li:427}, d:'الحساب الرسمي للشركة والموقع', note:'١٧٤ مادة · ٤٣٢ألف مشاهدة يوتيوب', dec:'يبقى مستقلاً', act:'لا إغلاق (مظلة الشركة)', u:'nadeem', p:'nadeem'},
+ {id:'riyada', n:'الريادة الاجتماعية', tr:'corp', st:'x', acc:3, last:'2021-06-06', b:{x:2185,ig:107,li:803}, d:'حساب رسمي مؤسسي للشركة', note:'متوقف منذ ٢٠٢١ · دمج لنديم', dec:'دمج تحت نديم', act:'إغلاق إكس وإنستجرام؛ لينكدإن يبقى', u:'nadeem', p:'riyada'},
+ {id:'roma', n:'رومة', tr:'corp', st:'x', acc:1, last:null, b:{li:194}, d:'مبادرة شركات ناشئة', note:'حساب لينكدإن واحد فقط', dec:'دمج تحت نديم', act:'حساب لينكدإن واحد (لا قرار إغلاق حالياً)', u:'nadeem', p:'riyada'},
+ {id:'app', n:'تطبيق نديم', tr:'app', st:'n', acc:4, last:'2026-12-09', b:{x:1208,fb:39,ig:6895,tt:881}, d:'تطبيق إلكتروني للقراءة', note:'المبادرة الوحيدة قيد التحليل', dec:'يبقى (منتج)', act:'لا إغلاق', u:'apps', p:'apps'},
+ {id:'sira', n:'سيرة', tr:'app', st:'s', acc:2, last:'2026-11-27', b:{x:2861,ig:3678}, d:'تطبيق للتعرف على السيرة النبوية', note:'٣٬٦٧٠ متابعاً · ٥٤٫٥٪ من مشاهدات ٢٠٢٦ في ٢٥–٢٨ فبراير', dec:'يبقى (منتج)', act:'لا إغلاق (+ استقبال قناة مجلس نديم)', u:'apps', p:'apps'},
+ {id:'maraya', n:'مرايا', tr:'app', st:'s', acc:2, last:'2026-11-26', b:{x:509,ig:1167}, d:'تطبيق لتقديم الاستشارات', note:'تفاعل البرامج ١٩.٦٪ · ١٦ نقرة', dec:'يبقى (منتج)', act:'لا إغلاق', u:'apps', p:'apps'},
+ {id:'orj', n:'أرجوحة', tr:'app', st:'x', acc:2, last:'2025-11-06', b:{x:79,ig:403}, d:'', note:'٤٠٤ متابعين · ١١ مشاهدة و٠ تفاعلات في ٢٠٢٦', dec:'دمج تحت نديم', act:'إغلاق تدريجي لإكس وإنستجرام', u:'nadeem', p:'nadeem'},
+ {id:'munsit', n:'منصت', tr:'snd', st:'a', acc:8, last:'2026-12-12', b:{x:31800,fb:14702,ig:16400,tg:34870,yt:68000,sc:41643,tt:272,wa:1215}, d:'الانتقاءات الصوتية والبودكاست', note:'١٨م تشغيل بودكاست', dec:'يبقى مستقلاً', act:'لا إغلاق', u:'munsit', p:'munsit'},
+ {id:'khatma', n:'منصت الوحي - الختمة', tr:'snd', st:'a', acc:2, last:null, b:{ig:30685,tg:33700}, d:'إنصات للقرآن الكريم', note:'تليجرام: نمو ٤٫٩٪ في المشتركين · إعلان الختمة الجديدة ١١٬٣٠٠ مشاهدة', dec:'ضمن منصت', act:'لا إغلاق (تليجرام لا يُغلق)', u:'munsit', p:'munsit'},
+ {id:'kutub', n:'منصت الكتب', tr:'snd', st:'s', acc:1, last:null, b:{tg:9400}, d:'قناة تليجرام: منشورات بصورة ونصوص وكتب صوتية', note:'أعلى نسبة وصول ٢٤٪ · آخر منشور ١٣ أكتوبر ٢٠٢٦', dec:'ضمن منصت', act:'لا إغلاق (تليجرام لا يُغلق)', u:'munsit', p:'munsit'},
+ {id:'sunna', n:'منصت الوحي - السنة', tr:'snd', st:'a', acc:1, last:null, b:{tg:6100}, d:'قناة تليجرام للورد اليومي وسماع السنة', note:'أعلى معدل تفاعل بين قنوات منصت ٣٫٣١٪', dec:'ضمن منصت', act:'لا إغلاق (تليجرام لا يُغلق)', u:'munsit', p:'munsit'},
+ {id:'jard', n:'قراء الجرد', tr:'read', st:'x', acc:5, last:'2026-08-10', b:{x:41700,fb:23000,ig:37000,tg:10894,sc:481}, d:'مجتمع القراءة الجردية', note:'ثاني أكبر جمهور · متوقف', dec:'يبقى مستقلاً', act:'لا إغلاق (يستقبل رواد وزمالة)', u:'jard', p:'jard'},
+ {id:'ruwad', n:'رواد القراءة', tr:'read', st:'s', acc:2, last:'2026-12-08', b:{x:3199,ig:4353}, d:'رابطة الأندية – مدرب القراءة – مستشار القراءة – تأهيل رؤساء المشاريع – نشرة رفوف – الدراسات – زمالة قراء- الحكاء', note:'إكس ٤٦٦٬٨٩١ مشاهدة وتفاعل ٠٫٢٢٪ · النشر توقف ٧٣ يوماً', dec:'دمج تحت قراء الجرد', act:'إغلاق تدريجي لإكس وإنستجرام', u:'jard', p:'nadeem'},
+ {id:'zamala', n:'زمالة قراء', tr:'read', st:'x', acc:2, last:'2026-01-25', b:{x:411,ig:688}, d:'برنامج زمالة: فتح التسجيل، النتائج، اللقاءات، حصاد الختام', note:'مشاهدات ٢٠٢٦ أقل بـ٨٨٪ من ٢٠٢٥ · ٠ نقرات على الرابط', dec:'دمج تحت قراء الجرد', act:'إغلاق تدريجي لإكس وإنستجرام', u:'jard', p:'nadeem'},
+ {id:'nabra', n:'نبرة', tr:'read', st:'a', acc:2, last:'2026-12-12', b:{x:17100,ig:7184}, d:'مجتمع قراءة وورش الكتابة', note:'الورش جلبت ٦٠٪ من نقرات الرابط · ٧٨١ نقرة في ٩٠ يوماً', dec:'دمج تحت نديم', act:'إغلاق تدريجي لإكس وإنستجرام', u:'nadeem', p:'nadeem'},
+ {id:'mustanar', n:'مستنار', tr:'read', st:'s', acc:2, last:'2026-11-30', b:{x:352,ig:2271}, d:'محاضرات ولقاءات الضيوف', note:'١٠٣٬٦٠٧ مشاهدة إنستجرام · تفاعل ٨٫٠٪', dec:'دمج تحت نديم', act:'إغلاق تدريجي لإكس وإنستجرام', u:'nadeem', p:'nadeem'},
+ {id:'majlis', n:'مجلس نديم', tr:'read', st:'x', acc:1, last:null, b:{tg:2400}, d:'قناة تيليجرام لمجالس مناقشة الكتب', note:'٢٬٤٣٣ مشتركاً · آخر منشور ٢٨ أكتوبر ٢٠٢٦', dec:'تحويل لسيرة', act:'تليجرام لا يُغلق، يتغيّر اسمه لسيرة', u:'apps', p:'apps'},
+ {id:'muhassal', n:'المحصل', tr:'sh', st:'a', acc:3, last:'2026-12-12', b:{x:12900,ig:2902,tg:6340}, d:'التخطيط الشخصي لطالب العلم – مستشار التخطيط – التحصيل التخصصي – تثقيف الطفل - حاذق', note:'يوتيوب ١٨٧٬٧١٦ مشاهدة · نشرة ٢٬٦١٢ جهة اتصال وفتح ١٧٫٤٪', dec:'يبقى مستقلاً', act:'لا إغلاق (مظلة العلم الشرعي)', u:'muhassal', p:'muhassal'},
+ {id:'turath', n:'التراث التيمي', tr:'sh', st:'x', acc:3, last:'2026-09-02', b:{x:12800,ig:4082,tg:7033}, d:'دراسات وبرامج تراث ابن تيمية', note:'٨٥٪ نمو تليجرام تلقائي · متوقف', dec:'دمج تحت المحصل', act:'إغلاق إنستجرام؛ إبقاء إكس وتليجرام', u:'muhassal', p:'muhassal'},
+ {id:'irth', n:'إرث', tr:'sh', st:'a', acc:4, last:'2026-12-12', b:{x:4197,fb:5100,ig:2130,tg:11064}, d:'تاريخ العلوم الشرعية والبحث', note:'تليجرام ١١٬٠٦٩ مشتركاً · صافي نمو ٧٢٢', dec:'دمج تحت المحصل', act:'إغلاق إكس وإنستجرام؛ إبقاء تليجرام وفيسبوك', u:'muhassal', p:'muhassal'},
+ {id:'nameer', n:'نمير', tr:'sh', st:'x', acc:3, last:'2026-08-15', b:{x:5599,ig:2287,yt:6634}, d:'موقع تعليمي واستشارات للباحثين', note:'أرشيف يوتيوب يجلب ٤١٧.٥ألف/سنة', dec:'دمج تحت المحصل', act:'إغلاق إكس وإنستجرام؛ يوتيوب يبقى بتعاون مع المحصل', u:'muhassal', p:'muhassal'},
+ {id:'utroha', n:'نادي أطروحة', tr:'sh', st:'x', acc:1, last:null, b:{x:1145}, d:'مجتمع قراءة في مجال البحث (ملغي)', note:'متوقف ٤٧٦ يوماً · إكس فقط', dec:'دمج تحت المحصل', act:'إغلاق تدريجي لإكس والتحويل للمحصل', u:'muhassal', p:'muhassal'}
+];
+INITS.forEach(o=>{o.tot=Object.values(o.b).reduce((a,v)=>a+v,0)});
+
+/* تقرير تفصيلي إضافي متاح للتراث التيمي فقط */
+const EXTRA = {
+  turath:{
+    kpi:{l:'مبيعات سلة ٢٠٢٦', v:'15,103', s:'ثاني أعلى قسم مبيعاً (٩.٣٪)'},
+    ins:['ذروة رمضان (مارس): ٢٥٬٩٩٨ مشاهدة و١٬٤٠٢ تفاعل بإنستجرام','الفوائد القصيرة الأعلى تفاعلاً بتليجرام (٠.٦١٪)','ثاني أعلى قسم بسلة (١٥٬١٠٣ ر.س) بصفر مبيعات من إنستجرام'],
+    cards:[
+      {pl:'tg', t:'تليجرام (93 يوماً)', rows:[['المشتركون','7,041'],['نمو صافي','+231 (+3.4%)'],['مغادر / 100 منضم','60'],['آخر منشور','16 سبتمبر']]},
+      {pl:'ig', t:'إنستجرام (2026)', rows:[['المتابعون','4,081'],['المشاهدات','107,812'],['ذروة مارس','25,998'],['آخر منشور','2 سبتمبر']]},
+      {pl:'x', t:'إكس', rows:[['المتابعون','12,800'],['القرار','لا إغلاق لإكس']]}
+    ],
+    join:{t:'مصادر انضمام مشتركي تليجرام', c:'576', cs:'منضم جديد', parts:[['قنوات مشابهة',85,'#0ea5e9'],['روابط',9.8,'#6366f1'],['بحث',2.6,'#f59e0b'],['قنوات أخرى',2.4,'#94a3b8']]},
+    peak:{t:'هبوط مشاهدات إنستجرام بعد التوقف (2026)', l:'مارس (ذروة رمضان)', v:25998},
+    ok:['٨٥٪ نمو تلقائي بتليجرام','تفاعل قوي للفوائد العلمية','مبيعات ممتازة بسلة'],
+    bad:['توقف تام منذ سبتمبر ٢٠٢٦','مغادرة ٦٠ لكل ١٠٠ منضم','غياب تحليلات الموقع'],
+    go:['استئناف النشر بمخزون ٤ أسابيع','إغلاق إنستجرام والتحويل للمحصّل','الإبقاء على إكس وتليجرام']
+  }
+};
+
+/* ============ أدوات ============ */
+const $ = s => document.querySelector(s);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const K = n => n>=1e6 ? (n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,'')+'M' : n>=1000 ? (n/1000).toFixed(n>=1e5?0:1).replace(/\.0$/,'')+'K' : String(n);
+const ar = n => Number(n).toLocaleString('ar-EG');
+const esc = s => String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const N = v => `<span class="n">${v}</span>`;
+const accTxt = n => n===1?'حساب واحد':n===2?'حسابان':ar(n)+' حسابات';
+const byId = id => INITS.find(o=>o.id===id);
+const sortDesc = (a,b)=>b.tot-a.tot;
+function donut(parts, total, ctrBig, ctrSmall, onKey){
+  let acc=0;
+  const segs = parts.map(p=>{
+    const pct = total? p.v/total*100 : 0;
+    const s = `<circle r="15.9155" cx="18" cy="18" fill="none" stroke="${p.c}" stroke-width="4.2" stroke-dasharray="${pct.toFixed(3)} ${(100-pct).toFixed(3)}" stroke-dashoffset="${(-acc).toFixed(3)}" ${onKey?`data-k="${p.k}" style="cursor:pointer"`:''}><title>${esc(p.n)}: ${fmt(p.v)}</title></circle>`;
+    acc+=pct; return s;
+  }).join('');
+  return `<div class="donut"><svg viewBox="0 0 36 36"><circle r="15.9155" cx="18" cy="18" fill="none" stroke="var(--soft)" stroke-width="4.2"/>${segs}</svg><div class="ctr"><div><b class="n">${ctrBig}</b><span>${ctrSmall}</span></div></div></div>`;
+}
+function hbars(rows, opt={}){
+  const max = Math.max(...rows.map(r=>r.v),1);
+  return `<div class="bars">${rows.map(r=>`
+    <div class="bar ${r.k!=null?'click':''}" ${r.k!=null?`data-k="${r.k}" role="button" tabindex="0"`:''} ${r.on===false?'style="opacity:.35"':''}>
+      <span class="nm">${r.dot?`<span class="dot" style="background:${r.dot}"></span>`:''}${esc(r.n)}</span>
+      <span class="tr"><span class="fl" style="display:block;width:${(r.v/max*100).toFixed(1)}%;background:${r.c||'var(--brand)'}"></span></span>
+      <span class="pc n">${r.pc!=null?r.pc:''}</span>
+      <span class="vv n">${r.lab!=null?r.lab:fmt(r.v)}</span>
+    </div>`).join('')}</div>`;
+}
+
+/* ============ التبويبات ============ */
+let curTab='ov';
+function showTab(t){
+  curTab=t;
+  document.querySelectorAll('nav.tabs button').forEach(b=>b.setAttribute('aria-selected', b.dataset.t===t?'true':'false'));
+  document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on', s.id==='t-'+t));
+  window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'});
+}
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{ if(b.dataset.t==='pr'){prState.detail=null;renderProducts();} showTab(b.dataset.t); }));
+
+/* ============ النظرة المجمّعة ============ */
+const ov = {tr:'all', st:'all', dec:'all', pl:null};
+function ovFiltered(){
+  return INITS.filter(o=>(ov.tr==='all'||o.tr===ov.tr)&&(ov.st==='all'||o.st===ov.st)&&(ov.dec==='all'||o.dec===ov.dec)&&(!ov.pl||o.b[ov.pl]));
+}
+function renderOverview(){
+  const F = ovFiltered();
+  const tot = F.reduce((a,o)=>a+o.tot,0);
+  const acc = F.reduce((a,o)=>a+o.acc,0);
+  const cnt = k=>F.filter(o=>o.st===k).length;
+  const active = (ov.tr!=='all')+(ov.st!=='all')+(ov.dec!=='all')+(!!ov.pl);
+  const plTot = {}; PL_ORDER.forEach(k=>plTot[k]=F.reduce((a,o)=>a+(o.b[k]||0),0));
+  const plRows = PL_ORDER.filter(k=>plTot[k]>0).sort((a,b)=>plTot[b]-plTot[a]).map(k=>({k, n:PL[k].n, v:plTot[k], c:PL[k].c, pc:(plTot[k]/tot*100).toFixed(1)+'%', on: ov.pl?ov.pl===k:undefined}));
+  const top = F.slice().sort(sortDesc).slice(0,6).map(o=>({k:o.id, n:o.n, v:o.tot, c:TR[o.tr].c, dot:ST[o.st].c, lab:K(o.tot)}));
+  const trParts = TR_ORDER.map(k=>({k, n:TR[k].n, c:TR[k].c, v:F.filter(o=>o.tr===k).reduce((a,o)=>a+o.tot,0)})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v);
+
+  $('#t-ov').innerHTML = `
+  <div class="card filters">
+    <div class="frow"><span class="fl">المسار</span>
+      <button class="chip ${ov.tr==='all'?'on':''}" data-tr="all">الكل</button>
+      ${['snd','read','sh','app','corp'].map(k=>`<button class="chip ${ov.tr===k?'on':''}" data-tr="${k}">${TR[k].n}</button>`).join('')}
+    </div>
+    <div class="frow"><span class="fl">الحالة</span>
+      <select class="sel" id="ovSt"><option value="all">كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}" ${ov.st===k?'selected':''}>${ST[k].n}</option>`).join('')}</select>
+      <span class="fl" style="margin-inline-start:12px">المظلة</span>
+      <select class="sel" id="ovDec"><option value="all">كل قرارات الدمج</option>${DEC.map(d=>`<option ${ov.dec===d?'selected':''}>${d}</option>`).join('')}</select>
+      ${ov.pl?`<span class="pill p-brand">المنصة: ${PL[ov.pl].n}</span>`:''}
+      ${active?`<button class="reset" id="ovReset" style="margin-inline-start:auto">✕ تصفير الفلاتر (${ar(F.length)}/${ar(22)})</button>`:''}
+    </div>
+  </div>
+
+  <div class="grid g3 mt">
+    <div class="card kpi"><div class="ic">◎</div><div class="lab">إجمالي المتابعين</div><div class="val n">${fmt(tot)}</div>
+      <div class="meta"><span class="pill p-brand">${N(F.length)} مبادرة</span><span class="pill p-mute">${N(acc)} حساباً</span></div></div>
+    <div class="card kpi"><div class="ic">◔</div><div class="lab">حالة النشاط</div><div class="val"><span class="n">${cnt('a')}</span><small>نشط</small></div>
+      <div class="meta"><span class="pill p-bad">${N(cnt('x'))} متوقف</span><span class="pill p-warn">${N(cnt('s'))} موسمي</span>${cnt('n')?`<span class="pill p-blue">${N(cnt('n'))} لم يُحلّل</span>`:''}</div></div>
+    <div class="card kpi"><div class="ic">▤</div><div class="lab">مبيعات سلة ٢٠٢٦</div><div class="val"><span class="n">162.4K</span><small>ر.س</small></div>
+      <div class="meta"><span class="pill p-ok">تحويل ${N('7.42%')}</span><span>${ar(1328)} طلباً</span></div></div>
+    <div class="card kpi"><div class="ic">✉</div><div class="lab">مشتركو النشرات</div><div class="val n">8,261</div>
+      <div class="meta"><span>${ar(3)} نشرات · ${ar(671)} عدداً</span></div></div>
+    <div class="card kpi"><div class="ic">♪</div><div class="lab">بودكاست منصت</div><div class="val n">~18M</div>
+      <div class="meta"><span>${ar(1401)} حلقة · ${ar(614)} يوتيوب</span></div></div>
+    <div class="card kpi"><div class="ic">⇄</div><div class="lab">أثر خطة الدمج</div><div class="val"><span class="n">22 ← 7</span></div>
+      <div class="meta"><span class="pill p-brand">٤ مظلات + ٣ تطبيقات</span></div></div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card"><div class="ct"><h3>توزيع المتابعين حسب المنصة</h3><span class="hint">اضغط على منصة للفلترة</span></div>
+      <div id="ovPl">${plRows.length?hbars(plRows):'<div class="empty">لا توجد بيانات</div>'}</div></div>
+    <div class="card"><div class="ct"><h3>أكبر المبادرات جمهوراً</h3><span class="hint">اضغط لعرض تقرير المنتج</span></div>
+      <div id="ovTop">${top.length?hbars(top):'<div class="empty">لا توجد مبادرات</div>'}</div></div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card"><div class="ct"><h3>خريطة الجمهور حسب المسار</h3><span class="hint">اضغط على مسار للفلترة</span></div>
+      <div class="donutbox" id="ovTr">${donut(trParts, tot, K(tot), 'متابع', true)}
+        <div class="legend">${trParts.map(p=>`<div class="li" data-k="${p.k}"><span class="sq" style="background:${p.c}"></span><span>${p.n}</span><span class="v n">${fmt(p.v)}</span><span class="p n">${(p.v/tot*100).toFixed(1)}%</span></div>`).join('')}</div>
+      </div></div>
+    <div class="card"><div class="ct"><h3>ملخص تنفيذي سريع</h3><span class="pill p-mute">بدون حشو</span></div>
+      <div class="sumhead ok">✓ أبرز نقاط القوة</div>
+      <div class="sl"><i class="ok">✓</i>٦٣٤ألف متابع و١.٨٦م ر.س مبيعات تاريخية</div>
+      <div class="sl"><i class="ok">✓</i>ولاء قوي: ٣٥.٨٪ مكرر شراء = ٧٠.٤٪ دخل</div>
+      <div class="sl"><i class="ok">✓</i>تفوق الصوتيات (منصت) وبرنامج الإنجاز (٤٠٪ سلة)</div>
+      <div class="sumhead bad">! أبرز الفجوات</div>
+      <div class="sl"><i class="bad">!</i>تشتت ٦١ حساباً وتوقف ٨ مبادرات تماماً</div>
+      <div class="sl"><i class="bad">!</i>غياب الربط وضعف النقرات والتتبع (UTM)</div>
+      <div class="sl"><i class="bad">!</i>٣٬٦٤٤ عميلاً خاملاً + بوتات النشرات (٦٧٪)</div>
+      <div class="sumhead br">→ الأولويات العاجلة</div>
+      <div class="sl"><i class="br">→</i>تنفيذ خطة الدمج إلى ٤ مظلات + ٣ تطبيقات</div>
+      <div class="sl"><i class="br">→</i>حملة استعادة للخاملين + ربط الإنجاز بإنستجرام</div>
+      <div class="sl"><i class="br">→</i>توثيق نطاق النشرات (SPF/DKIM) وفتح أرشيف يوتيوب</div>
+    </div>
+  </div>
+
+  <div class="card mt"><div class="ct"><h3>مصفوفة التواجد الرقمي (${ar(F.length)} مبادرة × ${ar(9)} منصات)</h3><span class="hint">اضغط على أي صف لفتح تقرير المنتج الكامل</span></div>
+    <div class="mx"><table>
+      <thead><tr><th>المبادرة</th>${PL_ORDER.map(k=>`<th>${PL[k].n}</th>`).join('')}<th>الإجمالي</th></tr></thead>
+      <tbody>${F.slice().sort(sortDesc).map(o=>`<tr class="r" data-k="${o.id}"><td><span class="dot" style="background:${ST[o.st].c};margin-inline-end:8px"></span>${esc(o.n)}</td>${PL_ORDER.map(k=>{const v=o.b[k]; if(!v) return '<td class="nil">·</td>'; const a=Math.min(1,.12+Math.log10(v)/5*.88); return `<td><span class="cell n" style="background:rgba(15,118,110,${(a*.85).toFixed(2)});color:${a>.62?'#fff':'var(--ink)'}">${K(v)}</span></td>`}).join('')}<td><b class="n">${K(o.tot)}</b></td></tr>`).join('')}</tbody>
+    </table></div>
+    <div class="lgd mt" style="justify-content:flex-start">${Object.keys(ST).map(k=>`<span><span class="dot" style="background:${ST[k].c}"></span>${ST[k].n}</span>`).join('')}</div>
+  </div>`;
+
+  const R = $('#t-ov');
+  R.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{ov.tr=b.dataset.tr;renderOverview();});
+  R.querySelector('#ovSt').onchange=e=>{ov.st=e.target.value;renderOverview();};
+  R.querySelector('#ovDec').onchange=e=>{ov.dec=e.target.value;renderOverview();};
+  const rs=R.querySelector('#ovReset'); if(rs) rs.onclick=()=>{Object.assign(ov,{tr:'all',st:'all',dec:'all',pl:null});renderOverview();};
+  R.querySelectorAll('#ovPl [data-k]').forEach(b=>b.onclick=()=>{ov.pl = ov.pl===b.dataset.k?null:b.dataset.k;renderOverview();});
+  R.querySelectorAll('#ovTr [data-k]').forEach(b=>b.addEventListener('click',()=>{ov.tr = ov.tr===b.dataset.k?'all':b.dataset.k;renderOverview();}));
+  R.querySelectorAll('#ovTop [data-k], tr.r').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.k)));
+  R.querySelectorAll('[role="button"]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}}));
+}
+
+/* ============ المنتجات ============ */
+const prState = {tr:'all', st:'all', sort:'tot', q:'', detail:null};
+function stackBar(o){
+  return `<div class="stack">${PL_ORDER.filter(k=>o.b[k]).map(k=>`<div style="width:${(o.b[k]/o.tot*100).toFixed(2)}%;background:${PL[k].c}" title="${PL[k].n}: ${fmt(o.b[k])}"></div>`).join('')}</div>`;
+}
+function chips(o){
+  const ks = PL_ORDER.filter(k=>o.b[k]).sort((a,b)=>o.b[b]-o.b[a]);
+  return `<div class="pchips">${ks.slice(0,3).map(k=>`<span class="pchip"><span class="dot" style="background:${PL[k].c}"></span>${PL[k].n} <b class="n">${K(o.b[k])}</b></span>`).join('')}${ks.length>3?`<span class="pchip">+${ar(ks.length-3)}</span>`:''}</div>`;
+}
+function renderProducts(){
+  if(prState.detail) return renderDetail(prState.detail);
+  const q = prState.q.trim();
+  let F = INITS.filter(o=>(prState.tr==='all'||o.tr===prState.tr)&&(prState.st==='all'||o.st===prState.st)&&(!q||o.n.includes(q)||(o.d||'').includes(q)));
+  const stOrd={a:0,s:1,n:2,x:3};
+  F.sort(prState.sort==='acc'?(a,b)=>b.acc-a.acc||b.tot-a.tot:prState.sort==='st'?(a,b)=>stOrd[a.st]-stOrd[b.st]||b.tot-a.tot:sortDesc);
+  $('#t-pr').innerHTML = `
+  <div class="card filters">
+    <div class="frow"><span class="fl">المسار</span>
+      <button class="chip ${prState.tr==='all'?'on':''}" data-tr="all">الكل</button>
+      ${['snd','read','sh','app','corp'].map(k=>`<button class="chip ${prState.tr===k?'on':''}" data-tr="${k}">${TR[k].n}</button>`).join('')}
+    </div>
+    <div class="frow"><span class="fl">الحالة</span>
+      <select class="sel" id="prSt"><option value="all">كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}" ${prState.st===k?'selected':''}>${ST[k].n}</option>`).join('')}</select>
+      <span class="fl" style="margin-inline-start:12px">الترتيب</span>
+      <select class="sel" id="prSort">
+        <option value="tot" ${prState.sort==='tot'?'selected':''}>الأكثر متابعين</option>
+        <option value="acc" ${prState.sort==='acc'?'selected':''}>الأكثر حسابات</option>
+        <option value="st" ${prState.sort==='st'?'selected':''}>حسب الحالة</option>
+      </select>
+      <span class="count" style="margin-inline-start:auto">${ar(F.length)} منتج</span>
+      ${q?`<span class="pill p-brand">بحث: ${esc(q)}</span>`:''}
+    </div>
+  </div>
+  ${F.length?`<div class="pgrid">${F.map(o=>`
+    <div class="card pc-card">
+      <div class="pc-top"><div><h4><span class="dot" style="background:${TR[o.tr].c}"></span>${esc(o.n)}</h4>${o.d?`<div class="pc-desc">${esc(o.d)}</div>`:''}</div><span class="pill ${ST[o.st].p}">${ST[o.st].n}</span></div>
+      <div class="pc-mid"><div class="pc-total n">${fmt(o.tot)}</div><div class="pc-acc">${accTxt(o.acc)} · ${TR[o.tr].n}</div></div>
+      ${stackBar(o)}${chips(o)}
+      ${o.note?`<div class="star"><span style="color:#f59e0b">★</span> ${esc(o.note)}</div>`:''}
+      <div class="pc-foot"><span class="pill p-mute">${esc(o.dec)}</span><button class="link" data-k="${o.id}">التقرير التفصيلي ←</button></div>
+    </div>`).join('')}</div>`:'<div class="card mt empty">لا يوجد منتج يطابق البحث</div>'}`;
+  const R=$('#t-pr');
+  R.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{prState.tr=b.dataset.tr;renderProducts();});
+  R.querySelector('#prSt').onchange=e=>{prState.st=e.target.value;renderProducts();};
+  R.querySelector('#prSort').onchange=e=>{prState.sort=e.target.value;renderProducts();};
+  R.querySelectorAll('.link[data-k]').forEach(b=>b.onclick=()=>openDetail(b.dataset.k));
+}
+function openDetail(id){ prState.detail=id; renderDetail(id); showTab('pr'); }
+function renderDetail(id){
+  const o = byId(id); if(!o){prState.detail=null;return renderProducts();}
+  const list = INITS.slice().sort(sortDesc);
+  const i = list.findIndex(x=>x.id===id);
+  const prev = list[(i-1+list.length)%list.length], next = list[(i+1)%list.length];
+  const ex = EXTRA[id];
+  const last = o.last ? o.last.split('-').reverse().join('-') : null;
+  const plKs = PL_ORDER.filter(k=>o.b[k]).sort((a,b)=>o.b[b]-o.b[a]);
+  $('#t-pr').innerHTML = `
+  <div class="dnav">
+    <button class="btn" id="dBack">→ كل المنتجات</button>
+    <select id="dSel" aria-label="اختر منتجاً">${list.map(x=>`<option value="${x.id}" ${x.id===id?'selected':''}>${esc(x.n)} (${K(x.tot)})</option>`).join('')}</select>
+    <span style="margin-inline-start:auto;display:flex;gap:8px">
+      <button class="btn" id="dPrev">السابق: ${esc(prev.n)}</button>
+      <button class="btn" id="dNext">التالي: ${esc(next.n)}</button>
+    </span>
+  </div>
+  <div class="card mt dh">
+    <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start">
+      <div>
+        <h2>${esc(o.n)}</h2>
+        ${o.d?`<div style="color:var(--muted)">${esc(o.d)}</div>`:''}
+        <div class="pills"><span class="pill ${ST[o.st].p}">${ST[o.st].n}</span><span class="pill p-mute">${TR[o.tr].n}</span><span class="pill p-brand">قرار الهيكلة: ${esc(o.dec)}</span></div>
+        <span class="pill p-ok">${esc(o.act)}</span>
+      </div>
+      <div style="text-align:left">
+        <div style="color:var(--muted);font-size:14px">إجمالي المتابعين</div>
+        <div class="n" style="font-size:36px;font-weight:700;line-height:1.2">${fmt(o.tot)}</div>
+        <div style="color:var(--muted);font-size:13px">${accTxt(o.acc)}${last?` · آخر نشاط: <span class="n">${last}</span>`:''}</div>
+      </div>
+    </div>
+    ${stackBar(o)}
+    <div class="grid g4 mt">
+      ${plKs.map(k=>`<div class="tile" style="border-inline-start:4px solid ${PL[k].c}"><div class="tl">${PL[k].n}</div><div class="tv n">${fmt(o.b[k])}</div><div class="ts n">${(o.b[k]/o.tot*100).toFixed(1)}%</div></div>`).join('')}
+      ${ex?`<div class="tile" style="border-inline-start:4px solid var(--brand)"><div class="tl">${ex.kpi.l}</div><div class="tv n">${ex.kpi.v}</div><div class="ts">${ex.kpi.s}</div></div>`:''}
+    </div>
+  </div>
+  ${o.note&&!ex?`<div class="insight mt"><span class="s">★</span>${esc(o.note)}</div>`:''}
+  ${ex?detailExtra(ex):''}`;
+  const R=$('#t-pr');
+  R.querySelector('#dBack').onclick=()=>{prState.detail=null;renderProducts();window.scrollTo(0,0);};
+  R.querySelector('#dSel').onchange=e=>openDetail(e.target.value);
+  R.querySelector('#dPrev').onclick=()=>openDetail(prev.id);
+  R.querySelector('#dNext').onclick=()=>openDetail(next.id);
+}
+function detailExtra(ex){
+  const jp = ex.join.parts.map(p=>({n:p[0],v:p[1],c:p[2]}));
+  return `
+  <div class="grid g3 mt">${ex.ins.map(t=>`<div class="insight"><span class="s">★</span>${esc(t)}</div>`).join('')}</div>
+  <div class="grid g3 mt">${ex.cards.map(c=>`<div class="card platcard" style="--pc:${PL[c.pl].c}"><div class="ct"><h3>${esc(c.t)}</h3></div>${c.rows.map(r=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span style="color:var(--muted)">${esc(r[0])}</span><b class="n">${esc(r[1])}</b></div>`).join('')}</div>`).join('')}</div>
+  <div class="grid g2 mt">
+    <div class="card"><div class="ct"><h3>${ex.join.t}</h3></div>
+      <div class="donutbox">${donut(jp,100,ex.join.c,ex.join.cs)}
+        <div class="legend">${jp.map(p=>`<div class="li" style="cursor:default"><span class="sq" style="background:${p.c}"></span><span>${p.n}</span><span></span><span class="p n">${p.v}%</span></div>`).join('')}</div></div></div>
+    <div class="card"><div class="ct"><h3>${ex.peak.t}</h3></div>
+      <div class="cols" style="height:200px">
+        <div class="col"><span class="cv n">${fmt(ex.peak.v)}</span><span class="cb" style="height:150px;background:#db2777"></span><span class="cl">${ex.peak.l}</span></div>
+        <div class="col" style="justify-content:center;flex:3"><span style="color:var(--muted);font-size:13.5px;text-align:center">باقي الشهور غير متاحة في الملفات الحالية</span></div>
+      </div></div>
+  </div>
+  <div class="grid g3 mt">
+    <div class="card"><div class="sumhead ok" style="margin-top:0">نقاط القوة</div>${ex.ok.map(t=>`<div class="sl"><i class="ok">✓</i>${t}</div>`).join('')}</div>
+    <div class="card"><div class="sumhead bad" style="margin-top:0">الفجوات</div>${ex.bad.map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>
+    <div class="card"><div class="sumhead br" style="margin-top:0">التوصيات</div>${ex.go.map(t=>`<div class="sl"><i class="br">→</i>${t}</div>`).join('')}</div>
+  </div>`;
+}
+
+/* ============ متجر سلة ============ */
+const SALLA = {
+  months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر*'],
+  sales:[25,3,2,16,10,25,25,10,11,25,7,4],
+  orders:[190,18,13,109,49,161,209,153,63,234,88,41],
+  funnel:[['زيارة المتجر',18040,100],['إضافة للسلة',1470,8.2],['استعراض السلة',1430,8],['إتمام الشراء',1330,7.42]],
+  srcs:[['مباشر / غير معروف','8.83%','1,120 طلب · 141K ر.س'],['إنستجرام','4.41%','168 طلب · 19.9K ر.س'],['فيسبوك','11.48%','48 طلب · 3.7K ر.س']],
+  groups:[['الإنجاز البحثي',64931,40,299,2.7],['التراث التيمي',15103,9.3,79,0],['مداد (الكتابة)',14619,9,37,21.6],['مجتمع نبرة',14580,9,245,26.9],['برامج «رحلة مع»',13707,8.4,187,20.3],['الحكّاء',11925,7.3,53,30.2],['أدوات AI',11112,6.8,184,2.7],['نادي مستنار',8723,5.4,159,13.8]],
+  top:[['الإنجاز البحثي - ٢٩',20155],['الإنجاز البحثي - ٢٨',19752],['الحكّاء للأثر الثقافي',11925],['الإنجاز البحثي - ٣١',11609],['الإنجاز البحثي - ٣٠',10485],['قراءة نصوص ابن تيمية',9711],['مداد - النسخة الثانية',9581],['ربط كلود بالشاملة',8349]],
+  pay:[['مدى',53.7,'#0f766e'],['بطاقة ائتمانية',35.1,'#4f46e5'],['مجاني',6.1,'#94a3b8'],['حوالة بنكية',2.9,'#f59e0b'],['Apple / STC Pay',2.2,'#db2777']]
+};
+const sa = {view:'y', m:'s', g:'rev'};
+function renderSalla(){
+  const head = `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="seg"><button data-v="y" class="${sa.view==='y'?'on':''}">أداء ٢٠٢٦ (يناير – ١٥ ديسمبر)</button><button data-v="h" class="${sa.view==='h'?'on':''}">السجل التاريخي (٢٠٢٠ – ٢٠٢٦)</button></div>
+    <span class="pill p-mute">٩٠.٥٪ من الزيارات عبر الجوال</span></div>`;
+  let body='';
+  if(sa.view==='h'){
+    body = `<div class="grid g3 mt">
+      <div class="card kpi"><div class="ic">▤</div><div class="lab">المبيعات التاريخية</div><div class="val"><span class="n">~1.86M</span><small>ر.س</small></div><div class="meta"><span>منذ ٢٠٢٠</span></div></div>
+      <div class="card kpi"><div class="ic">◎</div><div class="lab">الطلبات منذ ٢٠٢٠</div><div class="val n">9,802</div><div class="meta"><span>كل الطلبات المسجلة</span></div></div>
+      <div class="card kpi"><div class="ic">◍</div><div class="lab">العملاء المسجلون</div><div class="val n">6,933</div><div class="meta"><span>${ar(4595)} اشتروا مرة على الأقل</span></div></div>
+      <div class="card kpi"><div class="ic">↻</div><div class="lab">مكررو الشراء</div><div class="val n">1,643</div><div class="meta"><span class="pill p-ok">${N('35.8%')} من المشترين</span><span>= ٧٠.٤٪ من الدخل</span></div></div>
+      <div class="card kpi"><div class="ic">★</div><div class="lab">اشتروا ٥ مرات فأكثر</div><div class="val n">432</div><div class="meta"><span>العملاء الأوفى</span></div></div>
+      <div class="card kpi"><div class="ic">◌</div><div class="lab">فرصة الاستعادة</div><div class="val n">3,644</div><div class="meta"><span class="pill p-warn">عميل خامل</span><span>+${ar(2338)} بلا شراء</span></div></div>
+    </div>`;
+  } else {
+    const arr = sa.m==='s'?SALLA.sales:SALLA.orders, mx=Math.max(...arr);
+    const g = SALLA.groups.map(x=>({n:x[0], v: sa.g==='rev'?x[1]:sa.g==='ord'?x[3]:x[4], c: sa.g==='ig'?(x[4]<5?'#e11d48':'#db2777'):'var(--brand)', pc: sa.g==='rev'?x[2]+'%':'', lab: sa.g==='rev'?fmt(x[1]):sa.g==='ord'?fmt(x[3]):x[4]+'%'}));
+    if(sa.g!=='rev') g.sort((a,b)=>b.v-a.v);
+    body = `<div class="grid g3 mt">
+      <div class="card kpi"><div class="ic">▤</div><div class="lab">صافي المبيعات ٢٠٢٦</div><div class="val"><span class="n">162,395</span><small>ر.س</small></div><div class="meta"><span>خصومات ${ar(21904)} ر.س</span></div></div>
+      <div class="card kpi"><div class="ic">◎</div><div class="lab">الطلبات المنفذة</div><div class="val n">1,328</div><div class="meta"><span class="pill p-ok">تنفيذ ${N('98.9%')}</span><span>${ar(953)} مشترياً</span></div></div>
+      <div class="card kpi"><div class="ic">◍</div><div class="lab">متوسط السلة</div><div class="val"><span class="n">122.3</span><small>ر.س</small></div><div class="meta"><span>المدفوعة ١٣٠٫٢ ر.س</span></div></div>
+      <div class="card kpi"><div class="ic">%</div><div class="lab">معدل التحويل</div><div class="val n">7.42%</div><div class="meta"><span>${ar(20490)} زيارة للمتجر</span></div></div>
+      <div class="card kpi"><div class="ic">◌</div><div class="lab">فرصة الاستعادة</div><div class="val n">3,644</div><div class="meta"><span class="pill p-warn">عميل خامل</span><span>+${ar(2338)} بلا شراء</span></div></div>
+      <div class="card kpi"><div class="ic">↻</div><div class="lab">العائدون للشراء ٢٠٢٦</div><div class="val n">391</div><div class="meta"><span>٤١٪ من مشتري السنة</span></div></div>
+    </div>
+
+    <div class="card mt"><div class="ct"><h3>الأداء الشهري ٢٠٢٦ (هبوط رمضان واضح)</h3>
+      <div class="seg"><button data-m="s" class="${sa.m==='s'?'on':''}">المبيعات (ألف)</button><button data-m="o" class="${sa.m==='o'?'on':''}">الطلبات</button></div></div>
+      <div class="cols">${arr.map((v,i)=>`<div class="col"><span class="cv n">${v}</span><span class="cb" style="height:${(v/mx*140+3).toFixed(0)}px;background:${(i===1||i===2)?'#e11d48':'var(--brand)'}"></span><span class="cl">${SALLA.months[i]}</span></div>`).join('')}</div>
+      <div style="font-size:12.5px;color:var(--muted);margin-top:8px">* ديسمبر حتى ١٥ منه · فبراير ومارس بالأحمر (رمضان)</div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card"><div class="ct"><h3>قمع التحويل ومصادر الطلبات (٢٠٢٦)</h3><span class="pill p-bad">٩١.٨٪ يغادرون قبل السلة</span></div>
+        <div class="funnel">${SALLA.funnel.map((f,i)=>`<div class="fr"><span>${f[0]}</span><span class="ftr"><span class="ff n" style="width:${Math.max(f[2],14)}%;background:${['#0f766e','#14b8a6','#2dd4bf','#15803d'][i]}">${fmt(f[1])}</span></span><span class="fp n">${f[2]}%</span></div>`).join('')}</div>
+        <div class="srcs">${SALLA.srcs.map(s=>`<div class="tile"><div class="tl">${s[0]}</div><div class="tv n">${s[1]}</div><div class="ts">تحويل · <span class="n">${s[2]}</span></div></div>`).join('')}</div>
+      </div>
+      <div class="card"><div class="ct"><h3>أداء أقسام المتجر (فجوة إنستجرام)</h3>
+        <div class="seg"><button data-g="rev" class="${sa.g==='rev'?'on':''}">الإيراد</button><button data-g="ord" class="${sa.g==='ord'?'on':''}">الطلبات</button><button data-g="ig" class="${sa.g==='ig'?'on':''}">حصة إنستجرام %</button></div></div>
+        ${hbars(g)}
+      </div>
+    </div>
+
+    <div class="grid g2 mt">
+      <div class="card"><div class="ct"><h3>أعلى المنتجات أداءً ٢٠٢٦</h3><span class="hint">الإيراد بالريال</span></div>
+        ${hbars(SALLA.top.map(t=>({n:t[0],v:t[1]})))}</div>
+      <div class="card"><div class="ct"><h3>طرق الدفع</h3></div>
+        <div class="donutbox">${donut(SALLA.pay.map(p=>({n:p[0],v:p[1],c:p[2]})),100,'1,328','طلب')}
+          <div class="legend">${SALLA.pay.map(p=>`<div class="li" style="cursor:default"><span class="sq" style="background:${p[2]}"></span><span>${p[0]}</span><span></span><span class="p n">${p[1]}%</span></div>`).join('')}</div></div></div>
+    </div>
+
+    <div class="card mt"><div class="ct"><h3>خلاصة سلة والفرص الفورية</h3><span class="pill p-brand">أثر مقدر ٣٩.٥–٧٩ك ر.س</span></div>
+      <div class="grid g3">
+        <div><div class="sumhead ok" style="margin-top:0">ما نجح</div><div class="sl"><i class="ok">✓</i>«ربط كلود» حقق ١٢١ طلباً (٧٤٪ في ٣ أيام)</div></div>
+        <div><div class="sumhead bad" style="margin-top:0">الفجوات</div><div class="sl"><i class="bad">!</i>الإنجاز البحثي والتيمي (٤٩٪ دخل) بلا حضور إنستجرام (٠–٢.٧٪)</div><div class="sl"><i class="bad">!</i>١٬١٠٠ طلب مجهول المصدر + ٧١ منتجاً بلا تصنيف</div></div>
+        <div><div class="sumhead br" style="margin-top:0">الفرص</div><div class="sl"><i class="br">→</i>حملات بريدية لـ ٥٬٥٧٢ عميلاً خاملاً ومسجلاً</div><div class="sl"><i class="br">→</i>إعادة إتاحة «ربط كلود» وتوحيد UTM والأكواد</div></div>
+      </div>
+    </div>`;
+  }
+  $('#t-sa').innerHTML = head + body;
+  const R=$('#t-sa');
+  R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{sa.view=b.dataset.v;renderSalla();});
+  R.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{sa.m=b.dataset.m;renderSalla();});
+  R.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{sa.g=b.dataset.g;renderSalla();});
+}
+
+/* ============ النشرات ============ */
+const NL = [
+  {k:'esh', n:'نشرة إشعار', aud:'القطاع غير الربحي والأوقاف', c:'#0f766e', g:'+54%', gp:'p-ok', subs:3140, iss:294, open:'20.8%', click:'0.8%',
+    ch:{t:'معدل النقر حسب نوع المحتوى (%)', rows:[['أخبار القطاع والأوقاف',1.28],['مقال تحريري أصلي',1.24],['التقنية والذكاء الاصطناعي',1.04],['سلسلة أليكس (مترجم)',0.66],['مترجم عام',0.39]]},
+    ok:['نمو القائمة +٥٤٪ وإلغاء شبه معدوم'], bad:['٦٧.٤٪ فتحات آلية أمريكية'], go:['اعتماد النقر كمؤشر رئيسي','توثيق SPF/DKIM وتنظيف المرتد']},
+  {k:'thl', n:'نشرة ثُلث', aud:'القراءة والثقافة (كل ثلاثاء)', c:'#4f46e5', g:'+7 (30ي)', gp:'p-ok', subs:2679, iss:237, open:'21.1%', click:'1.19%',
+    ch:{t:'وجهات نقرات نشرة ثُلث (%)', rows:[['موقع نديم',41.9],['تطبيق نديم',30.7],['متجر سلة',13],['منصات التواصل',8.2],['الأرشيف',6.1]]},
+    ok:['انتظام ٥ سنوات (٢٢٥ ثلاثاء)'], bad:['هبوط الفتح لـ ٢١.١٪ والنقر لـ ١.١٩٪'], go:['أرشفة الملغين والخاملين للنزول عن ٢٬٥٠٠','توثيق النطاق وإعادة رسالة الترحيب']},
+  {k:'muh', n:'نشرة المحصّل', aud:'طلاب العلم والباحثين', c:'#d97706', g:'-2 (30ي)', gp:'p-bad', subs:2442, iss:140, open:'23.95%', click:'1.12%',
+    ch:{t:'استراتيجية الإرسال ومعدل النقر (%)', rows:[['القائمة الكاملة',1.38],['شرائح صغيرة (مارس–سبتمبر)',1.24],['العودة للكاملة (أكتوبر–ديسمبر)',0.90]]},
+    ok:['انتظام أسبوعي وتسليم ٩٩.٤٪'], bad:['توقف النمو (-٢ في ٣٠ يوماً)'], go:['تفعيل فلتر البوتات وتوثيق النطاق','أرشفة ١٧٠ ملغي اشتراك']}
+];
+const NL_OPEN = {esh:{2022:44,2023:43,2024:39,2025:27,2026:20.8}, thl:{2022:46,2023:45,2024:40,2025:28,2026:21.1}, muh:{2024:47,2025:29,2026:23.95}};
+const NL_CLICK = {thl:{2022:4.5,2023:1.9,2024:2.4,2025:1.8,2026:1.19}, esh:{2023:0.3,2024:0.45,2025:1.05,2026:0.8}, muh:{2024:1.1,2025:1.85,2026:1.12}};
+const nlState = {sel:'all'};
+function lineChart(series, ymax, unit){
+  const W=560,H=230,L=36,Rr=14,T=14,B=30, yrs=[2022,2023,2024,2025,2026];
+  const X = y => L + (yrs.indexOf(y))*(W-L-Rr)/(yrs.length-1);
+  const Y = v => T + (1 - v/ymax)*(H-T-B);
+  const ticks=[0,ymax/4,ymax/2,ymax*3/4,ymax];
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img">`;
+  s += ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(t)+4}" font-size="11" fill="var(--muted)" text-anchor="end">${+t.toFixed(1)}</text>`).join('');
+  s += yrs.map(y=>`<text x="${X(y)}" y="${H-8}" font-size="11.5" fill="var(--muted)" text-anchor="middle">${y}</text>`).join('');
+  series.forEach(se=>{
+    const pts = Object.keys(se.d).map(Number).sort().map(y=>[X(y),Y(se.d[y]),se.d[y]]);
+    const dim = nlState.sel!=='all' && nlState.sel!==se.k;
+    s += `<g opacity="${dim?.18:1}"><polyline fill="none" stroke="${se.c}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>`;
+    s += pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="var(--card)" stroke="${se.c}" stroke-width="2"><title>${se.n}: ${p[2]}${unit}</title></circle>`).join('') + '</g>';
+  });
+  return s+'</svg>';
+}
+function nlCard(x, full){
+  return `<div class="card nl" style="--nc:${x.c}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div><h3>${x.n}</h3><div class="aud">${x.aud}</div></div><span class="pill ${x.gp} n">${x.g}</span></div>
+    <div class="grid g2" style="margin-top:12px;gap:10px">
+      <div class="tile"><div class="tl">المشتركون</div><div class="tv n">${fmt(x.subs)}</div></div>
+      <div class="tile"><div class="tl">الأعداد المرسلة</div><div class="tv n">${fmt(x.iss)}</div></div>
+      <div class="tile"><div class="tl">معدل الفتح</div><div class="tv n">${x.open}</div></div>
+      <div class="tile"><div class="tl">معدل النقر</div><div class="tv n">${x.click}</div></div>
+    </div>
+    ${full?`<div class="subh">${x.ch.t}</div>${hbars(x.ch.rows.map(r=>({n:r[0],v:r[1],c:x.c,lab:r[1].toFixed(2)})))}`:''}
+  </div>`;
+}
+function nlSummary(x){
+  return `<div class="card"><div class="ct"><h3>${x.n} — الخلاصة</h3></div>
+    ${x.ok.map(t=>`<div class="sl"><i class="ok">✓</i>${t}</div>`).join('')}
+    ${x.bad.map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}
+    ${x.go.map(t=>`<div class="sl"><i class="br">→</i>${t}</div>`).join('')}</div>`;
+}
+function renderNL(){
+  const sel=nlState.sel, one = NL.find(x=>x.k===sel);
+  const ser = (src)=>NL.map(x=>({k:x.k,n:x.n,c:x.c,d:src[x.k]}));
+  $('#t-nl').innerHTML = `
+  <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="seg"><button data-s="all" class="${sel==='all'?'on':''}">مقارنة الكل (٣)</button>${NL.map(x=>`<button data-s="${x.k}" class="${sel===x.k?'on':''}">${x.n}</button>`).join('')}</div>
+    <span style="color:var(--muted);font-size:14px">إجمالي القوائم: ${ar(8261)} مشتركاً · ${ar(671)} عدداً</span>
+  </div>
+  <div class="warnbox mt"><b>⚠ تنبيه تقني مشترك للثلاث نشرات:</b>
+    <div>• ٥٤–٦٨٪ فتحات آلية أمريكية (لا تعتمد معدل الفتح وحده)</div>
+    <div>• توثيق SPF/DKIM/DMARC غير مكتمل</div>
+    <div>• ثلث والمحصّل تجاوزا حد خطة Mailchimp (٢٬٥٠٠)</div>
+  </div>
+  ${one? `<div class="grid g2 mt">${nlCard(one,true)}${nlSummary(one)}</div>`
+       : `<div class="grid g3 mt">${NL.map(x=>nlCard(x,true)).join('')}</div>`}
+  <div class="grid g2 mt">
+    <div class="card linechart"><div class="ct"><h3>تطور معدل الفتح عبر السنوات (%)</h3><span class="pill p-bad">تراجع مستمر عبر الـ٣ نشرات</span></div>
+      ${lineChart(ser(NL_OPEN),50,'%')}<div class="lgd">${NL.map(x=>`<span><span class="dot" style="background:${x.c}"></span>${x.n}</span>`).join('')}</div></div>
+    <div class="card linechart"><div class="ct"><h3>تطور معدل النقر الحقيقي (%)</h3><span class="pill p-brand">المؤشر الأصدق للأداء</span></div>
+      ${lineChart(ser(NL_CLICK),5,'%')}<div class="lgd">${NL.map(x=>`<span><span class="dot" style="background:${x.c}"></span>${x.n}</span>`).join('')}</div></div>
+  </div>
+  ${one?'':`<div class="grid g3 mt">${NL.map(nlSummary).join('')}</div>`}`;
+  $('#t-nl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{nlState.sel=b.dataset.s;renderNL();});
+}
+
+/* ============ خطة الدمج ============ */
+const UMB_CUR = [
+  {k:'munsit', n:'مظلة منصت (الصوتيات)', c:'#16a34a', s:'تبقى مستقلة مع قنواتها التخصصية بتليجرام', main:'munsit'},
+  {k:'jard', n:'مظلة قراء الجرد (القراءة)', c:'#7c3aed', s:'الحساب الرئيسي لمجتمعات القراءة والإرشاد', main:'jard'},
+  {k:'nadeem', n:'مظلة نديم (الشركة والثقافة)', c:'#6d28d9', s:'الحساب الأساسي للشركة ويستوعب ٥ مبادرات', main:'nadeem'},
+  {k:'muhassal', n:'مظلة المحصّل (العلم والبحث)', c:'#d97706', s:'الحساب الرئيسي لطلاب العلم ويستوعب ٤ مبادرات', main:'muhassal'},
+  {k:'apps', n:'التطبيقات المستقلة (٣ منتجات)', c:'#2563eb', s:'تطبيق نديم · سيرة (+ مجلس نديم) · مرايا', main:null}
+];
+const UMB_PRO = [
+  {k:'nadeem', n:'نديم @nadiimco — القراءة والمجتمعات', c:'#6d28d9', s:'جمع الجمهور وبناء المجتمع · يبيع تسجيلات اللقاءات والمجتمعات والاشتراكات', main:'nadeem'},
+  {k:'muhassal', n:'المحصّل @almohassel — العلم الشرعي والبحث والدورات', c:'#d97706', s:'واجهة البيع الأساسية للدورات عبر سلة · كل سلسلة مربوطة بدورتها برابط متتبع', main:'muhassal'},
+  {k:'munsit', n:'منصت — الإنصات الصوتي', c:'#16a34a', s:'تجربة الاستماع · مقاطع قصيرة توجه للاستماع الكامل والتسجيل', main:'munsit'},
+  {k:'jard', n:'قرّاء الجرد @qrajrd — الجرد والقراءة المكثفة', c:'#7c3aed', s:'إعادة تسخينه بمحتوى أسبوعي وموعد جرد واضح · يبيع مقعداً في الجرد', main:'jard'},
+  {k:'riyada', n:'الريادة الاجتماعية — الأثر والشراكات', c:'#0f766e', s:'قصص الأثر وبناء الثقة والشراكات، لا بيع دورات مباشر', main:'riyada'},
+  {k:'apps', n:'التطبيقات (٣ منتجات)', c:'#2563eb', s:'خارج الإغلاق والدمج · محتوى كل مساق يوجه لتطبيقه المناسب', main:null}
+];
+const PRO_CHANGED = {
+  ruwad:'ينتقل من قراء الجرد إلى نديم', zamala:'ينتقل من قراء الجرد إلى نديم',
+  riyada:'يصبح مساقاً مستقلاً بدل الدمج تحت نديم', roma:'ينتقل من نديم إلى الريادة الاجتماعية'
+};
+const PRO_ACT = { riyada:'مساق مستقل للأثر والشراكات (لينكدإن يبقى)', roma:'حساب لينكدإن واحد تحت الريادة الاجتماعية', nameer:'محسوم: مبادرة مستقلة تحت المحصّل؛ يوتيوب يبقى' };
+const mg = {view:'cur', f:'all'};
+function renderMerge(){
+  const pro = mg.view==='pro';
+  const U = pro?UMB_PRO:UMB_CUR, key = pro?'p':'u';
+  const groups = U.map(u=>{
+    const mem = INITS.filter(o=>o[key]===u.k).sort((a,b)=>(a.id===u.main?-1:b.id===u.main?1:b.tot-a.tot));
+    return {...u, mem, tot: mem.reduce((a,o)=>a+o.tot,0)};
+  });
+  const shown = groups.filter(g=>mg.f==='all'||g.k===mg.f);
+  const shortN = {munsit:'منصت', jard:'قراء الجرد', nadeem:'نديم', muhassal:'المحصل', riyada:'الريادة الاجتماعية', apps: pro?'التطبيقات':'تطبيقات مستقلة'};
+  const merged = INITS.filter(o=> pro ? (o.p!=='apps' && o.p!=='munsit' && o.id!==({nadeem:'nadeem',muhassal:'muhassal',jard:'jard',riyada:'riyada'}[o.p])) : /^دمج/.test(o.dec)).length;
+
+  const memRow = (o,u)=>{
+    const isMain = o.id===u.main;
+    const ch = pro && PRO_CHANGED[o.id];
+    const act = pro && PRO_ACT[o.id] ? PRO_ACT[o.id] : o.act;
+    const tag = isMain?'<span class="pill p-brand">الحساب الرئيسي</span>' : o.dec==='تحويل لسيرة'?'<span class="pill p-blue">تحويل</span>' : (u.k==='apps')?'<span class="pill p-mute">منتج مستقل</span>' : (u.k==='munsit')?'<span class="pill p-mute">قناة تخصصية</span>' : '<span class="pill p-warn">يُدمج تدريجياً</span>';
+    return `<div class="mem"><div><div class="mn"><span class="dot" style="background:${ST[o.st].c}" title="${ST[o.st].n}"></span>${esc(o.n)} ${tag}${ch?`<span class="pill p-blue">تغيّر: ${ch}</span>`:''}</div><div class="ma">${esc(act)}</div></div><div class="mv n">${fmt(o.tot)}</div></div>`;
+  };
+
+  let html = `
+  <div class="card filters">
+    <div class="frow"><span class="fl">الخطة</span>
+      <div class="seg"><button data-v="cur" class="${!pro?'on':''}">الخطة الحالية (٤ + ٣)</button><button data-v="pro" class="${pro?'on':''}">مقترح المساقات الخمسة (٥ + ٣)</button></div>
+    </div>
+    <div class="frow"><span class="fl">المظلة المستهدفة</span>
+      <button class="chip ${mg.f==='all'?'on':''}" data-f="all">الكل (${ar(groups.length)} مجموعات)</button>
+      ${groups.map(g=>`<button class="chip ${mg.f===g.k?'on':''}" data-f="${g.k}">${shortN[g.k]}</button>`).join('')}
+    </div>
+  </div>
+
+  <div class="grid g4 mt">
+    <div class="card kpi"><div class="lab">الوضع الحالي</div><div class="val"><span class="n">22</span><small>مبادرة</small></div><div class="meta"><span>٦١ حساباً متفرقاً</span></div></div>
+    <div class="card kpi"><div class="lab">${pro?'المساقات الرئيسية':'المظلات الرئيسية'}</div><div class="val n" style="color:var(--brand)">${pro?'5 + 3':'4 + 3'}</div><div class="meta"><span>${pro?'٥ مساقات + ٣ تطبيقات منتجات':'٤ مظلات + ٣ تطبيقات منتجات'}</span></div></div>
+    <div class="card kpi"><div class="lab">مبادرات تُدمج تدريجياً</div><div class="val n" style="color:var(--amber)">${merged}</div><div class="meta"><span>${pro?'+ مجلس نديم يتحول لسيرة':'مع الحفاظ على تليجرام ويوتيوب النشط'}</span></div></div>
+    <div class="card kpi"><div class="lab">قاعدة الجمهور الموحّدة</div><div class="val n">634.1K</div><div class="meta"><span>تركيز الجهد وتقليل الهدر</span></div></div>
+  </div>
+
+  ${pro?`<div class="lede mt"><b>مقترحات منظومة نديم على السوشيال ميديا</b> · خمسة حسابات، خمسة مساقات، هوية واحدة — محتوى وبيع ودورات وتطبيقات<br>
+    <span style="font-size:13.5px;color:var(--muted)">مقترح للمناقشة والعرض، لا يُطبق على أي حساب إلا بقرار الإدارة.</span></div>`:''}
+
+  <div class="grid g2 mt">${shown.map(g=>`
+    <div class="card umb" style="--uc:${g.c}">
+      <div class="uh"><div><h3>${g.n}</h3><div class="us">${g.s}</div></div>
+        <div><div class="ut n">${K(g.tot)}</div><div class="uc2">${ar(g.mem.length)} مبادرات</div></div></div>
+      ${g.mem.map(o=>memRow(o,g)).join('')}
+    </div>`).join('')}</div>`;
+
+  if(pro) html += proposalSections();
+  $('#t-mg').innerHTML = html;
+  const R=$('#t-mg');
+  R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mg.view=b.dataset.v;mg.f='all';renderMerge();});
+  R.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{mg.f=b.dataset.f;renderMerge();});
+}
+function proposalSections(){
+  const tc = {nadeem:'#6d28d9',muhassal:'#d97706',munsit:'#16a34a',jard:'#7c3aed',riyada:'#0f766e'};
+  return `
+  <div class="card mt"><div class="ct"><h3>الاستنتاج الأساسي</h3></div>
+    <div style="color:var(--ink2);font-size:15px">المنظومة ليست صفحة محتوى واحدة، بل خمسة مساقات، وكل مساق مظلة تحتها مبادرات ومنتجات لها محتواها ودوراتها. لذلك لا تنفع سلسلة واحدة لكل حساب، ولا ينفع تقليد نموذج صفحة واحدة. الحل: هوية موحدة للخمسة، ولكل مساق وظيفة واضحة في رحلة الجمهور من الاكتشاف إلى التسجيل والشراء، وكل مبادرة سلسلة مسماة داخل مظلتها مربوطة بمنتجها.</div></div>
+
+  <div class="grid g2 mt">
+    <div class="card"><div class="ct"><h3>الهوية الواحدة للخمسة</h3></div>
+      <ol class="ol">
+        <li>اسم مستخدم واسم عرض بنفس القالب: الاسم بالعربية | الاسم بالإنجليزية.</li>
+        <li>صورة بروفايل بنفس الشكل مع لون مميز لكل مساق.</li>
+        <li>بايو بنفس التركيبة: وعد للمتابع في جملة واحدة + نداء فعل واحد.</li>
+        <li>أغلفة منشورات بنفس الشبكة والخط، واسم المبادرة ظاهر على الغلاف.</li>
+        <li>هايلايت بنفس الترتيب في كل حساب: ابدأ هنا، المنتجات، الدورات، الأسئلة، تواصل.</li>
+        <li>المتابعة منضبطة: حسابات المنظومة فقط، لاكتشاف باقي المساقات.</li>
+      </ol></div>
+    <div class="card"><div class="ct"><h3>بايوهات مقترحة</h3></div>
+      ${[['nadeem','نديم','نقرأ معًا ونبني مجتمعًا حول الكتاب — اشترك في النشرة وسجّل في لقاءاتنا 👇'],['muhassal','المحصّل','علم شرعي وبحث ودورات بإتقان — تصفح الدورات واشترك 👇'],['munsit','منصت','نُحسن الإنصات للوحي والكتب — استمع وسجّل 👇'],['jard','قرّاء الجرد','جرد وقراءة مكثفة بموعد ثابت — سجّل في الجرد القادم 👇'],['riyada','الريادة الاجتماعية','أثر يبقى ومبادرات تصنع فرقًا — تابع قصصنا وشارك 👇']].map(b=>`<div class="bio"><span class="bn"><span class="dot" style="background:${tc[b[0]]}"></span>${b[1]}</span><span style="color:var(--ink2);font-size:14.5px">${b[2]}</span></div>`).join('')}
+    </div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card"><div class="ct"><h3>ترتيب الروابط في كل حساب</h3></div>
+      <ol class="ol">
+        <li>التسجيل أو المنتج الحالي.</li>
+        <li>قناة تلجرام أو النشرة.</li>
+        <li>الموقع أو التطبيق.</li>
+        <li>منتج مجاني صغير يبني علاقة.</li>
+        <li>حدث مؤقت يحذف بانتهائه.</li>
+      </ol>
+      <div style="margin-top:8px;font-size:13.5px;color:var(--muted)">عنوان كل رابط بصيغة فعل: اشترك، سجّل، حمّل، اقرأ.</div></div>
+    <div class="card"><div class="ct"><h3>مزيج المحتوى والبيع داخل كل حساب</h3></div>
+      <div class="mix"><div style="width:60%;background:#0f766e">٦٠٪ قيمة</div><div style="width:25%;background:#4f46e5">٢٥٪ منتج</div><div style="width:15%;background:#d97706">١٥٪ بيع</div></div>
+      <div style="font-size:14px;color:var(--ink2);margin-top:10px">كل مبادرة لها سلسلتها وموعدها الثابت، وكل سلسلة مربوطة بمنتجها: منشور إرث يوجه لدورة إرث، لا لرابط عام. هذا هو علاج ضعف النقرات: المحتوى مربوط بمنتج محدد برابط مباشر متتبع لكل مبادرة وحملة.</div>
+      <div class="subh" style="margin-bottom:4px">أشكال المحتوى</div>
+      <ol class="ol" style="font-size:14px">
+        <li>كاروسيل سؤال أو فكرة من مكتبة المبادرة.</li><li>اقتباس أو مقولة مع تعليق قصير.</li><li>توصيات وقوائم: كتب، حلقات، دورات.</li><li>مقطع قصير من لقاء أو دورة، آخره توجيه واحد.</li><li>منشور المنتج: ماذا سيتعلم المشترك، لمن، ومتى يبدأ.</li><li>محتوى من الجمهور: مراجعات قراء، أسئلة، تجارب مشتركين.</li><li>منشور مشترك بين المساقات عند تقاطع المواضيع.</li>
+      </ol></div>
+  </div>
+
+  <div class="grid g2 mt">
+    <div class="card"><div class="ct"><h3>دور كل منصة</h3></div>
+      <div class="plt"><b><span class="dot" style="background:${PL.ig.c}"></span>إنستجرام</b><span>الاكتشاف والهوية والبيع البصري، واجهة المحل.</span></div>
+      <div class="plt"><b><span class="dot" style="background:${PL.x.c}"></span>X</b><span>النقاش والانتشار السريع والخيوط والاقتباسات، حساب لكل مساق بنفس منطق التجميع، لا نسخة من إنستجرام. قائمة حسابات X مطلوبة قبل تسمية ما يغلق عليها.</span></div>
+      <div class="plt"><b><span class="dot" style="background:${PL.tg.c}"></span>تلجرام</b><span>القناة المملوكة والاحتفاظ والبيع. قناة لكل مساق تنزل فيها المواعيد والتسجيلات والعروض وملخصات المحتوى. عند هذا الجمهور تلجرام أقوى من النشرة البريدية.</span></div>
+      <div class="plt"><b><span class="dot" style="background:${PL.fb.c}"></span>فيسبوك</b><span>يأتي دوره بعد حسم إنستجرام وX، بنفس هيكل المساقات.</span></div>
+    </div>
+    <div class="card"><div class="ct"><h3>التطبيقات والقياس</h3></div>
+      <div style="font-size:14.5px;color:var(--ink2)">حسابات التطبيقات (سيرة، مرايا، تطبيق نديم) خارج الإغلاق والدمج تمامًا، لكنها جزء من المنظومة: محتوى كل مساق يوجه لتطبيقه المناسب، والتطبيق يرجع المستخدم للمحتوى والدورات. لا محتوى منفصل للتطبيق، بل محتوى واحد يخدم الاثنين. مجلس نديم غير مفعّل حالياً، وخطته أن يتحول لسيرة.</div>
+      <div class="subh">القياس</div>
+      <div style="font-size:14.5px;color:var(--ink2)">لا يقاس النجاح بإعجاب كل منشور، بل بالنقرات المتتبعة، والتسجيلات، والمبيعات في سلة، وانتقال المتابعين للمظلة، ونمو قنوات تلجرام. مراجعة شهرية لكل مساق: أي سلسلة تجلب تسجيلًا، وأي منتج لا يتحرك رغم المحتوى.</div>
+    </div>
+  </div>
+
+  <div class="card mt"><div class="ct"><h3>قرارات مطلوبة</h3></div>
+    <div class="dec"><span class="dn">١</span><span>اعتماد المساقات الخمسة وهويتها الموحدة.</span></div>
+    <div class="dec"><span class="dn">٢</span><span><span class="done">تأكيد موضوع نمير: مبادرة مستقلة أم مرايا باسم آخر.</span> <span class="pill p-ok">محسوم: نمير مبادرة مستقلة تحت المحصّل</span></span></div>
+    <div class="dec"><span class="dn">٣</span><span>إرسال قائمة حسابات X لتسمية ما يجمع ويغلق عليها.</span></div>
+  </div>`;
+}
+
+/* ============ تشغيل ============ */
+$('#q').addEventListener('input', e=>{
+  prState.q = e.target.value; prState.detail=null; renderProducts();
+  if(curTab!=='pr') showTab('pr');
+});
+$('#darkBtn').onclick = ()=>document.body.classList.toggle('dark');
+$('#printBtn').onclick = ()=>window.print();
+renderOverview(); renderProducts(); renderSalla(); renderNL(); renderMerge();
+</script>
+</body>
+</html>
