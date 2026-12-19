@@ -720,10 +720,10 @@ function renderNL(){
 
 /* ============ خطة الدمج ============ */
 const UMB_CUR = [
-  {k:'munsit', n:'مظلة منصت (الصوتيات)', c:'#16a34a', s:'تبقى مستقلة مع قنواتها التخصصية بتليجرام', main:'munsit'},
-  {k:'jard', n:'مظلة قراء الجرد (القراءة)', c:'#7c3aed', s:'الحساب الرئيسي لمجتمعات القراءة والإرشاد', main:'jard'},
-  {k:'nadeem', n:'مظلة نديم (الشركة والثقافة)', c:'#6d28d9', s:'الحساب الأساسي للشركة ويستوعب ٥ مبادرات', main:'nadeem'},
-  {k:'muhassal', n:'مظلة المحصّل (العلم والبحث)', c:'#d97706', s:'الحساب الرئيسي لطلاب العلم ويستوعب ٤ مبادرات', main:'muhassal'},
+  {k:'munsit', n:'مظلة منصت', c:'#16a34a', s:'تبقى مستقلة مع قنواتها التخصصية بتليجرام', main:'munsit'},
+  {k:'jard', n:'مظلة قراء الجرد', c:'#7c3aed', s:'الحساب الرئيسي لمجتمعات القراءة والإرشاد', main:'jard'},
+  {k:'nadeem', n:'مظلة نديم', c:'#6d28d9', s:'تضم ٦ مبادرات: الحساب الأساسي للشركة و٥ مبادرات تُدمج تحته', main:'nadeem'},
+  {k:'muhassal', n:'مظلة المحصّل', c:'#d97706', s:'تضم ٥ مبادرات: الحساب الرئيسي لطلاب العلم و٤ مبادرات تُدمج تحته', main:'muhassal'},
   {k:'apps', n:'التطبيقات المستقلة (٣ منتجات)', c:'#2563eb', s:'تطبيق نديم · سيرة (+ مجلس نديم) · مرايا', main:null}
 ];
 const UMB_PRO = [
@@ -755,14 +755,14 @@ function renderMerge(){
     const isMain = o.id===u.main;
     const ch = pro && PRO_CHANGED[o.id];
     const act = pro && PRO_ACT[o.id] ? PRO_ACT[o.id] : o.act;
-    const tag = isMain?'<span class="pill p-brand">الحساب الرئيسي</span>' : o.dec==='تحويل لسيرة'?'<span class="pill p-blue">تحويل</span>' : (u.k==='apps')?'<span class="pill p-mute">منتج مستقل</span>' : (u.k==='munsit')?'<span class="pill p-mute">قناة تخصصية</span>' : '<span class="pill p-warn">يُدمج تدريجياً</span>';
-    return `<div class="mem"><div><div class="mn"><span class="dot" style="background:${ST[o.st].c}" title="${ST[o.st].n}"></span>${esc(o.n)} ${tag}${ch?`<span class="pill p-blue">تغيّر: ${ch}</span>`:''}</div><div class="ma">${esc(act)}</div></div><div class="mv n">${fmt(o.tot)}</div></div>`;
+    const tag = isMain?'<span class="pill p-brand">الحساب الرئيسي</span>' : o.dec==='تحويل لسيرة'?'<span class="pill p-blue">تحويل إلى سيرة</span>' : (u.k==='apps')?'<span class="pill p-mute">منتج مستقل</span>' : (u.k==='munsit')?'<span class="pill p-mute">قناة تخصصية</span>' : '<span class="pill p-warn">يُدمج تدريجياً</span>';
+    return `<div class="mem"><div><div class="mn"><span class="dot" style="background:${ST[o.st].c}" title="${ST[o.st].n}"></span>${esc(o.n)} ${tag}${ch?`<span class="pill p-blue">تغيّر: ${ch}</span>`:''}</div><div class="ma">${PL_ORDER.filter(k=>o.b[k]).sort((a,b)=>o.b[b]-o.b[a]).map(k=>`${PL[k].n} ${fmt(o.b[k])}`).join(' · ')}</div><div class="ma">${esc(act)}</div></div><div class="mv n">${fmt(o.tot)}</div></div>`;
   };
 
   let html = `
   <div class="card filters">
     <div class="frow"><span class="fl">الخطة</span>
-      <div class="seg"><button data-v="cur" class="${!pro?'on':''}">الخطة الحالية (٤ + ٣)</button><button data-v="pro" class="${pro?'on':''}">مقترح المساقات الخمسة (٥ + ٣)</button></div>
+      <span class="pill p-brand">الخطة الحالية</span>
     </div>
     <div class="frow"><span class="fl">المظلة المستهدفة</span>
       <button class="chip ${mg.f==='all'?'on':''}" data-f="all">الكل (${ar(groups.length)} مجموعات)</button>
@@ -772,22 +772,18 @@ function renderMerge(){
 
   <div class="grid g4 mt">
     <div class="card kpi"><div class="lab">الوضع الحالي</div><div class="val"><span class="n">22</span><small>مبادرة</small></div><div class="meta"><span>٦١ حساباً متفرقاً</span></div></div>
-    <div class="card kpi"><div class="lab">${pro?'المساقات الرئيسية':'المظلات الرئيسية'}</div><div class="val n" style="color:var(--brand)">${pro?'5 + 3':'4 + 3'}</div><div class="meta"><span>${pro?'٥ مساقات + ٣ تطبيقات منتجات':'٤ مظلات + ٣ تطبيقات منتجات'}</span></div></div>
-    <div class="card kpi"><div class="lab">مبادرات تُدمج تدريجياً</div><div class="val n" style="color:var(--amber)">${merged}</div><div class="meta"><span>${pro?'+ مجلس نديم يتحول لسيرة':'مع الحفاظ على تليجرام ويوتيوب النشط'}</span></div></div>
-    <div class="card kpi"><div class="lab">قاعدة الجمهور الموحّدة</div><div class="val n">634.1K</div><div class="meta"><span>تركيز الجهد وتقليل الهدر</span></div></div>
+    <div class="card kpi"><div class="lab">${pro?'المساقات الرئيسية':'الجهات الرئيسية'}</div><div class="val n" style="color:var(--brand)">${pro?'5 + 3':'7'}</div><div class="meta"><span>${pro?'٥ مساقات + ٣ تطبيقات منتجات':'٤ مظلات و٣ تطبيقات'}</span></div></div>
+    <div class="card kpi"><div class="lab">مبادرات تُدمج تدريجياً</div><div class="val n" style="color:var(--amber)">${merged}</div><div class="meta"><span>${pro?'+ مجلس نديم يتحول لسيرة':'مع الإبقاء على تليجرام ويوتيوب النشطين'}</span></div></div>
+    <div class="card kpi"><div class="lab">إجمالي المتابعين</div><div class="val n">634,063</div><div class="meta"><span>مجموع المظلات والتطبيقات</span></div></div>
   </div>
-
-  ${pro?`<div class="lede mt"><b>مقترحات منظومة نديم على السوشيال ميديا</b> · خمسة حسابات، خمسة مساقات، هوية واحدة — محتوى وبيع ودورات وتطبيقات<br>
-    <span style="font-size:13.5px;color:var(--muted)">مقترح للمناقشة والعرض، لا يُطبق على أي حساب إلا بقرار الإدارة.</span></div>`:''}
 
   <div class="grid g2 mt">${shown.map(g=>`
     <div class="card umb" style="--uc:${g.c}">
       <div class="uh"><div><h3>${g.n}</h3><div class="us">${g.s}</div></div>
-        <div><div class="ut n">${K(g.tot)}</div><div class="uc2">${ar(g.mem.length)} مبادرات</div></div></div>
+        <div><div class="ut n">${fmt(g.tot)}</div><div class="uc2">إجمالي المتابعين على كل المنصات</div><div class="uc2">${ar(g.mem.length)} مبادرات</div></div></div>
       ${g.mem.map(o=>memRow(o,g)).join('')}
     </div>`).join('')}</div>`;
 
-  if(pro) html += proposalSections();
   $('#t-mg').innerHTML = html;
   const R=$('#t-mg');
   R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mg.view=b.dataset.v;mg.f='all';renderMerge();});
