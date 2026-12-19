@@ -572,8 +572,8 @@ const SALLA = {
   months:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر*'],
   sales:[25,3,2,16,10,25,25,10,11,25,7,4],
   orders:[190,18,13,109,49,161,209,153,63,234,88,41],
-  funnel:[['زيارة المتجر',18040,100],['إضافة للسلة',1470,8.2],['استعراض السلة',1430,8],['إتمام الشراء',1330,7.42]],
-  srcs:[['مباشر / غير معروف','8.83%','1,120 طلب · 141K ر.س'],['إنستجرام','4.41%','168 طلب · 19.9K ر.س'],['فيسبوك','11.48%','48 طلب · 3.7K ر.س']],
+  funnel:[['زيارات المتجر',18040,100],['أضافوا منتجاً للسلة',1470,8.2],['فتحوا السلة',1430,8],['أتمّوا الشراء',1330,7.42]],
+  srcs:[['مباشر أو غير معروف المصدر','8.83%','1,120 طلب · 141K ر.س'],['إنستجرام','4.41%','168 طلب · 19.9K ر.س'],['فيسبوك','11.48%','48 طلب · 3.7K ر.س']],
   groups:[['الإنجاز البحثي',64931,40,299,2.7],['التراث التيمي',15103,9.3,79,0],['مداد (الكتابة)',14619,9,37,21.6],['مجتمع نبرة',14580,9,245,26.9],['برامج «رحلة مع»',13707,8.4,187,20.3],['الحكّاء',11925,7.3,53,30.2],['أدوات AI',11112,6.8,184,2.7],['نادي مستنار',8723,5.4,159,13.8]],
   top:[['الإنجاز البحثي - ٢٩',20155],['الإنجاز البحثي - ٢٨',19752],['الحكّاء للأثر الثقافي',11925],['الإنجاز البحثي - ٣١',11609],['الإنجاز البحثي - ٣٠',10485],['قراءة نصوص ابن تيمية',9711],['مداد - النسخة الثانية',9581],['ربط كلود بالشاملة',8349]],
   pay:[['مدى',53.7,'#0f766e'],['بطاقة ائتمانية',35.1,'#4f46e5'],['مجاني',6.1,'#94a3b8'],['حوالة بنكية',2.9,'#f59e0b'],['Apple / STC Pay',2.2,'#db2777']]
@@ -601,7 +601,7 @@ function renderSalla(){
       <div class="card kpi"><div class="ic">▤</div><div class="lab">صافي المبيعات ٢٠٢٦</div><div class="val"><span class="n">162,395</span><small>ر.س</small></div><div class="meta"><span>خصومات ${ar(21904)} ر.س</span></div></div>
       <div class="card kpi"><div class="ic">◎</div><div class="lab">الطلبات المنفذة</div><div class="val n">1,328</div><div class="meta"><span class="pill p-ok">تنفيذ ${N('98.9%')}</span><span>${ar(953)} مشترياً</span></div></div>
       <div class="card kpi"><div class="ic">◍</div><div class="lab">متوسط السلة</div><div class="val"><span class="n">122.3</span><small>ر.س</small></div><div class="meta"><span>المدفوعة ١٣٠٫٢ ر.س</span></div></div>
-      <div class="card kpi"><div class="ic">%</div><div class="lab">معدل التحويل</div><div class="val n">7.42%</div><div class="meta"><span>${ar(20490)} زيارة للمتجر</span></div></div>
+      <div class="card kpi"><div class="ic">%</div><div class="lab">نسبة الزيارات التي انتهت بشراء</div><div class="val n">7.42%</div><div class="meta"><span>${ar(20490)} زيارة للمتجر</span></div></div>
       <div class="card kpi"><div class="ic">◌</div><div class="lab">فرصة الاستعادة</div><div class="val n">3,644</div><div class="meta"><span class="pill p-warn">عميل خامل</span><span>+${ar(2338)} بلا شراء</span></div></div>
       <div class="card kpi"><div class="ic">↻</div><div class="lab">العائدون للشراء ٢٠٢٦</div><div class="val n">391</div><div class="meta"><span>٤١٪ من مشتري السنة</span></div></div>
     </div>
@@ -613,13 +613,13 @@ function renderSalla(){
     </div>
 
     <div class="grid g2 mt">
-      <div class="card"><div class="ct"><h3>قمع التحويل ومصادر الطلبات (٢٠٢٦)</h3><span class="pill p-bad">٩١.٨٪ يغادرون قبل السلة</span></div>
+      <div class="card"><div class="ct"><h3>من زيارة المتجر إلى الشراء، وطلبات كل مصدر (٢٠٢٦)</h3><span class="pill p-bad">٩١.٨٪ يغادرون قبل السلة</span></div>
         <div class="funnel">${SALLA.funnel.map((f,i)=>`<div class="fr"><span>${f[0]}</span><span class="ftr"><span class="ff n" style="width:${Math.max(f[2],14)}%;background:${['#0f766e','#14b8a6','#2dd4bf','#15803d'][i]}">${fmt(f[1])}</span></span><span class="fp n">${f[2]}%</span></div>`).join('')}</div>
-        <div class="srcs">${SALLA.srcs.map(s=>`<div class="tile"><div class="tl">${s[0]}</div><div class="tv n">${s[1]}</div><div class="ts">تحويل · <span class="n">${s[2]}</span></div></div>`).join('')}</div>
+        <div style="font-size:12.5px;color:var(--muted);margin-top:8px">النسب من إجمالي زيارات المتجر</div><div class="srcs">${SALLA.srcs.map(s=>`<div class="tile"><div class="tl">${s[0]}</div><div class="tv n">${s[1]}</div><div class="ts">نسبة الشراء · <span class="n">${s[2]}</span></div></div>`).join('')}</div>
       </div>
-      <div class="card"><div class="ct"><h3>أداء أقسام المتجر (فجوة إنستجرام)</h3>
-        <div class="seg"><button data-g="rev" class="${sa.g==='rev'?'on':''}">الإيراد</button><button data-g="ord" class="${sa.g==='ord'?'on':''}">الطلبات</button><button data-g="ig" class="${sa.g==='ig'?'on':''}">حصة إنستجرام %</button></div></div>
-        ${hbars(g)}
+      <div class="card"><div class="ct"><h3>أداء أقسام المتجر</h3>
+        <div class="seg"><button data-g="rev" class="${sa.g==='rev'?'on':''}">الإيراد</button><button data-g="ord" class="${sa.g==='ord'?'on':''}">الطلبات</button><button data-g="ig" class="${sa.g==='ig'?'on':''}">نسبة طلبات إنستجرام</button></div></div>
+        ${sa.g==='ig'?'<div style="font-size:12.5px;color:var(--muted);margin-bottom:8px">نسبة طلبات كل قسم التي جاءت من إنستجرام</div>':''}${hbars(g)}
       </div>
     </div>
 
@@ -631,11 +631,11 @@ function renderSalla(){
           <div class="legend">${SALLA.pay.map(p=>`<div class="li" style="cursor:default"><span class="sq" style="background:${p[2]}"></span><span>${p[0]}</span><span></span><span class="p n">${p[1]}%</span></div>`).join('')}</div></div></div>
     </div>
 
-    <div class="card mt"><div class="ct"><h3>خلاصة سلة والفرص الفورية</h3><span class="pill p-brand">أثر مقدر ٣٩.٥–٧٩ك ر.س</span></div>
+    <div class="card mt"><div class="ct"><h3>خلاصة سلة والفرص الفورية</h3></div>
       <div class="grid g3">
-        <div><div class="sumhead ok" style="margin-top:0">ما نجح</div><div class="sl"><i class="ok">✓</i>«ربط كلود» حقق ١٢١ طلباً (٧٤٪ في ٣ أيام)</div></div>
-        <div><div class="sumhead bad" style="margin-top:0">الفجوات</div><div class="sl"><i class="bad">!</i>الإنجاز البحثي والتيمي (٤٩٪ دخل) بلا حضور إنستجرام (٠–٢.٧٪)</div><div class="sl"><i class="bad">!</i>١٬١٠٠ طلب مجهول المصدر + ٧١ منتجاً بلا تصنيف</div></div>
-        <div><div class="sumhead br" style="margin-top:0">الفرص</div><div class="sl"><i class="br">→</i>حملات بريدية لـ ٥٬٥٧٢ عميلاً خاملاً ومسجلاً</div><div class="sl"><i class="br">→</i>إعادة إتاحة «ربط كلود» وتوحيد UTM والأكواد</div></div>
+        <div><div class="sumhead ok" style="margin-top:0">ما نجح</div><div class="sl"><i class="ok">✓</i>«ربط كلود» حقق ١٢١ طلباً، ٧٤٪ منها في ٣ أيام فقط</div><div class="sl"><i class="ok">✓</i>٣٥٫٨٪ من المشترين عادوا للشراء، ويمثلون ٧٠٫٤٪ من الدخل</div><div class="sl"><i class="ok">✓</i>الإنجاز البحثي حقق ٤٠٪ من إيراد المتجر</div></div>
+        <div><div class="sumhead bad" style="margin-top:0">الفجوات</div><div class="sl"><i class="bad">!</i>١٬١٢٠ طلباً (نحو ٨٤٪ من طلبات ٢٠٢٦) مسجّل مصدرها «مباشر أو غير معروف»، فلا نعرف أي قناة جلبتها</div><div class="sl"><i class="bad">!</i>الإنجاز البحثي والتراث التيمي يمثلان ٤٩٪ من الإيراد، ونسبة طلباتهما من إنستجرام بين ٠ و٢٫٧٪</div><div class="sl"><i class="bad">!</i>٧١ منتجاً بلا تصنيف</div></div>
+        <div><div class="sumhead br" style="margin-top:0">الفرص</div><div class="sl"><i class="br">→</i>إضافة وسم تتبع ثابت (UTM) لكل رابط ننشره وكود خصم لكل قناة، فيُعرف مصدر كل طلب</div><div class="sl"><i class="br">→</i>حملة بريدية للعملاء الخاملين (٣٬٦٤٤) وللمسجلين الذين لم يشتروا (٢٬٣٣٨)</div><div class="sl"><i class="br">→</i>إعادة إتاحة «ربط كلود»</div></div>
       </div>
     </div>`;
   }
