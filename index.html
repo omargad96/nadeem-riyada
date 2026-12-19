@@ -382,7 +382,7 @@ function renderOverview(){
   const cnt = k=>F.filter(o=>o.st===k).length;
   const active = (ov.tr!=='all')+(ov.st!=='all')+(ov.dec!=='all')+(!!ov.pl);
   const plTot = {}; PL_ORDER.forEach(k=>plTot[k]=F.reduce((a,o)=>a+(o.b[k]||0),0));
-  const plRows = PL_ORDER.filter(k=>plTot[k]>0).sort((a,b)=>plTot[b]-plTot[a]).map(k=>({k, n:PL[k].n, v:plTot[k], c:PL[k].c, pc:(plTot[k]/tot*100).toFixed(1)+'%', on: ov.pl?ov.pl===k:undefined}));
+  const plRows = PL_ORDER.filter(k=>plTot[k]>0).sort((a,b)=>plTot[b]-plTot[a]).map(k=>a({n:PL[k].n, v:plTot[k], c:PL[k].c, pc:(plTot[k]/tot*100).toFixed(1)+'%'}));
   const top = F.slice().sort(sortDesc).slice(0,6).map(o=>({k:o.id, n:o.n, v:o.tot, c:TR[o.tr].c, dot:ST[o.st].c, lab:K(o.tot)}));
   const trParts = TR_ORDER.map(k=>({k, n:TR[k].n, c:TR[k].c, v:F.filter(o=>o.tr===k).reduce((a,o)=>a+o.tot,0)})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v);
 
@@ -396,7 +396,6 @@ function renderOverview(){
       <select class="sel" id="ovSt"><option value="all">كل الحالات</option>${Object.keys(ST).map(k=>`<option value="${k}" ${ov.st===k?'selected':''}>${ST[k].n}</option>`).join('')}</select>
       <span class="fl" style="margin-inline-start:12px">المظلة</span>
       <select class="sel" id="ovDec"><option value="all">كل قرارات الدمج</option>${DEC.map(d=>`<option ${ov.dec===d?'selected':''}>${d}</option>`).join('')}</select>
-      ${ov.pl?`<span class="pill p-brand">المنصة: ${PL[ov.pl].n}</span>`:''}
       ${active?`<button class="reset" id="ovReset" style="margin-inline-start:auto">✕ تصفير الفلاتر (${ar(F.length)}/${ar(22)})</button>`:''}
     </div>
   </div>
@@ -404,43 +403,35 @@ function renderOverview(){
   <div class="grid g3 mt">
     <div class="card kpi"><div class="ic">◎</div><div class="lab">إجمالي المتابعين</div><div class="val n">${fmt(tot)}</div>
       <div class="meta"><span class="pill p-brand">${N(F.length)} مبادرة</span><span class="pill p-mute">${N(acc)} حساباً</span></div></div>
-    <div class="card kpi"><div class="ic">◔</div><div class="lab">حالة النشاط</div><div class="val"><span class="n">${cnt('a')}</span><small>نشط</small></div>
-      <div class="meta"><span class="pill p-bad">${N(cnt('x'))} متوقف</span><span class="pill p-warn">${N(cnt('s'))} موسمي</span>${cnt('n')?`<span class="pill p-blue">${N(cnt('n'))} لم يُحلّل</span>`:''}</div></div>
+    <div class="card kpi"><div class="ic">◔</div><div class="lab">حالة المبادرات</div><div class="val"><span class="n">${cnt('a')}</span><small>نشطة</small></div>
+      <div class="meta"><span class="pill p-bad">${N(cnt('x'))} متوقفة</span><span class="pill p-warn">${N(cnt('s'))} موسمية</span>${cnt('n')?`<span class="pill p-blue">${N(cnt('n'))} لم تُحلَّل</span>`:''}</div></div>
     <div class="card kpi"><div class="ic">▤</div><div class="lab">مبيعات سلة ٢٠٢٦</div><div class="val"><span class="n">162.4K</span><small>ر.س</small></div>
-      <div class="meta"><span class="pill p-ok">تحويل ${N('7.42%')}</span><span>${ar(1328)} طلباً</span></div></div>
+      <div class="meta"><span class="pill p-ok">نسبة الشراء من الزيارات ${N('7.42%')}</span><span>${ar(1328)} طلباً</span></div></div>
     <div class="card kpi"><div class="ic">✉</div><div class="lab">مشتركو النشرات</div><div class="val n">8,261</div>
       <div class="meta"><span>${ar(3)} نشرات · ${ar(671)} عدداً</span></div></div>
-    <div class="card kpi"><div class="ic">♪</div><div class="lab">بودكاست منصت</div><div class="val n">~18M</div>
+    <div class="card kpi"><div class="ic">♪</div><div class="lab">بودكاست منصت</div><div class="val"><span class="n" style="font-size:22px">نحو ١٨ مليون</span><small>تشغيل</small></div>
       <div class="meta"><span>${ar(1401)} حلقة · ${ar(614)} يوتيوب</span></div></div>
-    <div class="card kpi"><div class="ic">⇄</div><div class="lab">أثر خطة الدمج</div><div class="val"><span class="n">22 ← 7</span></div>
-      <div class="meta"><span class="pill p-brand">٤ مظلات + ٣ تطبيقات</span></div></div>
+    <div class="card kpi"><div class="ic">⇄</div><div class="lab">نتيجة الدمج</div><div class="val"><span class="n">22 ← 7</span></div>
+      <div class="meta"><span class="pill p-brand">من ٢٢ مبادرة إلى ٧ جهات رئيسية: ٤ مظلات و٣ تطبيقات</span></div></div>
   </div>
 
   <div class="grid g2 mt">
-    <div class="card"><div class="ct"><h3>توزيع المتابعين حسب المنصة</h3><span class="hint">اضغط على منصة للفلترة</span></div>
+    <div class="card"><div class="ct"><h3>توزيع المتابعين حسب المنصة</h3></div>
       <div id="ovPl">${plRows.length?hbars(plRows):'<div class="empty">لا توجد بيانات</div>'}</div></div>
-    <div class="card"><div class="ct"><h3>أكبر المبادرات جمهوراً</h3><span class="hint">اضغط لعرض تقرير المنتج</span></div>
+    <div class="card"><div class="ct"><h3>أكبر المبادرات جمهوراً</h3><span class="hint">aإجمالي المتابعين على كل المنصات · اضغط لفتح المنتج</span></div>
       <div id="ovTop">${top.length?hbars(top):'<div class="empty">لا توجد مبادرات</div>'}</div></div>
   </div>
 
   <div class="grid g2 mt">
-    <div class="card"><div class="ct"><h3>خريطة الجمهور حسب المسار</h3><span class="hint">اضغط على مسار للفلترة</span></div>
-      <div class="donutbox" id="ovTr">${donut(trParts, tot, K(tot), 'متابع', true)}
+    <div class="card"><div class="ct"><h3>خريطة الجمهور حسب المسار</h3></div>
+      <div class="donutbox" id="ovTr">${donut(trParts, tot, K(tot), 'متابع', false)}
         <div class="legend">${trParts.map(p=>`<div class="li" data-k="${p.k}"><span class="sq" style="background:${p.c}"></span><span>${p.n}</span><span class="v n">${fmt(p.v)}</span><span class="p n">${(p.v/tot*100).toFixed(1)}%</span></div>`).join('')}</div>
       </div></div>
-    <div class="card"><div class="ct"><h3>ملخص تنفيذي سريع</h3><span class="pill p-mute">بدون حشو</span></div>
-      <div class="sumhead ok">✓ أبرز نقاط القوة</div>
-      <div class="sl"><i class="ok">✓</i>٦٣٤ألف متابع و١.٨٦م ر.س مبيعات تاريخية</div>
-      <div class="sl"><i class="ok">✓</i>ولاء قوي: ٣٥.٨٪ مكرر شراء = ٧٠.٤٪ دخل</div>
-      <div class="sl"><i class="ok">✓</i>تفوق الصوتيات (منصت) وبرنامج الإنجاز (٤٠٪ سلة)</div>
-      <div class="sumhead bad">! أبرز الفجوات</div>
-      <div class="sl"><i class="bad">!</i>تشتت ٦١ حساباً وتوقف ٨ مبادرات تماماً</div>
-      <div class="sl"><i class="bad">!</i>غياب الربط وضعف النقرات والتتبع (UTM)</div>
-      <div class="sl"><i class="bad">!</i>٣٬٦٤٤ عميلاً خاملاً + بوتات النشرات (٦٧٪)</div>
-      <div class="sumhead br">→ الأولويات العاجلة</div>
-      <div class="sl"><i class="br">→</i>تنفيذ خطة الدمج إلى ٤ مظلات + ٣ تطبيقات</div>
-      <div class="sl"><i class="br">→</i>حملة استعادة للخاملين + ربط الإنجاز بإنستجرام</div>
-      <div class="sl"><i class="br">→</i>توثيق نطاق النشرات (SPF/DKIM) وفتح أرشيف يوتيوب</div>
+    <div class="card"><div class="ct">a<h3>المشاكل الرئيسية</h3></div>
+      <div class="sl"><i class="bad">!</i>٦١ حساباً موزعة على ٢٢ مبادرة، و${ar(INITS.filter(o=>o.st==='x').length)} مبادرات حساباتها متوقفة</div>
+      <div class="sl"><i class="bad">!</i>١٬١٢٠ طلباً في سلة (نحو ٨٤٪ من طلبات ٢٠٢٦) لا يُعرف مصدرها</div>
+      <div class="sl"><i class="bad">!</i>٣٬٦٤٤ عميلاً خاملاً في سلة</div>
+      <div class="sl"><i class="bad">!</i>نحو ٦٧٪ من فتحات نشرة إشعار آلية، فمعدل الفتح لا يعبّر عن قرّاء حقيقيين</div>
     </div>
   </div>
 
@@ -457,8 +448,6 @@ function renderOverview(){
   R.querySelector('#ovSt').onchange=e=>{ov.st=e.target.value;renderOverview();};
   R.querySelector('#ovDec').onchange=e=>{ov.dec=e.target.value;renderOverview();};
   const rs=R.querySelector('#ovReset'); if(rs) rs.onclick=()=>{Object.assign(ov,{tr:'all',st:'all',dec:'all',pl:null});renderOverview();};
-  R.querySelectorAll('#ovPl [data-k]').forEach(b=>b.onclick=()=>{ov.pl = ov.pl===b.dataset.k?null:b.dataset.k;renderOverview();});
-  R.querySelectorAll('#ovTr [data-k]').forEach(b=>b.addEventListener('click',()=>{ov.tr = ov.tr===b.dataset.k?'all':b.dataset.k;renderOverview();}));
   R.querySelectorAll('#ovTop [data-k], tr.r').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.k)));
   R.querySelectorAll('[role="button"]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}}));
 }
