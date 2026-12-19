@@ -614,9 +614,8 @@ function renderSalla(){
     </div>
 
     <div class="grid g2 mt">
-      <div class="card"><div class="ct"><h3>من زيارة المتجر إلى الشراء، وطلبات كل مصدر (٢٠٢٦)</h3><span class="pill p-bad">٩١.٨٪ يغادرون قبل السلة</span></div>
-        <div class="funnel">${SALLA.funnel.map((f,i)=>`<div class="fr"><span>${f[0]}</span><span class="ftr"><span class="ff n" style="width:${Math.max(f[2],14)}%;background:${['#0f766e','#14b8a6','#2dd4bf','#15803d'][i]}">${fmt(f[1])}</span></span><span class="fp n">${f[2]}%</span></div>`).join('')}</div>
-        <div style="font-size:12.5px;color:var(--muted);margin-top:8px">النسب من إجمالي زيارات المتجر</div><div class="srcs">${SALLA.srcs.map(s=>`<div class="tile"><div class="tl">${s[0]}</div><div class="tv n">${s[1]}</div><div class="ts">نسبة الشراء · <span class="n">${s[2]}</span></div></div>`).join('')}</div>
+      <div class="card"><div class="ct"><h3>من زيارة المتجر إلى الشراء، وطلبات كل مصدر (٢٠٢٦)</h3><span class="pill p-brand">من كل ١٠٠ زيارة، نحو ٧ انتهت بطلب</span></div>
+        <div class="grid g2" style="gap:10px">${SALLA.funnel.map((f,i)=>`<div class="tile"><div class="tl">${f[0]}</div><div class="tv n">${fmt(f[1])}</div><div class="ts">${i===0?'إجمالي زيارات المتجر':'<span class="n">'+String(f[2]).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'</span> من كل ١٠٠ زيارة'}</div></div>`).join('')}</div><div class="srcs">${SALLA.srcs.map(s=>`<div class="tile"><div class="tl">${s[0]}</div><div class="tv n">${s[1]}</div><div class="ts">نسبة الشراء · <span class="n">${s[2]}</span></div></div>`).join('')}</div>
       </div>
       <div class="card"><div class="ct"><h3>أداء أقسام المتجر</h3>
         <div class="seg"><button data-g="rev" class="${sa.g==='rev'?'on':''}">الإيراد</button><button data-g="ord" class="${sa.g==='ord'?'on':''}">الطلبات</button><button data-g="ig" class="${sa.g==='ig'?'on':''}">نسبة طلبات إنستجرام</button></div></div>
