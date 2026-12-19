@@ -709,12 +709,7 @@ function renderNL(){
   </div>
   ${one? `<div class="grid g2 mt">${nlCard(one,true)}${nlSummary(one)}</div>`
        : `<div class="grid g3 mt">${NL.map(x=>nlCard(x,true)).join('')}</div>`}
-  <div class="grid g2 mt">
-    <div class="card linechart"><div class="ct"><h3>تطور معدل الفتح عبر السنوات (%)</h3><span class="pill p-bad">تراجع مستمر عبر الـ٣ نشرات</span></div>
-      ${lineChart(ser(NL_OPEN),50,'%')}<div class="lgd">${NL.map(x=>`<span><span class="dot" style="background:${x.c}"></span>${x.n}</span>`).join('')}</div></div>
-    <div class="card linechart"><div class="ct"><h3>تطور معدل النقر الحقيقي (%)</h3><span class="pill p-brand">المؤشر الأصدق للأداء</span></div>
-      ${lineChart(ser(NL_CLICK),5,'%')}<div class="lgd">${NL.map(x=>`<span><span class="dot" style="background:${x.c}"></span>${x.n}</span>`).join('')}</div></div>
-  </div>
+  ${(()=>{const yrs=[2022,2023,2024,2025,2026];const f=v=>v==null?'—':String(v).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪';const tb=src=>`<div class="mx"><table><thead><tr><th>النشرة</th>${yrs.map(y=>`<th>${ar(y)}</th>`).join('')}</tr></thead><tbody>${NL.map(x=>`<tr><td><span class="dot" style="background:${x.c}"></span> ${x.n}</td>${yrs.map(y=>`<td class="n"${y===2026?' style="font-weight:700"':''}>${f(src[x.k][y])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;return `<div class="card mt"><div class="ct"><h3>نسبة الفتح حسب السنة</h3><span class="pill p-bad">نسبة الفتح تنزل في النشرات الثلاث</span></div>${tb(NL_OPEN)}</div><div class="card mt"><div class="ct"><h3>نسبة النقر حسب السنة</h3><span class="pill p-brand">النقر أقرب لقراءة حقيقية من الفتح</span></div>${tb(NL_CLICK)}</div>`})()}
   ${one?'':`<div class="grid g3 mt">${NL.map(nlSummary).join('')}</div>`}`;
   $('#t-nl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{nlState.sel=b.dataset.s;renderNL();});
 }
