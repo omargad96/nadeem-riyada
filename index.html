@@ -313,8 +313,8 @@ const INITS = [
 ];
 INITS.forEach(o=>{o.tot=Object.values(o.b).reduce((a,v)=>a+v,0)});
 const MERGE2 = {
-  nadeem:{u:'solo',dec:'يبقى مستقلاً',act:'يبقى حساب الشركة الأساسي، ولا إغلاق'},
-  riyada:{u:'solo',dec:'يبقى مستقلاً',act:'يبقى كما هو، مستقل عن نديم لاختلاف المجال'},
+  nadeem:{u:'solo',dec:'يبقى مستقلاً',act:'يبقى كما هو، ولا إغلاق'},
+  riyada:{u:'solo',dec:'يبقى مستقلاً',act:'يبقى حساب الشركة الأساسي، مستقل عن نديم لاختلاف المجال'},
   nabra:{u:'solo',dec:'يبقى مستقلاً',act:'يبقى كما هو ويتوسع لبرامج الكتابة'},
   munsit:{u:'munsit',dec:'يبقى مستقلاً',act:'تبقى حساباً رئيسياً مستقلاً'},
   khatma:{u:'munsit',dec:'ضمن منصت',act:'تبقى ضمن منصت (تليجرام لا يُغلق)',b:{tg:64385},plx:'تليجرام: حسابان ٣٣٬٧٠٠ و٣٠٬٦٨٥'},
@@ -744,7 +744,7 @@ const UMB_CUR = [
   {k:'jard', n:'مظلة قراء الجرد', c:'#7c3aed', s:'يبقى الحساب وتندرج تحته مجتمعات القراءة (مستنار حالياً)', main:'jard'},
   {k:'muhassal', n:'مظلة المحصّل', c:'#d97706', s:'حساب التراث التيمي يتحول إلى حساب المحصّل، وتنضم إليه المبادرات الأخرى', main:'turath'},
   {k:'ruwad', n:'رواد القراءة', c:'#0ea5e9', s:'يبقى حساب مسار الاستشارات والدراسات، وتنضم إليه زمالة قراء', main:'ruwad'},
-  {k:'solo', n:'حسابات تبقى مستقلة', c:'#6d28d9', s:'نديم (حساب الشركة) والريادة الاجتماعية ونبرة', main:null},
+  {k:'solo', n:'حسابات تبقى مستقلة', c:'#6d28d9', s:'الريادة الاجتماعية (حساب الشركة) ونديم ونبرة', main:null},
   {k:'apps', n:'التطبيقات', c:'#2563eb', s:'تطبيق نديم ومرايا يبقيان، وأرجوحة متوقفة لحين قرار التطبيق', main:null},
   {k:'closed', n:'تُغلق نهائياً', c:'#6b7280', s:'مجلس نديم ونادي أطروحة ورومة', main:null}
 ];
@@ -764,7 +764,7 @@ const PRO_ACT = { riyada:'مساق مستقل للأثر والشراكات (ل�
 const mg = {view:'cur', f:'all'};
 function renderMerge(){
   const groups = UMB_CUR.map(u=>{
-    const mem = INITS.filter(o=>o.u===u.k).sort((a,b)=>(a.id===u.main?-1:b.id===u.main?1:b.tot-a.tot));
+    const mem = INITS.filter(o=>o.u===u.k).sort((a,b)=>{const f=u.main||(u.k==='solo'?'riyada':null);return a.id===f?-1:b.id===f?1:b.tot-a.tot});
     return {...u, mem, tot: mem.reduce((a,o)=>a+o.tot,0)};
   });
   const shown = groups.filter(g=>mg.f==='all'||g.k===mg.f);
