@@ -267,6 +267,7 @@ body.dark .warnbox{background:#2a2110;border-color:#5c4513;color:#fcd34d}
   <section class="tab" id="t-mg"></section>
 </main>
 
+<script src="data/napp.js"></script>
 <script>
 /* ============ البيانات ============ */
 const PL = {
@@ -291,7 +292,7 @@ const INITS = [
  {id:'nadeem', n:'نديم', tr:'corp', st:'a', acc:7, last:'2026-12-09', b:{x:36647,fb:7400,ig:24300,tg:4320,yt:14527,wa:1400,li:427}, d:'الحساب الرسمي للشركة والموقع', note:'١٧٤ مادة · ٤٣٢ألف مشاهدة يوتيوب', dec:'يبقى مستقلاً', act:'لا إغلاق (مظلة الشركة)', u:'nadeem', p:'nadeem'},
  {id:'riyada', n:'الريادة الاجتماعية', tr:'corp', st:'x', acc:3, last:'2021-06-06', b:{x:2185,ig:107,li:803}, d:'حساب رسمي مؤسسي للشركة', note:'متوقف منذ ٢٠٢١ · دمج لنديم', dec:'دمج تحت نديم', act:'إغلاق إكس وإنستجرام؛ لينكدإن يبقى', u:'nadeem', p:'riyada'},
  {id:'roma', n:'رومة', tr:'corp', st:'x', acc:1, last:null, b:{li:194}, d:'مبادرة شركات ناشئة', note:'حساب لينكدإن واحد فقط', dec:'دمج تحت نديم', act:'حساب لينكدإن واحد (لا قرار إغلاق حالياً)', u:'nadeem', p:'riyada'},
- {id:'app', n:'تطبيق نديم', tr:'app', st:'n', acc:4, last:'2026-12-09', b:{x:1208,fb:39,ig:6895,tt:881}, d:'تطبيق إلكتروني للقراءة', note:'المبادرة الوحيدة قيد التحليل', dec:'يبقى (منتج)', act:'لا إغلاق', u:'apps', p:'apps'},
+ {id:'app', n:'تطبيق نديم', tr:'app', st:'a', acc:4, last:'2026-12-18', b:{x:1208,fb:39,ig:7100,tt:885}, d:'تطبيق إلكتروني للقراءة', note:'إنستجرام ٢٫٠٨ مليون مشاهدة · تيك توك ٣٣٬٥٩٦ مشاهدة (١ يناير – ١٨ ديسمبر ٢٠٢٦)', dec:'يبقى (منتج)', act:'لا إغلاق', u:'apps', p:'apps'},
  {id:'sira', n:'سيرة', tr:'app', st:'s', acc:2, last:'2026-11-27', b:{x:2861,ig:3678}, d:'تطبيق للتعرف على السيرة النبوية', note:'٣٬٦٧٠ متابعاً · ٥٤٫٥٪ من مشاهدات ٢٠٢٦ في ٢٥–٢٨ فبراير', dec:'يبقى (منتج)', act:'لا إغلاق (+ استقبال قناة مجلس نديم)', u:'apps', p:'apps'},
  {id:'maraya', n:'مرايا', tr:'app', st:'s', acc:2, last:'2026-11-26', b:{x:509,ig:1167}, d:'تطبيق لتقديم الاستشارات', note:'تفاعل البرامج ١٩.٦٪ · ١٦ نقرة', dec:'يبقى (منتج)', act:'لا إغلاق', u:'apps', p:'apps'},
  {id:'orj', n:'أرجوحة', tr:'app', st:'x', acc:2, last:'2025-11-06', b:{x:79,ig:403}, d:'', note:'٤٠٤ متابعين · ١١ مشاهدة و٠ تفاعلات في ٢٠٢٦', dec:'دمج تحت نديم', act:'إغلاق تدريجي لإكس وإنستجرام', u:'nadeem', p:'nadeem'},
@@ -355,6 +356,33 @@ const EXTRA = {
     go:['استئناف النشر بمخزون ٤ أسابيع','إغلاق إنستجرام والتحويل للمحصّل','الإبقاء على إكس وتليجرام']
   }
 };
+
+/* بيانات تطبيق نديم اليومية (منصات إنستجرام وتيك توك) — data/napp.js */
+let APP=window.NAPP||null;
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const APP_COLS={ig:[['المشاهدات',1],['الوصول',2],['التفاعلات',3],['زيارات الملف',4],['النقرات',5],['المتابعات',6]],tt:[['المشاهدات',1],['الوصول',2],['زيارات الملف',3],['الإعجابات',4],['المشاركات',5],['التعليقات',6],['صافي المتابعات',7]]};
+function appMonthly(k){const a=APP[k],by={};a.days.forEach(d=>{const m=d[0].slice(5,7);const o=by[m]||(by[m]=a.keys.map(()=>0));a.keys.forEach((_,i)=>o[i]+=(d[i+1]||0))});return Object.keys(by).sort().map(m=>({m:+m-1,v:by[m]}));}
+function appBlock(id){
+  if(id!=='app'||!APP) return '';
+  return `<div class="grid g2 mt">${['ig','tt'].map(k=>{
+    const a=APP[k],tv=a.days.reduce((s,d)=>s+(d[1]||0),0);
+    const nf=k==='ig'?a.days.reduce((s,d)=>s+(d[6]||0),0):a.days.reduce((s,d)=>s+(d[7]||0),0);
+    const tot=a.keys.map((_,i)=>a.days.reduce((s,d)=>s+(d[i+1]||0),0));
+    const er=tot[1]?(tot[k==='ig'?2:3]/tot[1]*100):0;
+    const mon=appMonthly(k),mx=Math.max(...mon.map(x=>x.v[0]),1);
+    return `<div class="card platcard" style="--pc:${PL[k].c}">
+      <div class="ct"><h3>${PL[k].n} <span style="font-weight:500;color:var(--muted);font-size:13px">${esc(a.h)}</span></h3><span class="hint">١ يناير – ١٨ ديسمبر ٢٠٢٦ · ${ar(a.days.length)} يوماً</span></div>
+      <div class="grid g2" style="gap:10px">
+        <div class="tile"><div class="tl">المشاهدات</div><div class="tv n">${fmt(tot[0])}</div></div>
+        <div class="tile"><div class="tl">المتابعون الآن</div><div class="tv n">${fmt(a.followers)}</div><div class="ts n">+${fmt(nf)} ${k==='ig'?'متابعة جديدة':'صافي السنة'}</div></div>
+        <div class="tile"><div class="tl">الوصول</div><div class="tv n">${fmt(tot[1])}</div></div>
+        <div class="tile"><div class="tl">${k==='ig'?'التفاعلات':'الإعجابات والتعليقات'}</div><div class="tv n">${fmt(tot[k==='ig'?2:3])}${k==='tt'?' · '+fmt(tot[5]):''}</div><div class="ts n">${k==='ig'?er.toFixed(1)+'% من الوصول':fmt(tot[4])+' مشاركة'}</div></div>
+      </div>
+      <div class="ct mt" style="margin-bottom:4px"><h3 style="font-size:14px">المشاهدات الشهرية</h3></div>
+      <div class="cols">${mon.map(x=>`<div class="col"><span class="cv n">${K(x.v[0])}</span><span class="cb" style="height:${(x.v[0]/mx*120+3).toFixed(0)}px;background:${PL[k].c}"></span><span class="cl">${MONTHS[x.m]}</span></div>`).join('')}</div>
+      <div class="tbl mt"><table><thead><tr><th>الشهر</th>${APP_COLS[k].map(c=>`<th>${c[0]}</th>`).join('')}</tr></thead><tbody>${mon.map(x=>`<tr><td>${MONTHS[x.m]}</td>${x.v.map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr>`).join('')}<tr style="font-weight:700"><td>المجموع</td>${tot.map(v=>`<td class="n">${fmt(v)}</td>`).join('')}</tr></tbody></table></div>
+    </div>`}).join('')}</div>`;
+}
 
 /* ============ أدوات ============ */
 const $ = s => document.querySelector(s);
@@ -564,6 +592,7 @@ function renderDetail(id){
     </div>
   </div>
   ${o.note&&!ex?`<div class="insight mt"><span class="s">★</span>${esc(o.note)}</div>`:''}
+  ${appBlock(id)}
   ${ex?detailExtra(ex):''}`;
   const R=$('#t-pr');
   R.querySelector('#dBack').onclick=()=>{prState.detail=null;renderProducts();window.scrollTo(0,0);};
