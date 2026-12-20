@@ -763,30 +763,27 @@ const PRO_CHANGED = {
 const PRO_ACT = { riyada:'مساق مستقل للأثر والشراكات (لينكدإن يبقى)', roma:'حساب لينكدإن واحد تحت الريادة الاجتماعية', nameer:'محسوم: مبادرة مستقلة تحت المحصّل؛ يوتيوب يبقى' };
 const mg = {view:'cur', f:'all'};
 function renderMerge(){
-  const pro = mg.view==='pro';
-  const U = pro?UMB_PRO:UMB_CUR, key = pro?'p':'u';
-  const groups = U.map(u=>{
-    const mem = INITS.filter(o=>o[key]===u.k).sort((a,b)=>(a.id===u.main?-1:b.id===u.main?1:b.tot-a.tot));
+  const groups = UMB_CUR.map(u=>{
+    const mem = INITS.filter(o=>o.u===u.k).sort((a,b)=>(a.id===u.main?-1:b.id===u.main?1:b.tot-a.tot));
     return {...u, mem, tot: mem.reduce((a,o)=>a+o.tot,0)};
   });
   const shown = groups.filter(g=>mg.f==='all'||g.k===mg.f);
-  const shortN = {munsit:'منصت', jard:'قراء الجرد', nadeem:'نديم', muhassal:'المحصل', riyada:'الريادة الاجتماعية', apps: pro?'التطبيقات':'تطبيقات مستقلة'};
-  const merged = INITS.filter(o=> pro ? (o.p!=='apps' && o.p!=='munsit' && o.id!==({nadeem:'nadeem',muhassal:'muhassal',jard:'jard',riyada:'riyada'}[o.p])) : /^دمج/.test(o.dec)).length;
+  const shortN = {munsit:'منصت', jard:'قراء الجرد', muhassal:'المحصّل', ruwad:'رواد القراءة', solo:'مستقلة', apps:'التطبيقات', closed:'تُغلق'};
+  const cntTxt = n => n===1?'مبادرة واحدة':n===2?'مبادرتان':ar(n)+' مبادرات';
+  const plTxt = o => o.plx || PL_ORDER.filter(k=>o.b[k]).sort((a,b)=>o.b[b]-o.b[a]).map(k=>PL[k].n+' '+fmt(o.b[k])).join(' · ');
+  const mains = groups.filter(g=>g.main).length + groups.find(g=>g.k==='solo').mem.length;
+  const joined = groups.filter(g=>g.main).reduce((a,g)=>a+g.mem.filter(o=>o.id!==g.main).length,0);
+  const closed = groups.find(g=>g.k==='closed').mem.length;
 
   const memRow = (o,u)=>{
     const isMain = o.id===u.main;
-    const ch = pro && PRO_CHANGED[o.id];
-    const act = pro && PRO_ACT[o.id] ? PRO_ACT[o.id] : o.act;
-    const tag = isMain?'<span class="pill p-brand">الحساب الرئيسي</span>' : o.dec==='تحويل لسيرة'?'<span class="pill p-blue">تحويل إلى سيرة</span>' : (u.k==='apps')?'<span class="pill p-mute">منتج مستقل</span>' : (u.k==='munsit')?'<span class="pill p-mute">قناة تخصصية</span>' : '<span class="pill p-warn">يُدمج تدريجياً</span>';
-    return `<div class="mem"><div><div class="mn"><span class="dot" style="background:${ST[o.st].c}" title="${ST[o.st].n}"></span>${esc(o.n)} ${tag}${ch?`<span class="pill p-blue">تغيّر: ${ch}</span>`:''}</div><div class="ma">${PL_ORDER.filter(k=>o.b[k]).sort((a,b)=>o.b[b]-o.b[a]).map(k=>`${PL[k].n} ${fmt(o.b[k])}`).join(' · ')}</div><div class="ma">${esc(act)}</div></div><div class="mv n">${fmt(o.tot)}</div></div>`;
+    const tag = (isMain?'<span class="pill p-brand">الحساب الرئيسي</span> ':'') + (o.dec!=='يبقى مستقلاً'?`<span class="pill ${o.dec==='يُغلق'?'p-bad':'p-mute'}">${esc(o.dec)}</span>`:'');
+    return `<div class="mem"><div><div class="mn"><span class="dot" style="background:${ST[o.st].c}" title="${ST[o.st].n}"></span>${esc(o.n)} ${tag}</div><div class="ma">${esc(plTxt(o))}</div><div class="ma">${esc(o.act)}</div></div></div>`;
   };
 
   let html = `
   <div class="card filters">
-    <div class="frow"><span class="fl">الخطة</span>
-      <span class="pill p-brand">الخطة الحالية</span>
-    </div>
-    <div class="frow"><span class="fl">المظلة المستهدفة</span>
+    <div class="frow"><span class="fl">المجموعة</span>
       <button class="chip ${mg.f==='all'?'on':''}" data-f="all">الكل (${ar(groups.length)} مجموعات)</button>
       ${groups.map(g=>`<button class="chip ${mg.f===g.k?'on':''}" data-f="${g.k}">${shortN[g.k]}</button>`).join('')}
     </div>
@@ -794,21 +791,21 @@ function renderMerge(){
 
   <div class="grid g4 mt">
     <div class="card kpi"><div class="lab">الوضع الحالي</div><div class="val"><span class="n">22</span><small>مبادرة</small></div><div class="meta"><span>٦١ حساباً متفرقاً</span></div></div>
-    <div class="card kpi"><div class="lab">${pro?'المساقات الرئيسية':'الجهات الرئيسية'}</div><div class="val n" style="color:var(--brand)">${pro?'5 + 3':'7'}</div><div class="meta"><span>${pro?'٥ مساقات + ٣ تطبيقات منتجات':'٤ مظلات و٣ تطبيقات'}</span></div></div>
-    <div class="card kpi"><div class="lab">مبادرات تُدمج تدريجياً</div><div class="val n" style="color:var(--amber)">${merged}</div><div class="meta"><span>${pro?'+ مجلس نديم يتحول لسيرة':'مع الإبقاء على تليجرام ويوتيوب النشطين'}</span></div></div>
-    <div class="card kpi"><div class="lab">إجمالي المتابعين</div><div class="val n">634,063</div><div class="meta"><span>مجموع المظلات والتطبيقات</span></div></div>
+    <div class="card kpi"><div class="lab">الحسابات الرئيسية بعد القرارات</div><div class="val n" style="color:var(--brand)">${mains}</div><div class="meta"><span>٤ مظلات و٣ حسابات مستقلة، إضافة إلى التطبيقات</span></div></div>
+    <div class="card kpi"><div class="lab">مبادرات تنضم تحت حساب رئيسي</div><div class="val n" style="color:var(--amber)">${joined}</div><div class="meta"><span>مع الإبقاء على تليجرام ويوتيوب النشطين</span></div></div>
+    <div class="card kpi"><div class="lab">مبادرات تُغلق نهائياً</div><div class="val n" style="color:var(--bad)">${closed}</div><div class="meta"><span>مجلس نديم ونادي أطروحة ورومة</span></div></div>
   </div>
 
   <div class="grid g2 mt">${shown.map(g=>`
     <div class="card umb" style="--uc:${g.c}">
       <div class="uh"><div><h3>${g.n}</h3><div class="us">${g.s}</div></div>
-        <div><div class="ut n">${fmt(g.tot)}</div><div class="uc2">إجمالي المتابعين على كل المنصات</div><div class="uc2">${ar(g.mem.length)} مبادرات</div></div></div>
+        <div><div class="ut n">${fmt(g.tot)}</div><div class="uc2">إجمالي المتابعين على كل المنصات</div><div class="uc2">${cntTxt(g.mem.length)}</div></div></div>
+      ${hbars(g.mem.map(o=>({n:o.n,v:o.tot,c:g.c,lab:fmt(o.tot)})))}
       ${g.mem.map(o=>memRow(o,g)).join('')}
     </div>`).join('')}</div>`;
 
   $('#t-mg').innerHTML = html;
   const R=$('#t-mg');
-  R.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{mg.view=b.dataset.v;mg.f='all';renderMerge();});
   R.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{mg.f=b.dataset.f;renderMerge();});
 }
 function proposalSections(){
