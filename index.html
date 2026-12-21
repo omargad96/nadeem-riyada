@@ -235,6 +235,8 @@ body.dark .warnbox{background:#2a2110;border-color:#5c4513;color:#fcd34d}
   body{background:#fff}
   .card{box-shadow:none;break-inside:avoid}
 }
+.box{border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px}
+.tchi{font-weight:700;font-size:14.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
 </style>
 </head>
 <body>
@@ -443,12 +445,12 @@ const OV_PROBS = {
       'نمير ونادي أطروحة متوقفان؛ وأطروحة بلا منشور منذ ٤٧٦ يوماً',
       'المحصّل ينشر على يوتيوب (١٨٧٬٧١٦ مشاهدة) بينما إنستجرام ٢٬٩٠٢ متابع فقط',
       'نشرة المحصّل: القائمة نقصت مشتركين في آخر ٣٠ يوماً، و١٧٠ مشتركاً ألغوا الاشتراك ولا يزالون في القائمة'],
-  app:['١٥٫٣٪ فقط من زوار ملف تطبيق نديم على إنستجرام يتابعون (٦٬٠٣٠ من ٣٩٬٣٠٥)',
-       '١٢٣ يوماً وصولها أقل من ٥٠٠ في ٢٠٢٦',
+  app:['تطبيق نديم على إنستجرام: ٥٦٥٬٩٦٤ وصولاً، منها ٣٩٬٣٠٥ زاروا ملف الحساب (٦٫٩٪)، ومن زاروه ٦٬٠٣٠ تابعوا فقط (١٥٫٣٪). أي من كل ١٠٠ زائر للحساب، ١٥ فقط يتابعون، فالحساب لا يقنع الزائر بأن يتابع',
+       'تطبيق نديم على إنستجرام: في ١٢٣ يوماً من ٣٥٢ يوماً في ٢٠٢٦ (ثلث أيام السنة)، لم يصل المحتوى إلا لأقل من ٥٠٠ حساب. أي أن المحتوى في هذه الأيام لا يكاد ينتشر',
        '٢٬٠٩٧ نقرة على الروابط فقط من ٥٦٥٬٩٦٤ وصولاً (٠٫٤٪)',
-       'أرجوحة متوقفة: ٤٨٢ متابعاً و١١ مشاهدة في ٢٠٢٦',
-       'تيك توك تطبيق نديم: ١٤٧ يوماً بلا مشاهدات (٢٧ أبريل – ٢٠ سبتمبر)، و٧٨٪ من متابعاته في ٤ أيام (١–٤ ديسمبر)']
-};
+       'سيرة: ٥٤٫٥٪ من مشاهدات ٢٠٢٦ جاءت في ٢٥–٢٨ فبراير وحدها، وبقية السنة ضعيفة',
+       'مرايا: ١٬٦٧٦ متابعاً على منصتين (إنستجرام ١٬١٦٧ وإكس ٥٠٩)، وصغير جداً',
+       'أرجوحة متوقفة: ٤٨٢ متابعاً و١١ مشاهدة في ٢٠٢٦']};
 function ovFiltered(){
   return INITS.filter(o=>(ov.tr==='all'||o.tr===ov.tr)&&(ov.st==='all'||o.st===ov.st)&&(ov.dec==='all'||o.dec===ov.dec)&&(!ov.pl||o.b[ov.pl]));
 }
@@ -477,6 +479,19 @@ function renderOverview(){
     </div>
   </div>
 
+    <div class="card" style="margin-bottom:16px"><div class="ct"><h3>المشاكل الرئيسية${ov.tr==='all'?'':': '+TR[ov.tr].n}</h3></div>
+      ${(ov.tr==='all'?OV_OK.map(t=>`<div class="sl"><i class="ok">✓</i>${t}</div>`).join(''):'')}
+      ${(ov.tr==='all'?[
+        `٦١ حساباً موزعة على ٢٢ مبادرة، و${ar(INITS.filter(o=>o.st==='x').length)} مبادرات متوقفة`,
+        'قراء الجرد متوقفة منذ ١٠ أغسطس، ومعها أكبر جمهور في القراءة: ١١٣٬٠٧٥ متابعاً',
+        '١٬١٢٠ طلباً في سلة (٨٤٪ من طلبات ٢٠٢٦) بلا وسم UTM، فلا يُعرف من أي قناة جاء المشتري',
+        '٣٬٦٤٤ عميلاً خاملاً في سلة لم يشتروا منذ مدة',
+        '١٥٫٣٪ فقط من زوار ملف تطبيق نديم على إنستجرام يتابعون (٦٬٠٣٠ من ٣٩٬٣٠٥)',
+        'موقع نديم ينشر مرة كل أسبوعين تقريباً: وسيط ١٣ يوماً بين مادتين',
+        'نسبة فتح النشرات تنزل كل سنة: إشعار من ٤٤٪ (٢٠٢٢) إلى ٢٠٫٨٪ (٢٠٢٦)']:OV_PROBS[ov.tr]||[]).map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}
+    </div>
+</div>
+
   <div class="grid g3 mt">
     <div class="card kpi"><div class="ic">◎</div><div class="lab">إجمالي المتابعين</div><div class="val n">${fmt(tot)}</div>
       <div class="meta"><span class="pill p-brand">${N(F.length)} مبادرة</span><span class="pill p-mute">${N(acc)} حساباً</span></div></div>
@@ -487,7 +502,7 @@ function renderOverview(){
     <div class="card kpi"><div class="ic">✉</div><div class="lab">مشتركو النشرات</div><div class="val n">8,261</div>
       <div class="meta"><span>${ar(3)} نشرات · ${ar(671)} عدداً</span></div></div>
     <div class="card kpi"><div class="ic">♪</div><div class="lab">منصت على يوتيوب</div><div class="val"><span class="n">${fmt(614781)}</span><small>مشاهدة</small></div>
-      <div class="meta" style="font-size:12px;color:var(--muted)">مشاهدات قناة منصت على يوتيوب · آخر سنتين · المصدر: تقرير تحليل قناة منصت</div></div>
+      <div class="meta"><span class="pill p-mute">آخر سنتين</span><span>مصدر: تقرير تحليل قناة منصت</span></div></div>
     <div class="card kpi"><div class="ic">⇄</div><div class="lab">نتيجة الدمج</div><div class="val"><span class="n">٢٢ ← ٩</span></div>
   <div class="meta"><span class="pill p-brand">٧ حسابات رئيسية وتطبيقان، وتُغلق ٣ مبادرات</span></div></div>
   </div>
@@ -504,19 +519,6 @@ function renderOverview(){
       <div class="donutbox" id="ovTr">${donut(trParts, tot, K(tot), 'متابع', false)}
         <div class="legend">${trParts.map(p=>`<div class="li" data-k="${p.k}"><span class="sq" style="background:${p.c}"></span><span>${p.n}</span><span class="v n">${fmt(p.v)}</span><span class="p n">${(p.v/tot*100).toFixed(1)}%</span></div>`).join('')}</div>
       </div></div>
-    <div class="card"><div class="ct"><h3>المشاكل الرئيسية${ov.tr==='all'?'':': '+TR[ov.tr].n}</h3></div>
-      ${(ov.tr==='all'?OV_OK.map(t=>`<div class="sl"><i class="ok">✓</i>${t}</div>`).join(''):'')}
-      ${(ov.tr==='all'?[
-        `٦١ حساباً موزعة على ٢٢ مبادرة، و${ar(INITS.filter(o=>o.st==='x').length)} مبادرات متوقفة`,
-        'قراء الجرد متوقفة منذ ١٠ أغسطس، ومعها أكبر جمهور في القراءة: ١١٣٬٠٧٥ متابعاً',
-        '١٬١٢٠ طلباً في سلة (٨٤٪ من طلبات ٢٠٢٦) بلا وسم UTM، فلا يُعرف من أي قناة جاء المشتري',
-        '٣٬٦٤٤ عميلاً خاملاً في سلة لم يشتروا منذ مدة',
-        '١٥٫٣٪ فقط من زوار ملف تطبيق نديم على إنستجرام يتابعون (٦٬٠٣٠ من ٣٩٬٣٠٥)',
-        'موقع نديم ينشر مرة كل أسبوعين تقريباً: وسيط ١٣ يوماً بين مادتين',
-        'نسبة فتح النشرات تنزل كل سنة: إشعار من ٤٤٪ (٢٠٢٢) إلى ٢٠٫٨٪ (٢٠٢٦)']:OV_PROBS[ov.tr]||[]).map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}
-    </div>
-  </div>
-
   <div class="card mt"><div class="ct"><h3>مصفوفة التواجد الرقمي (${ar(F.length)} مبادرة × ${ar(9)} منصات)</h3><span class="hint">اضغط على أي صف لفتح تقرير المنتج الكامل</span></div>
     <div class="mx"><table>
       <thead><tr><th>المبادرة</th>${PL_ORDER.map(k=>`<th>${PL[k].n}</th>`).join('')}<th>الإجمالي</th></tr></thead>
@@ -550,6 +552,8 @@ function renderProducts(){
   const stOrd={a:0,s:1,n:2,x:3};
   F.sort(prState.sort==='acc'?(a,b)=>b.acc-a.acc||b.tot-a.tot:prState.sort==='st'?(a,b)=>stOrd[a.st]-stOrd[b.st]||b.tot-a.tot:sortDesc);
   $('#t-pr').innerHTML = `
+  <div class="card" style="margin-bottom:16px"><div class="ct"><h3>المشاكل الرئيسية في المنتجات</h3><span class="hint">حسب المسار</span></div>
+    <div class="grid g2">${TR_ORDER.map(k=>`<div class="box"><div class="tchi"><span class="dot" style="background:${TR[k].c}"></span>${TR[k].n}</div>${(OV_PROBS[k]||[]).map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>`).join('')}</div></div>
   <div class="card filters">
     <div class="frow"><span class="fl">المسار</span>
       <button class="chip ${prState.tr==='all'?'on':''}" data-tr="all">الكل</button>
@@ -574,16 +578,15 @@ function renderProducts(){
       ${stackBar(o)}${chips(o)}
       ${o.note?`<div class="star"><span style="color:#f59e0b">★</span> ${esc(o.note)}</div>`:''}
       <div class="pc-foot"><span class="pill p-mute">في خطة الدمج: ${esc(o.dec)}</span></div>
-      <div style="margin-top:8px">${(prodProbs(o).length?prodProbs(o):[TR[o.tr].n+': انظر المشاكل أدناه']).slice(0,3).map(t=>`<div class="sl" style="font-size:13.5px"><i class="bad">!</i>${t}</div>`).join('')}</div>
     </div>`).join('')}</div>`:'<div class="card mt empty">لا يوجد منتج يطابق البحث</div>'}
-  <div class="grid g2 mt">${TR_ORDER.map(k=>`<div class="card"><div class="ct"><h3 style="font-size:15px"><span class="dot" style="background:${TR[k].c}"></span> المشاكل الرئيسية: ${TR[k].n}</h3></div>${(OV_PROBS[k]||[]).map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>`).join('')}</div>`;
+`;
   const R=$('#t-pr');
   R.querySelectorAll('[data-tr]').forEach(b=>b.onclick=()=>{prState.tr=b.dataset.tr;renderProducts();});
   R.querySelector('#prSt').onchange=e=>{prState.st=e.target.value;renderProducts();};
   R.querySelector('#prSort').onchange=e=>{prState.sort=e.target.value;renderProducts();};
   R.querySelectorAll('.link[data-k]').forEach(b=>b.onclick=()=>openDetail(b.dataset.k));
 }
-const PROD_P={jard:['متوقفة منذ ١٠ أغسطس، ومعها أكبر جمهور: ١١٣٬٠٧٥ متابعاً'],zamala:['مشاهدات ٢٠٢٦ أقل بـ٨٨٪، وصفر نقرات على الرابط'],majlis:['قناة تليجرام فيها ٢٬٤٠٠ مشترك بلا هوية تابعة'],ruwad:['توقف النشر ٧٣ يوماً، والتفاعل على إكس ٠٫٢٢٪'],turath:['متوقف، ومبيعاته في سلة ١٥٬١٠٣ ريال من غير إنستجرام (٠٪)'],nameer:['متوقف'],utroha:['بلا منشور منذ ٤٧٦ يوماً'],kutub:['موسمية: ٩٬٤٠٠ مشترك بلا منشورات منتظمة'],muhassal:['يوتيوب ١٨٧٬٧١٦ مشاهدة، وإنستجرام ٢٬٩٠٢ متابع فقط','نشرة المحصّل: القائمة نقصت ٢ مشتركين في آخر ٣٠ يوماً'],app:['١٥٫٣٪ فقط من زوار الملف يتابعون (٦٬٠٣٠ من ٣٩٬٣٠٥)','١٢٣ يوماً وصولها أقل من ٥٠٠','٢٬٠٩٧ نقرة على الروابط من ٥٦٥٬٩٦٤ وصولاً','تيك توك: ١٤٧ يوماً بلا مشاهدات'],orj:['متوقفة: ٤٨٢ متابعاً و١١ مشاهدة في ٢٠٢٦'],riyada:['غير نشطة في البيانات الحالية'],roma:['غير نشطة في البيانات الحالية']};
+const PROD_P={jard:['متوقفة منذ ١٠ أغسطس، ومعها أكبر جمهور: ١١٣٬٠٧٥ متابعاً'],zamala:['مشاهدات ٢٠٢٦ أقل بـ٨٨٪، وصفر نقرات على الرابط'],majlis:['قناة تليجرام فيها ٢٬٤٠٠ مشترك بلا هوية تابعة'],ruwad:['توقف النشر ٧٣ يوماً، والتفاعل على إكس ٠٫٢٢٪'],turath:['متوقف، ومبيعاته في سلة ١٥٬١٠٣ ريال من غير إنستجرام (٠٪)'],nameer:['متوقف'],utroha:['بلا منشور منذ ٤٧٦ يوماً'],kutub:['موسمية: ٩٬٤٠٠ مشترك بلا منشورات منتظمة'],muhassal:['يوتيوب ١٨٧٬٧١٦ مشاهدة، وإنستجرام ٢٬٩٠٢ متابع فقط','نشرة المحصّل: القائمة نقصت ٢ مشتركين في آخر ٣٠ يوماً'],app:['١٥٫٣٪ فقط من زوار الملف يتابعون (٦٬٠٣٠ من ٣٩٬٣٠٥)','١٢٣ يوماً وصولها أقل من ٥٠٠','٢٬٠٩٧ نقرة على الروابط من ٥٦٥٬٩٦٤ وصولاً'],sira:['٥٤٫٥٪ من مشاهدات ٢٠٢٦ في ٢٥–٢٨ فبراير وحدها'],maraya:['١٬٦٧٦ متابعاً فقط على منصتين'],orj:['متوقفة: ٤٨٢ متابعاً و١١ مشاهدة في ٢٠٢٦'],riyada:['غير نشطة في البيانات الحالية'],roma:['غير نشطة في البيانات الحالية']};
 function prodProbs(o){return PROD_P[o.id]||(OV_PROBS[o.tr]||[]).slice(0,3);}
 function openDetail(id){ prState.detail=id; renderDetail(id); showTab('pr'); }
 function renderDetail(id){
