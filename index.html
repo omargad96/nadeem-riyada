@@ -404,7 +404,7 @@ function donut(parts, total, ctrBig, ctrSmall, onKey){
   return `<div class="donut"><svg viewBox="0 0 36 36"><circle r="15.9155" cx="18" cy="18" fill="none" stroke="var(--soft)" stroke-width="4.2"/>${segs}</svg><div class="ctr"><div><b class="n">${ctrBig}</b><span>${ctrSmall}</span></div></div></div>`;
 }
 function hbars(rows, opt={}){
-  const max = Math.max(...rows.map(r=>r.v),1);
+  const max = opt.tot? opt.tot : Math.max(...rows.map(r=>r.v),1);
   return `<div class="bars">${rows.map(r=>`
     <div class="bar ${r.k!=null?'click':''}" ${r.k!=null?`data-k="${r.k}" role="button" tabindex="0"`:''} ${r.on===false?'style="opacity:.35"':''}>
       <span class="nm">${r.dot?`<span class="dot" style="background:${r.dot}"></span>`:''}${esc(r.n)}</span>
@@ -426,6 +426,27 @@ document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('clic
 
 /* ============ النظرة المجمّعة ============ */
 const ov = {tr:'all', st:'all', dec:'all', pl:null};
+const OV_PROBS = {
+  corp:['١٬١٢٠ طلباً في سلة ٢٠٢٦ (٨٤٪ من الطلبات) بلا وسم UTM، فلا نعرف أي حساب جلبه',
+        '٣٬٦٤٤ عميلاً خاملاً في سلة لم يشتروا منذ مدة',
+        'الريادة الاجتماعية ورومة: حسابا المؤسسة غير نشطين في البيانات الحالية'],
+  snd:['تيك توك تطبيق نديم: ١٤٧ يوماً بلا مشاهدات (٢٧ أبريل – ٢٠ سبتمبر)',
+       '٧٨٪ من متابعات تطبيق نديم على تيك توك جاءت في ٤ أيام (١–٤ ديسمبر)',
+       'قناة منصت على يوتيوب تنتج أكثر مما تُشاهَد: نصف مكتبتها دون ١٨٠ مشاهدة، ومتوسط الفيديو نزل من ٢٬٣٦٨ (٢٠١٨) إلى ٤٧٥ (٢٠٢٦)',
+       'منصت الوحي على تليجرام والكتاب: أعلى تفاعل مع محتوى الوحي والسنة، لكن الإعلان عنها ضعيف'],
+  read:['قراء الجرد متوقفة منذ ١٠ أغسطس، ومعها أكبر جمهور (نحو ١١٣ ألف متابع)',
+        'زمالة قراء: مشاهدات ٢٠٢٦ أقل بـ٨٨٪، وصفر نقرات على الرابط',
+        'مجلس نديم: قناة تليجرام فيها ٢٬٤٠٠ مشترك بلا هوية تابعة',
+        'موقع نديم: وسيط ١٣ يوماً بين مادتين، و٢٨٨ يوماً أطول توقف للمراجعات'],
+  sh:['التراث التيمي متوقف، وكل مبيعاته في سلة (١٥٬١٠٣ ر.س) جاءت من غير إنستجرام (٠٪)',
+      'نمير ونادي أطروحة متوقفان؛ وأطروحة بلا منشور منذ ٤٧٦ يوماً',
+      'المحصّل ينشر على يوتيوب (١٨٧٬٧١٦ مشاهدة) بينما إنستجرام ٢٬٩٠٢ متابع فقط',
+      'نشرة المحصّل: القائمة نقصت مشتركين في آخر ٣٠ يوماً، و١٧٠ مشتركاً ألغوا الاشتراك ولا يزالون في القائمة'],
+  app:['١٥٫٣٪ فقط من زوار ملف تطبيق نديم على إنستجرام يتابعون (٦٬٠٣٠ من ٣٩٬٣٠٥)',
+       '١٢٣ يوماً وصولها أقل من ٥٠٠ في ٢٠٢٦',
+       '٢٬٠٩٧ نقرة على الروابط فقط من ٥٦٥٬٩٦٤ وصولاً (٠٫٤٪)',
+       'أرجوحة متوقفة: ٤٨٢ متابعاً و١١ مشاهدة في ٢٠٢٦']
+};
 function ovFiltered(){
   return INITS.filter(o=>(ov.tr==='all'||o.tr===ov.tr)&&(ov.st==='all'||o.st===ov.st)&&(ov.dec==='all'||o.dec===ov.dec)&&(!ov.pl||o.b[ov.pl]));
 }
@@ -436,8 +457,8 @@ function renderOverview(){
   const cnt = k=>F.filter(o=>o.st===k).length;
   const active = (ov.tr!=='all')+(ov.st!=='all')+(ov.dec!=='all')+(!!ov.pl);
   const plTot = {}; PL_ORDER.forEach(k=>plTot[k]=F.reduce((a,o)=>a+(o.b[k]||0),0));
-  const plRows = PL_ORDER.filter(k=>plTot[k]>0).sort((a,b)=>plTot[b]-plTot[a]).map(k=>({n:PL[k].n, v:plTot[k], c:PL[k].c, pc:(plTot[k]/tot*100).toFixed(1)+'%'}));
-  const top = F.slice().sort(sortDesc).slice(0,6).map(o=>({k:o.id, n:o.n, v:o.tot, c:TR[o.tr].c, dot:ST[o.st].c, lab:K(o.tot)}));
+  const plRows = PL_ORDER.filter(k=>plTot[k]>0).sort((a,b)=>plTot[b]-plTot[a]).map(k=>({n:PL[k].n, v:plTot[k], c:PL[k].c, pc:ar((plTot[k]/tot*100).toFixed(1))+'٪', lab:fmt(plTot[k])}));
+  const top = F.slice().sort(sortDesc).slice(0,6).map(o=>({k:o.id, n:o.n, v:o.tot, c:TR[o.tr].c, dot:ST[o.st].c, lab:fmt(o.tot)+' · '+ar((o.tot/tot*100).toFixed(1))+'٪', pc:''}));
   const trParts = TR_ORDER.map(k=>({k, n:TR[k].n, c:TR[k].c, v:F.filter(o=>o.tr===k).reduce((a,o)=>a+o.tot,0)})).filter(p=>p.v>0).sort((a,b)=>b.v-a.v);
 
   $('#t-ov').innerHTML = `
@@ -457,23 +478,24 @@ function renderOverview(){
   <div class="grid g3 mt">
     <div class="card kpi"><div class="ic">◎</div><div class="lab">إجمالي المتابعين</div><div class="val n">${fmt(tot)}</div>
       <div class="meta"><span class="pill p-brand">${N(F.length)} مبادرة</span><span class="pill p-mute">${N(acc)} حساباً</span></div></div>
-    <div class="card kpi"><div class="ic">◔</div><div class="lab">حالة المبادرات</div><div class="val"><span class="n">${cnt('a')}</span><small>نشطة</small></div>
-      <div class="meta"><span class="pill p-bad">${N(cnt('x'))} متوقفة</span><span class="pill p-warn">${N(cnt('s'))} موسمية</span>${cnt('n')?`<span class="pill p-blue">${N(cnt('n'))} لم تُحلَّل</span>`:''}</div></div>
+    <div class="card kpi"><div class="ic">◔</div><div class="lab">حالة المبادرات</div><div class="val"><span class="n">${ar(F.length)}</span><small>مبادرة في ${ov.tr==='all'?'المنظومة':TR[ov.tr].n}</small></div>
+      <div style="margin-top:6px">${['a','s','x','n'].filter(k=>cnt(k)).map(k=>{const c=cnt(k),pc=(c/F.length*100).toFixed(0);return `<div style="display:grid;grid-template-columns:96px 1fr 84px;gap:8px;align-items:center;font-size:13.5px;padding:3px 0"><span><span class="dot" style="background:${ST[k].c}"></span> ${ST[k].n}</span><span class="tr" style="background:var(--soft);border-radius:6px;height:12px;display:block;overflow:hidden"><span style="display:block;height:100%;width:${pc}%;background:${ST[k].c}"></span></span><span class="n" style="text-align:left">${ar(c)} مبادرة · ${ar(pc)}٪</span></div>`}).join('')}</div>
+      <div class="meta" style="margin-top:6px;font-size:12px;color:var(--muted)">الحالات: نشط = ينشر بانتظام · موسمي/متذبذب = ينشط في مواسم · متوقف = بلا نشر</div></div>
     <div class="card kpi"><div class="ic">▤</div><div class="lab">مبيعات سلة ٢٠٢٦</div><div class="val"><span class="n">162.4K</span><small>ر.س</small></div>
       <div class="meta"><span class="pill p-ok">نسبة الشراء من الزيارات ${N('7.42%')}</span><span>${ar(1328)} طلباً</span></div></div>
     <div class="card kpi"><div class="ic">✉</div><div class="lab">مشتركو النشرات</div><div class="val n">8,261</div>
       <div class="meta"><span>${ar(3)} نشرات · ${ar(671)} عدداً</span></div></div>
-    <div class="card kpi"><div class="ic">♪</div><div class="lab">بودكاست منصت</div><div class="val"><span class="n" style="font-size:22px">نحو ١٨ مليون</span><small>تشغيل</small></div>
-      <div class="meta"><span>${ar(1401)} حلقة · ${ar(614)} يوتيوب</span></div></div>
+    <div class="card kpi"><div class="ic">♪</div><div class="lab">بودكاست منصت على يوتيوب</div><div class="val"><span class="n">${fmt(973786)}</span><small>مشاهدة</small></div>
+      <div class="meta" style="font-size:12px;color:var(--muted)">لـ${ar(617)} حلقة · مجموع مشاهدات آخر سنتين من ملف تحليل البودكاست</div></div>
     <div class="card kpi"><div class="ic">⇄</div><div class="lab">نتيجة الدمج</div><div class="val"><span class="n">٢٢ ← ٩</span></div>
   <div class="meta"><span class="pill p-brand">٧ حسابات رئيسية وتطبيقان، وتُغلق ٣ مبادرات</span></div></div>
   </div>
 
   <div class="grid g2 mt">
-    <div class="card"><div class="ct"><h3>توزيع المتابعين حسب المنصة</h3></div>
-      <div id="ovPl">${plRows.length?hbars(plRows):'<div class="empty">لا توجد بيانات</div>'}</div></div>
-    <div class="card"><div class="ct"><h3>أكبر المبادرات جمهوراً</h3><span class="hint">إجمالي المتابعين على كل المنصات · اضغط لفتح المنتج</span></div>
-      <div id="ovTop">${top.length?hbars(top):'<div class="empty">لا توجد مبادرات</div>'}</div></div>
+    <div class="card"><div class="ct"><h3>توزيع المتابعين حسب المنصة</h3><span class="hint">العدد · النسبة من الإجمالي <b class="n">${fmt(tot)}</b></span></div>
+      <div id="ovPl">${plRows.length?hbars(plRows,{tot:tot}):'<div class="empty">لا توجد بيانات</div>'}</div></div>
+    <div class="card"><div class="ct"><h3>أكبر المبادرات جمهوراً</h3><span class="hint">إجمالي المتابعين والنسبة من إجمالي <b class="n">${fmt(tot)}</b> · اضغط لفتح المنتج</span></div>
+      <div id="ovTop">${top.length?hbars(top,{tot:tot}):'<div class="empty">لا توجد مبادرات</div>'}</div></div>
   </div>
 
   <div class="grid g2 mt">
@@ -481,11 +503,12 @@ function renderOverview(){
       <div class="donutbox" id="ovTr">${donut(trParts, tot, K(tot), 'متابع', false)}
         <div class="legend">${trParts.map(p=>`<div class="li" data-k="${p.k}"><span class="sq" style="background:${p.c}"></span><span>${p.n}</span><span class="v n">${fmt(p.v)}</span><span class="p n">${(p.v/tot*100).toFixed(1)}%</span></div>`).join('')}</div>
       </div></div>
-    <div class="card"><div class="ct"><h3>المشاكل الرئيسية</h3></div>
-      <div class="sl"><i class="bad">!</i>٦١ حساباً موزعة على ٢٢ مبادرة، و${ar(INITS.filter(o=>o.st==='x').length)} مبادرات حساباتها متوقفة</div>
-      <div class="sl"><i class="bad">!</i>١٬١٢٠ طلباً في سلة (نحو ٨٤٪ من طلبات ٢٠٢٦) لا يُعرف مصدرها</div>
-      <div class="sl"><i class="bad">!</i>٣٬٦٤٤ عميلاً خاملاً في سلة</div>
-      <div class="sl"><i class="bad">!</i>نحو ٦٧٪ من فتحات نشرة إشعار آلية، فمعدل الفتح لا يعبّر عن قرّاء حقيقيين</div>
+    <div class="card"><div class="ct"><h3>المشاكل الرئيسية${ov.tr==='all'?'':': '+TR[ov.tr].n}</h3></div>
+      ${(ov.tr==='all'?[
+        `٦١ حساباً موزعة على ٢٢ مبادرة، و${ar(INITS.filter(o=>o.st==='x').length)} مبادرات حساباتها متوقفة`,
+        '١٬١٢٠ طلباً في سلة (نحو ٨٤٪ من طلبات ٢٠٢٦) بلا وسم، فلا يُعرف من أي قناة جاءت',
+        '٣٬٦٤٤ عميلاً خاملاً في سلة',
+        '٦٧٫٤٪ من فتحات <b>نشرة إشعار</b> آلية (من أمريكا)، فمعدل الفتح ٢٠٫٨٪ لا يعبّر عن قرّاء حقيقيين']:OV_PROBS[ov.tr]||[]).map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}
     </div>
   </div>
 
@@ -670,6 +693,16 @@ function renderSalla(){
     <div class="grid g2 mt">
       <div class="card"><div class="ct"><h3>من زيارة المتجر إلى الشراء، وطلبات كل مصدر (٢٠٢٦)</h3><span class="pill p-brand">من كل ١٠٠ زيارة، نحو ٧ انتهت بطلب</span></div>
         <div class="grid g2" style="gap:10px">${SALLA.funnel.map((f,i)=>`<div class="tile"><div class="tl">${f[0]}</div><div class="tv n">${fmt(f[1])}</div><div class="ts">${i===0?'إجمالي زيارات المتجر':'<span class="n">'+String(f[2]).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'</span> من كل ١٠٠ زيارة'}</div></div>`).join('')}</div><div class="srcs">${SALLA.srcs.map(s=>`<div class="tile"><div class="tl">${s[0]}</div><div class="tv n">${s[1]}</div><div class="ts">نسبة الشراء · <span class="n">${s[2]}</span></div></div>`).join('')}</div>
+      <div class="warnbox mt" style="margin-top:14px"><b>ما هو وسم UTM؟</b>
+        <div>وسم صغير في آخر الرابط، مثل <span dir="ltr">salla.sa/…?utm_source=ig</span>، يخبر سلة أن الزائر جاء من إنستجرام. أي رابط بلا وسم يُسجَّل «مباشر أو غير معروف المصدر».</div>
+        <div class="mx mt"><table><thead><tr><th>الوسم في الطلبات ٢٠٢٦</th><th>الطلبات</th><th>من أين جاء الزائر</th></tr></thead><tbody>
+        <tr><td>بلا وسم (غير معروف)</td><td class="n">١٬١٢٧</td><td>رابط بلا وسم: بايو أو ستوري أو محادثة أو بحث</td></tr>
+        <tr><td><span dir="ltr">ig</span> (إنستجرام)</td><td class="n">١٦٨</td><td>رابط في إنستجرام عليه الوسم</td></tr>
+        <tr><td><span dir="ltr">facebook</span> + <span dir="ltr">CLICKID</span></td><td class="n">٤٦</td><td>إعلان فيسبوك؛ سلة تضيف الوسم آلياً</td></tr>
+        <tr><td><span dir="ltr">heylink me</span></td><td class="n">١</td><td>رابط HeyLink</td></tr>
+        <tr><td><span dir="ltr">nadiim</span> + <span dir="ltr">email</span></td><td class="n">٢</td><td>رابط في موقع نديم، ورسالة بريدية</td></tr>
+        </tbody></table></div>
+        <div>المصدر: تصدير طلبات سلة · ٢ يناير – ١٥ ديسمبر ٢٠٢٦ · ١٬٣٤٣ طلباً.</div></div>
       </div>
       <div class="card"><div class="ct"><h3>أداء أقسام المتجر</h3>
         <div class="seg"><button data-g="rev" class="${sa.g==='rev'?'on':''}">الإيراد</button><button data-g="ord" class="${sa.g==='ord'?'on':''}">الطلبات</button><button data-g="ig" class="${sa.g==='ig'?'on':''}">نسبة طلبات إنستجرام</button></div></div>
@@ -704,13 +737,13 @@ function renderSalla(){
 const NL = [
   {k:'esh', n:'نشرة إشعار', aud:'القطاع غير الربحي والأوقاف', c:'#0f766e', g:'+٥٤٪ نمو القائمة', gp:'p-ok', subs:3140, iss:294, open:'20.8%', click:'0.8%',
     ch:{t:'معدل النقر حسب نوع المحتوى (%)', rows:[['أخبار القطاع والأوقاف',1.28],['مقال تحريري أصلي',1.24],['التقنية والذكاء الاصطناعي',1.04],['سلسلة أليكس (مترجم)',0.66],['مترجم عام',0.39]]},
-    ok:['نمت القائمة ٥٤٪ (٣٬١٤٠ مشتركاً) وإلغاء الاشتراك شبه معدوم'], bad:['٦٧٫٤٪ من الفتحات آلية، فمعدل الفتح (٢٠٫٨٪) مبالغ فيه'], go:['قياس الأداء بمعدل النقر (٠٫٨٪) لأنه أقرب لقراءة حقيقية','توثيق نطاق الإرسال وتنظيف العناوين التي ترجع فيها الرسالة غير مستلمة']},
+    ok:['نمت القائمة ٥٤٪ (٣٬١٤٠ مشتركاً) وإلغاء الاشتراك شبه معدوم'], bad:['٦٧٫٤٪ من فتحات نشرة إشعار آلية، فمعدل الفتح (٢٠٫٨٪) مبالغ فيه'], go:['قياس الأداء بمعدل النقر (٠٫٨٪) لأنه أقرب لقراءة حقيقية','توثيق نطاق الإرسال: تفعيل سجلات <span dir="ltr">SPF / DKIM / DMARC</span> في إعدادات دومين الإرسال حتى تصل الرسائل للوارد لا للمزعج','تنظيف العناوين التي ترجع فيها الرسالة «غير مستلمة» (عنوان خاطئ أو محذوف) لأنها تضر بوصول رسائلك']},
   {k:'thl', n:'نشرة ثُلث', aud:'القراءة والثقافة (كل ثلاثاء)', c:'#4f46e5', g:'+٧ مشتركين في ٣٠ يوماً', gp:'p-ok', subs:2679, iss:237, open:'21.1%', click:'1.19%',
     ch:{t:'وجهات نقرات نشرة ثُلث (%)', rows:[['موقع نديم',41.9],['تطبيق نديم',30.7],['متجر سلة',13],['منصات التواصل',8.2],['الأرشيف',6.1]]},
-    ok:['تصدر كل ثلاثاء بانتظام منذ ٥ سنوات (٢٢٥ عدداً)'], bad:['نزل معدل الفتح من ٤٦٪ (٢٠٢٢) إلى ٢١٫١٪، والنقر من ٤٫٥٪ إلى ١٫١٩٪'], go:['حذف المشتركين الملغين وغير المتفاعلين لتنزل القائمة عن ٢٬٥٠٠ (الآن ٢٬٦٧٩)','توثيق نطاق الإرسال، وإعادة رسالة الترحيب']},
+    ok:['تصدر كل ثلاثاء بانتظام منذ ٥ سنوات (٢٢٥ عدداً)'], bad:['نزل معدل الفتح من ٤٦٪ (٢٠٢٢) إلى ٢١٫١٪، والنقر من ٤٫٥٪ إلى ١٫١٩٪'], go:['حذف المشتركين الملغين وغير المتفاعلين لتنزل القائمة عن ٢٬٥٠٠ (الآن ٢٬٦٧٩)','توثيق نطاق الإرسال (<span dir="ltr">SPF / DKIM / DMARC</span>)، وإعادة رسالة الترحيب']},
   {k:'muh', n:'نشرة المحصّل', aud:'طلاب العلم والباحثين', c:'#d97706', g:'-٢ مشتركين في ٣٠ يوماً', gp:'p-bad', subs:2442, iss:140, open:'23.95%', click:'1.12%',
-    ch:{t:'استراتيجية الإرسال ومعدل النقر (%)', rows:[['القائمة الكاملة',1.38],['شرائح صغيرة (مارس–سبتمبر)',1.24],['العودة للكاملة (أكتوبر–ديسمبر)',0.90]]},
-    ok:['تصدر أسبوعياً بانتظام، و٩٩٫٤٪ من الرسائل تصل'], bad:['توقف نمو القائمة (نقصت ٢ مشتركين في آخر ٣٠ يوماً)'], go:['تفعيل فلتر يستبعد الفتحات الآلية','توثيق نطاق الإرسال، وحذف ١٧٠ مشتركاً ألغوا الاشتراك']}
+    ch:{t:'نسبة النقر حسب من أُرسلت له الرسالة (٢٠٢٦)', rows:[['القائمة الكاملة (يناير–فبراير، وأكتوبر–ديسمبر)',1.38],['شريحة صغيرة: جزء من القائمة فقط (مارس–سبتمبر)',1.24],['العودة للقائمة الكاملة (أكتوبر–ديسمبر)',0.90]]},
+    ok:['تصدر أسبوعياً بانتظام، و٩٩٫٤٪ من الرسائل تصل'], bad:['توقف نمو القائمة (نقصت ٢ مشتركين في آخر ٣٠ يوماً)'], go:['تفعيل فلتر يستبعد الفتحات الآلية','توثيق نطاق الإرسال (<span dir="ltr">SPF / DKIM / DMARC</span>)، وحذف ١٧٠ مشتركاً ضغطوا «إلغاء الاشتراك» ولا يزالون في القائمة']}
 ];
 const NL_OPEN = {esh:{2022:44,2023:43,2024:39,2025:27,2026:20.8}, thl:{2022:46,2023:45,2024:40,2025:28,2026:21.1}, muh:{2024:47,2025:29,2026:23.95}};
 const NL_CLICK = {thl:{2022:4.5,2023:1.9,2024:2.4,2025:1.8,2026:1.19}, esh:{2023:0.3,2024:0.45,2025:1.05,2026:0.8}, muh:{2024:1.1,2025:1.85,2026:1.12}};
@@ -737,8 +770,8 @@ function nlCard(x, full){
     <div class="grid g2" style="margin-top:12px;gap:10px">
       <div class="tile"><div class="tl">المشتركون</div><div class="tv n">${fmt(x.subs)}</div></div>
       <div class="tile"><div class="tl">الأعداد المرسلة</div><div class="tv n">${fmt(x.iss)}</div></div>
-      <div class="tile"><div class="tl">نسبة الفتح</div><div class="tv n">${x.open}</div></div>
-      <div class="tile"><div class="tl">نسبة النقر</div><div class="tv n">${x.click}</div></div>
+      <div class="tile"><div class="tl">نسبة الفتح</div><div class="tv n">${x.open}</div><div class="ts" style="font-size:11.5px">متوسط ٢٠٢٦ لكل رسالة · مضخَّم بفتحات آلية</div></div>
+      <div class="tile"><div class="tl">نسبة النقر</div><div class="tv n">${x.click}</div><div class="ts" style="font-size:11.5px">متوسط ٢٠٢٦ · تقديري، قد تشمل نقرات آلية</div></div>
     </div>
     ${full?`<div class="subh">${x.ch.t}</div>${hbars(x.ch.rows.map(r=>({n:r[0],v:r[1],c:x.c,lab:r[1].toFixed(2)})))}`:''}
   </div>`;
@@ -758,11 +791,12 @@ function renderNL(){
     <span style="color:var(--muted);font-size:14px">إجمالي القوائم: ${ar(8261)} مشتركاً · ${ar(671)} عدداً</span>
   </div>
   <div class="warnbox mt"><b>⚠ تنبيه مشترك للنشرات الثلاث:</b>
-    <div>• بين ٥٤٪ و٦٨٪ من فتحات النشرات آلية (مصدرها برامج في أمريكا) وليست من قرّاء، فمعدل الفتح يبالغ في قياس القراءة.</div>
+    <div>• نسبة الفتح = من فُتحت عنده الرسالة ÷ عدد المستلمين. و٦٧٫٤٪ من فتحات <b>نشرة إشعار</b> آلية (من برامج في أمريكا)، فمعدل الفتح مبالغ فيه ولا يدل على قارئ حقيقي.</div>
+    <div>• نسبة النقر = من ضغط رابطاً واحداً على الأقل ÷ عدد المستلمين. أقرب للقراءة الحقيقية، لكن قد تتضمن نقرات برامج الأمان.</div>
   </div>
   ${one? `<div class="grid g2 mt">${nlCard(one,true)}${nlSummary(one)}</div>`
        : `<div class="grid g3 mt">${NL.map(x=>nlCard(x,true)).join('')}</div>`}
-  ${(()=>{const yrs=[2022,2023,2024,2025,2026];const f=v=>v==null?'—':String(v).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪';const tb=src=>`<div class="mx"><table><thead><tr><th>النشرة</th>${yrs.map(y=>`<th>${ar(y)}</th>`).join('')}</tr></thead><tbody>${NL.map(x=>`<tr><td><span class="dot" style="background:${x.c}"></span> ${x.n}</td>${yrs.map(y=>`<td class="n"${y===2026?' style="font-weight:700"':''}>${f(src[x.k][y])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;return `<div class="card mt"><div class="ct"><h3>نسبة الفتح حسب السنة</h3><span class="pill p-bad">نسبة الفتح تنزل في النشرات الثلاث</span></div>${tb(NL_OPEN)}</div><div class="card mt"><div class="ct"><h3>نسبة النقر حسب السنة</h3><span class="pill p-brand">النقر أقرب لقراءة حقيقية من الفتح</span></div>${tb(NL_CLICK)}</div>`})()}
+  ${(()=>{const yrs=[2022,2023,2024,2025,2026];const f=v=>v==null?'—':String(v).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪';const tb=src=>`<div class="mx"><table><thead><tr><th>النشرة</th>${yrs.map(y=>`<th>${ar(y)}</th>`).join('')}</tr></thead><tbody>${NL.map(x=>`<tr><td><span class="dot" style="background:${x.c}"></span> ${x.n}</td>${yrs.map(y=>`<td class="n"${y===2026?' style="font-weight:700"':''}>${f(src[x.k][y])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;return `<div class="card mt"><div class="ct"><h3>نسبة الفتح حسب السنة</h3><span class="pill p-bad">نسبة الفتح تنزل في النشرات الثلاث</span></div>${tb(NL_OPEN)}<div style="font-size:12.5px;color:var(--muted);margin-top:8px">كل رقم = متوسط نسبة الفتح في تلك السنة لكل رسالة أُرسلت. و«—» = لا توجد بيانات: نشرة المحصّل بدأت ٢٠٢٤، ونقر نشرة إشعار غير مسجل في ٢٠٢٢. والأرقام مضخّمة بالفتحات الآلية.</div></div><div class="card mt"><div class="ct"><h3>نسبة النقر حسب السنة</h3><span class="pill p-brand">النقر أقرب لقراءة حقيقية من الفتح</span></div>${tb(NL_CLICK)}<div style="font-size:12.5px;color:var(--muted);margin-top:8px">النقر = من ضغط رابطاً واحداً على الأقل ÷ عدد المستلمين. متوسط لكل سنة، وتقديري فقد يشمل نقرات برامج الأمان.</div></div>`})()}
   ${one?'':`<div class="grid g3 mt">${NL.map(nlSummary).join('')}</div>`}`;
   $('#t-nl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{nlState.sel=b.dataset.s;renderNL();});
 }
@@ -898,7 +932,7 @@ function proposalSections(){
   </div>`;
 }
 
-const SITES_YEARS=[['٢٠٢١',6],['٢٠٢٢',14],['٢٠٢٣',10],['٢٠٢٤',46],['٢٠٢٥',56],['٢٠٢٦ (حتى ١٥ ديسمبر)',41]]; const SITES_M26=[['يناير',2],['فبراير',4],['مارس',2],['أبريل',3],['مايو',0],['يونيو',3],['يوليو',2],['أغسطس',8],['سبتمبر',3],['أكتوبر',3],['نوفمبر',8],['ديسمبر (حتى ١٥)',3]]; const SITES_TYPES=[['مقالات',78],['مراجعات الكتب',83],['الحوارات الثقافية',9],['التغطيات',4]]; const SITES_DAYS=[['الأحد',33],['الاثنين',31],['الثلاثاء',41],['الأربعاء',21],['الخميس',20],['الجمعة',7],['السبت',8]]; const SITES_NAD=[['الولايات المتحدة',68753],['السعودية',45002],['مصر',11235],['الأردن',9861],['بلجيكا',8591]]; function renderSites(){ const NT=214000, pcN=v=>(v/NT*100).toFixed(1).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪'; const row=(a,b,c)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span>${a}</span><span><b class="n">${b}</b>${c?` <span style="color:var(--muted);font-size:12.5px">${c}</span>`:''}</span></div>`; const card=(n,req,win,rows,note)=>`<div class="card"><div class="ct"><h3>${n}</h3></div><div class="val n" style="font-size:34px;font-weight:700;line-height:1.1">${req}</div><div style="color:var(--muted);font-size:13px;margin-bottom:8px">طلب على الموقع</div>${rows}<div style="margin-top:10px;color:var(--ink2);font-size:13.5px">${note}</div></div>`; const bars=(arr,c,suffix)=>hbars(arr.map(x=>({n:x[0],v:x[1],c:c,lab:fmt(x[1])+(suffix||'')}))); const sh=[{n:'إرث',v:4.5,c:'#0f766e',lab:'٤٫٥٪'},{n:'التراث التيمي',v:6.3,c:'#b45309',lab:'٦٫٣٪'},{n:'موقع نديم (≈)',v:NT?45002/NT*100:0,c:'#0369a1',lab:pcN(45002)}]; $('#t-st').innerHTML=` <div class="warnbox"><b>⚠ كيف تُقرأ أرقام المواقع</b> <div>• جزء كبير من هذه الطلبات من الذكاء الاصطناعي: بحث الذكاء الاصطناعي في جوجل وشات جي بي تي وغيرها، وخوادمها في أمريكا وأوروبا.</div> <div>• والباقي زيارات من الدول العربية، أكثرها من السعودية ثم مصر وغيرها.</div> </div> <div class="grid g3 mt"> ${card('إرث','٨٫٤ ألف','آخر ٢٤ ساعة',row('السعودية','٣٧٤ طلباً','٤٫٥٪ من طلبات الموقع')+row('مصر','٨٦٦ طلباً',''),'نحو ٦٤٪ من الطلبات من أمريكا وبلجيكا والأرجح أنها آلية.')} ${card('التراث التيمي','١٢٫٩ ألف','آخر ٢٤ ساعة',row('الولايات المتحدة','٥٬٣٢٣','٤١٫٣٪')+row('السعودية','٨١٣','٦٫٣٪'),'نحو ٧٥٪ من الطلبات من دول مراكز بيانات.')} ${card('موقع نديم','٢١٤ ألف','آخر ٣٠ يوماً',row('الولايات المتحدة','٦٨٬٧٥٣','≈'+pcN(68753))+row('السعودية','٤٥٬٠٠٢','≈'+pcN(45002)),'الصفحة الرئيسية ٨٫٣ ألف طلب، وملف إرشاد محركات البحث ٢٫٢ ألف.')} </div> <div class="grid g2 mt"> <div class="card"><div class="ct"><h3>نصيب السعودية من طلبات الموقع</h3><span class="hint">نسبة لا عدد</span></div>${hbars(sh)}</div> <div class="card"><div class="ct"><h3>طلبات موقع نديم حسب الدولة</h3><span class="hint">من ٢١٤ ألف طلب</span></div>${bars(SITES_NAD,'#0369a1')}</div> </div> <div class="card mt"><div class="ct"><h3>محتوى موقع نديم</h3><span class="pill p-brand">١٧٤ مادة · فحص ١٥ ديسمبر ٢٠٢٦</span></div> <div class="grid g4"> <div class="card kpi"><div class="lab">المقالات</div><div class="val n">٧٨</div><div class="meta"><span>آخر مادة ٨ ديسمبر ٢٠٢٦</span></div></div> <div class="card kpi"><div class="lab">مراجعات الكتب</div><div class="val n">٨٣</div><div class="meta"><span>آخر مادة ٢٣ نوفمبر ٢٠٢٦</span></div></div> <div class="card kpi"><div class="lab">الحوارات الثقافية</div><div class="val n">٩</div><div class="meta"><span>آخرها ٢١ سبتمبر ٢٠٢٦</span></div></div> <div class="card kpi"><div class="lab">التغطيات</div><div class="val n">٤</div><div class="meta"><span class="pill p-warn">متوقفة منذ يوليو ٢٠٢٢</span></div></div> </div> </div> <div class="grid g2 mt"> <div class="card"><div class="ct"><h3>المواد المنشورة كل سنة</h3></div>${bars(SITES_YEARS,'var(--brand)')}</div> <div class="card"><div class="ct"><h3>النشر شهراً بشهر في ٢٠٢٦</h3></div>${bars(SITES_M26,'var(--brand)')}</div> </div> <div class="grid g2 mt"> <div class="card"><div class="ct"><h3>أيام نشر المقالات والمراجعات</h3><span class="hint">الأحد إلى الثلاثاء ≈ ٦٥٪</span></div>${bars(SITES_DAYS,'#0f766e')}</div> <div class="card"><div class="ct"><h3>الاستمرارية والاعتماد على الأسماء</h3></div> ${row('وسيط الفاصل بين مادتين','١٣ يوماً','')} ${row('أطول توقف في المقالات','١٧٨ يوماً','')} ${row('أطول توقف في المراجعات','٢٨٨ يوماً','')} ${row('اسمان كتبا من المقالات','٤٧ من ٧٨','')} ${row('أكثر اسم ظهوراً','٥٨ من ١٧٤','≈ الثلث')} ${row('المنشور في آخر ٩٠ يوماً قبل الفحص','١٠ مقالات · ٥ مراجعات · حوار','')} </div> </div> <div class="card mt"><div class="ct"><h3>اقتراحات لتغطية ما لا تقيسه المواقع حالياً</h3><span class="pill p-brand">مقترحات</span></div> <div class="sl"><i class="br">→</i>تتبّع داخل المواقع الثلاثة: تركيب أداة تحليلات (مثل Google Analytics 4 أو Plausible) وربطها بـ Search Console، فتظهر أعداد الزوار الفعليين والكلمات التي تأتي منها الزيارات وظهور الموقع في البحث.</div> <div class="sl"><i class="br">→</i>روابط مُتتبَّعة (UTM) في إنستجرام وسلة والنشرات والقنوات، لمعرفة أي منصة ترسل الزيارات فعلاً، فالموجود الآن ٥٥ نقرة فقط من إنستجرام في ٩٠ يوماً.</div> <div class="sl"><i class="br">→</i>خيار اشتراك بالبريد في موقع نديم: يكتب الزائر بريده ليصله كل مقال جديد، ويعطي قائمة بريدية يمكن قياس فتحها ونقراتها.</div> <div class="sl"><i class="br">→</i>جمع قياسات إرث والتراث التيمي على مدى ٣٠ يوماً على الأقل، لتصبح قابلة للمقارنة مع نديم ولقراءة الاتجاه.</div> </div>`; } /* ============ تشغيل ============ */
+const SITES_YEARS=[['٢٠٢١',6],['٢٠٢٢',14],['٢٠٢٣',10],['٢٠٢٤',46],['٢٠٢٥',56],['٢٠٢٦ (حتى ١٥ ديسمبر)',41]]; const SITES_M26=[['يناير',2],['فبراير',4],['مارس',2],['أبريل',3],['مايو',0],['يونيو',3],['يوليو',2],['أغسطس',8],['سبتمبر',3],['أكتوبر',3],['نوفمبر',8],['ديسمبر (حتى ١٥)',3]]; const SITES_TYPES=[['مقالات',78],['مراجعات الكتب',83],['الحوارات الثقافية',9],['التغطيات',4]]; const SITES_DAYS=[['الأحد',33],['الاثنين',31],['الثلاثاء',41],['الأربعاء',21],['الخميس',20],['الجمعة',7],['السبت',8]]; const SITES_NAD=[['الولايات المتحدة',68753],['السعودية',45002]]; function renderSites(){ const NT=114000, pcN=v=>(v/NT*100).toFixed(1).replace('.','٫').replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])+'٪'; const row=(a,b,c)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span>${a}</span><span><b class="n">${b}</b>${c?` <span style="color:var(--muted);font-size:12.5px">${c}</span>`:''}</span></div>`; const card=(n,req,win,rows,note,src)=>`<div class="card"><div class="ct"><h3>${n}</h3></div><div class="val n" style="font-size:34px;font-weight:700;line-height:1.1">${req}</div><div style="color:var(--muted);font-size:13px;margin-bottom:8px">طلب على الموقع · ${win} · (طلبات لا زوار)</div>${rows}<div style="margin-top:10px;color:var(--ink2);font-size:13.5px">${note}</div></div>`; const bars=(arr,c,suffix)=>hbars(arr.map(x=>({n:x[0],v:x[1],c:c,lab:fmt(x[1])+(suffix||'')}))); const sh=[{n:'إرث',v:4.5,c:'#0f766e',lab:'٣٧٤ من ٨٬٤٠٠ · ٤٫٥٪'},{n:'التراث التيمي',v:6.3,c:'#b45309',lab:'٨١٣ من ١٢٬٩٠٠ · ٦٫٣٪'},{n:'موقع نديم',v:NT?45002/NT*100:0,c:'#0369a1',lab:'٤٥٬٠٠٢ من ١١٤٬٠٠٠ · '+pcN(45002)}]; $('#t-st').innerHTML=` <div class="warnbox"><b>⚠ كيف تُقرأ أرقام المواقع</b> <div>• جزء كبير من هذه الطلبات من برامج آلية (بوتات) وزوّار محركات الذكاء الاصطناعي، وخوادمها في أمريكا وأوروبا وبلجيكا.</div> <div>• والباقي زيارات من الدول العربية، أكثرها من السعودية ثم مصر وغيرها.</div> </div> <div class="grid g3 mt"> ${card('إرث','٨٫٤ ألف','آخر ٢٤ ساعة',row('السعودية','٣٧٤ طلباً','٤٫٥٪ من طلبات الموقع')+row('مصر','٨٦٦ طلباً',''),'نحو ٦٤٪ من الطلبات من أمريكا وبلجيكا، والمرجّح أنها برامج آلية (استنتاج من الدول، لا إثبات).','لوحة استضافة الموقع · آخر ٢٤ ساعة حتى ١٦ ديسمبر ٢٠٢٦ الساعة ٤:٢١ م')} ${card('التراث التيمي','١٢٫٩ ألف','آخر ٢٤ ساعة',row('الولايات المتحدة','٥٬٣٢٣','٤١٫٣٪')+row('السعودية','٨١٣','٦٫٣٪'),'نحو ٧٥٪ من الطلبات من دول فيها مراكز بيانات، والمرجّح أنها برامج آلية.','لوحة استضافة الموقع · آخر ٢٤ ساعة حتى ١٦ ديسمبر ٢٠٢٦ الساعة ٤:٢١ م')} ${card('موقع نديم','١١٤ ألف','آخر ٣٠ يوماً',row('الولايات المتحدة','٦٨٬٧٥٣','≈'+pcN(68753))+row('السعودية','٤٥٬٠٠٢','≈'+pcN(45002)),'أمريكا والسعودية وحدهما نحو ١١٣٫٧ ألف من ١١٤ ألف طلب.','لوحة الموقع · آخر ٣٠ يوماً')} </div> <div class="grid g2 mt"> <div class="card"><div class="ct"><h3>نصيب السعودية من طلبات المواقع</h3><span class="hint">طلبات السعودية من إجمالي طلبات الموقع</span></div>${hbars(sh)}</div> <div class="card"><div class="ct"><h3>طلبات موقع نديم حسب الدولة</h3><span class="hint">من ١١٤ ألف طلب</span></div>${bars(SITES_NAD,'#0369a1')}</div> </div> <div class="card mt"><div class="ct"><h3>محتوى موقع نديم</h3><span class="pill p-brand">١٧٤ مادة · فحص ١٥ ديسمبر ٢٠٢٦</span></div> <div class="grid g4"> <div class="card kpi"><div class="lab">المقالات</div><div class="val n">٧٨</div><div class="meta"><span>آخر مادة ٨ ديسمبر ٢٠٢٦</span></div></div> <div class="card kpi"><div class="lab">مراجعات الكتب</div><div class="val n">٨٣</div><div class="meta"><span>آخر مادة ٢٣ نوفمبر ٢٠٢٦</span></div></div> <div class="card kpi"><div class="lab">الحوارات الثقافية</div><div class="val n">٩</div><div class="meta"><span>آخرها ٢١ سبتمبر ٢٠٢٦</span></div></div> <div class="card kpi"><div class="lab">التغطيات (تغطيات فعاليات)</div><div class="val n">٤</div><div class="meta"><span class="pill p-warn">آخرها يوليو ٢٠٢٢</span><span>لم تُنشر تغطية منذ ذلك</span></div></div> </div> </div> <div class="grid g2 mt"> <div class="card"><div class="ct"><h3>المواد المنشورة كل سنة</h3></div>${bars(SITES_YEARS,'var(--brand)')}</div> <div class="card"><div class="ct"><h3>النشر شهراً بشهر في ٢٠٢٦</h3></div>${bars(SITES_M26,'var(--brand)')}</div> </div> <div class="grid g2 mt"> <div class="card"><div class="ct"><h3>أيام نشر المقالات والمراجعات</h3><span class="hint">الأحد إلى الثلاثاء ≈ ٦٥٪</span></div>${bars(SITES_DAYS,'#0f766e')}</div> <div class="card"><div class="ct"><h3>الاستمرارية والاعتماد على الأسماء</h3></div> ${row('وسيط الفاصل بين مادتين','١٣ يوماً','')} ${row('أطول توقف في المقالات','١٧٨ يوماً','')} ${row('أطول توقف في المراجعات','٢٨٨ يوماً','')} ${row('اسمان كتبا من المقالات','٤٧ من ٧٨','')} ${row('أكثر اسم ظهوراً','٥٨ من ١٧٤','≈ الثلث')} ${row('المنشور في آخر ٩٠ يوماً قبل الفحص','١٠ مقالات · ٥ مراجعات · حوار','')} </div> </div> <div class="card mt"><div class="ct"><h3>اقتراحات لتغطية ما لا تقيسه المواقع حالياً</h3><span class="pill p-brand">مقترحات</span></div> <div class="sl"><i class="br">→</i>تتبّع داخل المواقع الثلاثة: تركيب أداة تحليلات (مثل Google Analytics 4 أو Plausible) وربطها بـ Search Console، فتظهر أعداد الزوار الفعليين والكلمات التي تأتي منها الزيارات وظهور الموقع في البحث.</div> <div class="sl"><i class="br">→</i>روابط مُتتبَّعة (UTM) في إنستجرام وسلة والنشرات والقنوات، لمعرفة أي منصة ترسل الزيارات فعلاً، فالموجود الآن ٥٥ نقرة فقط من إنستجرام في ٩٠ يوماً.</div> <div class="sl"><i class="br">→</i>خيار اشتراك بالبريد في موقع نديم: يكتب الزائر بريده ليصله كل مقال جديد، ويعطي قائمة بريدية يمكن قياس فتحها ونقراتها.</div> <div class="sl"><i class="br">→</i>جمع قياسات إرث والتراث التيمي على مدى ٣٠ يوماً على الأقل، لتصبح قابلة للمقارنة مع نديم ولقراءة الاتجاه.</div> </div>`; } /* ============ تشغيل ============ */
 $('#q').addEventListener('input', e=>{
   prState.q = e.target.value; prState.detail=null; renderProducts();
   if(curTab!=='pr') showTab('pr');
