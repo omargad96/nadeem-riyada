@@ -237,6 +237,16 @@ body.dark .warnbox{background:#2a2110;border-color:#5c4513;color:#fcd34d}
 }
 .box{border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px}
 .tchi{font-weight:700;font-size:14.5px;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.trow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.tcard{border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;cursor:pointer;transition:box-shadow .15s}
+.tcard:hover{box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.tn{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink2)}
+.tn .sq{width:10px;height:10px;border-radius:3px;display:inline-block}
+.tv{font-size:24px;font-weight:700;margin:6px 0 2px}
+.tp{font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.tb{height:6px;background:#f1f5f9;border-radius:99px;overflow:hidden}
+.tb span{display:block;height:100%;border-radius:99px}
+@media(max-width:900px){.trow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -503,7 +513,7 @@ function renderOverview(){
       <div class="meta"><span>${ar(3)} نشرات · ${ar(671)} عدداً</span></div></div>
     <div class="card kpi"><div class="ic">♪</div><div class="lab">منصت على يوتيوب</div><div class="val"><span class="n">${fmt(614781)}</span><small>مشاهدة</small></div>
       <div class="meta"><span class="pill p-mute">آخر سنتين</span><span>مصدر: تقرير تحليل قناة منصت</span></div></div>
-    <div class="card kpi"><div class="ic">⇄</div><div class="lab">نتيجة الدمج</div><div class="val"><span class="n">٢٢ ← ٩</span></div>
+    <div class="card kpi"><div class="lab">نتيجة الدمج</div><div class="val"><span class="n">٢٢ ← ٩</span></div>
   <div class="meta"><span class="pill p-brand">٧ حسابات رئيسية وتطبيقان، وتُغلق ٣ مبادرات</span></div></div>
   </div>
 
@@ -514,11 +524,10 @@ function renderOverview(){
       <div id="ovTop">${top.length?hbars(top,{tot:tot}):'<div class="empty">لا توجد مبادرات</div>'}</div></div>
   </div>
 
-  <div class="grid g2 mt">
-    <div class="card"><div class="ct"><h3>خريطة الجمهور حسب المسار</h3></div>
-      <div class="donutbox" id="ovTr">${donut(trParts, tot, K(tot), 'متابع', false)}
-        <div class="legend">${trParts.map(p=>`<div class="li" data-k="${p.k}"><span class="sq" style="background:${p.c}"></span><span>${p.n}</span><span class="v n">${fmt(p.v)}</span><span class="p n">${(p.v/tot*100).toFixed(1)}%</span></div>`).join('')}</div>
-      </div></div>
+  <div class="card mt" style="margin-bottom:16px"><div class="ct"><h3>الجمهور حسب المسار</h3><span class="hint">العدد · النسبة من إجمالي <b class="n">${fmt(tot)}</b> متابع</span></div>
+    <div class="trow">${trParts.map(p=>`<div class="tcard" data-k="${p.k}"><div class="tn"><span class="sq" style="background:${p.c}"></span>${p.n}</div><div class="tv n">${fmt(p.v)}</div><div class="tp">${ar((p.v/tot*100).toFixed(1))}٪ من الجمهور</div><div class="tb"><span style="width:${(p.v/tot*100).toFixed(1)}%;background:${p.c}"></span></div></div>`).join('')}</div>
+  </div>
+
   <div class="card mt"><div class="ct"><h3>مصفوفة التواجد الرقمي (${ar(F.length)} مبادرة × ${ar(9)} منصات)</h3><span class="hint">اضغط على أي صف لفتح تقرير المنتج الكامل</span></div>
     <div class="mx"><table>
       <thead><tr><th>المبادرة</th>${PL_ORDER.map(k=>`<th>${PL[k].n}</th>`).join('')}<th>الإجمالي</th></tr></thead>
@@ -532,6 +541,7 @@ function renderOverview(){
   R.querySelector('#ovSt').onchange=e=>{ov.st=e.target.value;renderOverview();};
   R.querySelector('#ovDec').onchange=e=>{ov.dec=e.target.value;renderOverview();};
   const rs=R.querySelector('#ovReset'); if(rs) rs.onclick=()=>{Object.assign(ov,{tr:'all',st:'all',dec:'all',pl:null});renderOverview();};
+  R.querySelectorAll('.tcard[data-k]').forEach(b=>b.addEventListener('click',()=>{ov.tr=ov.tr===b.dataset.k?'all':b.dataset.k;renderOverview();}));
   R.querySelectorAll('#ovTop [data-k], tr.r').forEach(b=>b.addEventListener('click',()=>openDetail(b.dataset.k)));
   R.querySelectorAll('[role="button"]').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click();}}));
 }
