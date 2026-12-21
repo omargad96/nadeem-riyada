@@ -479,9 +479,8 @@ function renderOverview(){
   <div class="grid g3 mt">
     <div class="card kpi"><div class="ic">◎</div><div class="lab">إجمالي المتابعين</div><div class="val n">${fmt(tot)}</div>
       <div class="meta"><span class="pill p-brand">${N(F.length)} مبادرة</span><span class="pill p-mute">${N(acc)} حساباً</span></div></div>
-    <div class="card kpi"><div class="ic">◔</div><div class="lab">عدد المبادرات حسب حالتها (${ar(F.length)} مبادرة في ${ov.tr==='all'?'المنظومة':TR[ov.tr].n})</div>
-      <div class="mx" style="margin-top:6px"><table style="font-size:14.5px"><thead><tr><th>الحالة</th><th>عدد المبادرات</th><th>النسبة من الإجمالي</th></tr></thead><tbody>${['a','s','x','n'].filter(k=>cnt(k)).map(k=>{const c=cnt(k),pc=(c/F.length*100).toFixed(0);return `<tr><td><span class="dot" style="background:${ST[k].c}"></span> ${k==='s'?'موسمية':k==='a'?'نشطة':k==='x'?'متوقفة':'لم تُحلَّل'}</td><td class="n" style="font-weight:700;font-size:17px">${ar(c)}</td><td class="n">${ar(pc)}٪</td></tr>`}).join('')}</tbody></table></div>
-      <div class="meta" style="margin-top:6px;font-size:12px;color:var(--muted)">الحالات: نشط = ينشر بانتظام · موسمي/متذبذب = ينشط في مواسم · متوقف = بلا نشر</div></div>
+    <div class="card kpi"><div class="ic">◔</div><div class="lab">حالة المبادرات</div><div class="val"><span class="n">${cnt('a')}</span><small>نشطة</small></div>
+      <div class="meta"><span class="pill p-bad">${N(cnt('x'))} متوقفة</span><span class="pill p-warn">${N(cnt('s'))} موسمية</span>${cnt('n')?`<span class="pill p-blue">${N(cnt('n'))} لم تُحلَّل</span>`:''}</div></div></div>
     <div class="card kpi"><div class="ic">▤</div><div class="lab">مبيعات سلة ٢٠٢٦</div><div class="val"><span class="n">162.4K</span><small>ر.س</small></div>
       <div class="meta"><span class="pill p-ok">نسبة الشراء من الزيارات ${N('7.42%')}</span><span>${ar(1328)} طلباً</span></div></div>
     <div class="card kpi"><div class="ic">✉</div><div class="lab">مشتركو النشرات</div><div class="val n">8,261</div>
