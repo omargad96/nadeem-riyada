@@ -304,7 +304,7 @@ body.dark .warnbox{background:#2a2110;border-color:#5c4513;color:#fcd34d}
 @media print{.mq-p p{display:block}}
 .pdg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:10px 0 18px}.pdg figure{margin:0}.pdg figcaption{font-size:13px;margin-top:6px}
 .pdg img{width:100%;display:block;border-radius:12px}.pdv{position:relative;display:block;width:100%;aspect-ratio:9/16;border:0;border-radius:12px;overflow:hidden;background:#1f2937;padding:0;cursor:pointer}
-.pdv img{height:100%;object-fit:cover}.pdv i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-style:normal}
+.pdv img{height:100%;object-fit:contain}.pdv i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-style:normal}
 table.pdt{min-width:0}
 </style>
 </head>
@@ -324,13 +324,13 @@ table.pdt{min-width:0}
   <nav class="tabs" role="tablist">
     <button role="tab" data-t="ov" aria-selected="true">النظرة المجمّعة</button>
     <button role="tab" data-t="pr" aria-selected="false">المنتجات<span class="c n">22</span></button>
-    <button role="tab" data-t="st" aria-selected="false">المواقع<span class="c n">3</span></button>    <button role="tab" data-t="sa" aria-selected="false">متجر سلة</button>
+    <button role="tab" data-t="st" aria-selected="false">المواقع<span class="c n">3</span></button>
+    <button role="tab" data-t="sa" aria-selected="false">متجر سلة</button>
     <button role="tab" data-t="nl" aria-selected="false">النشرات<span class="c n">3</span></button>
-    <button role="tab" data-t="mg" aria-selected="false">خطة الدمج</button>
-    <button role="tab" data-t="pd" aria-selected="false">خطة الإنتاج</button>
-    <button role="tab" data-t="mq" aria-selected="false">المقترحات</button>
     <button role="tab" data-t="ap" aria-selected="false">التطبيقات</button>
-    <button role="tab" data-t="vw" aria-selected="false">المشاهدات</button>
+    <button role="tab" data-t="mg" aria-selected="false">خطة الدمج</button>
+    <button role="tab" data-t="mq" aria-selected="false">المقترحات</button>
+    <button role="tab" data-t="pd" aria-selected="false">خطة الإنتاج</button>
   </nav>
 </div></header>
 
@@ -343,7 +343,6 @@ table.pdt{min-width:0}
   <section class="tab" id="t-pd"></section>
   <section class="tab" id="t-mq"></section>
   <section class="tab" id="t-ap"></section>
-  <section class="tab" id="t-vw"></section>
 </main>
 
 <script src="data/napp.js"></script>
@@ -1147,11 +1146,11 @@ MQ.addEventListener('click',e=>{
   if(t.classList.contains('back')){mqHome();window.scrollTo(0,0);}
 });
 /* ============ التطبيقات ============ */
-const APPS=['تطبيق نديم','مرايا','سيرة','تطبيقات قادمة'];
+const APPS=['تطبيق نديم','مرايا','سيرة'];
 function apHome(k=0){
   const chips=`<div class="chips">${APPS.map((a,i)=>`<button class="fb ${k===i?'on':''}" data-app="${i}">${a}</button>`).join('')}</div>`;
   if(k===1||k===2){AP.innerHTML=chips+siteView(k===1?SITE.m:SITE.s);return;}
-  if(k){AP.innerHTML=chips+`<div class="card big">${k===3?'تضاف التطبيقات القادمة هنا':'يضاف في التحديث القادم'}</div>`;return;}
+  if(k){AP.innerHTML=chips+'<div class="card big">يضاف في التحديث القادم</div>';return;}
   AP.innerHTML=chips+`<p>${APD.intro.join('<br>')}</p>
   <div class="card mt"><div class="ct"><h3>المقترحات</h3></div><ol>${li(APD.rec)}</ol></div>
   <div class="card mt"><div class="ct"><h3>أبرز المشكلات</h3></div>${APD.prob.map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>
@@ -1165,13 +1164,6 @@ function apSec(i){
 }
 AP.addEventListener('click',e=>{const t=e.target.closest('button'); if(!t)return; const d=t.dataset;
   if(d.app!=null)apHome(+d.app); else if(d.s!=null)apSec(+d.s); else if(t.classList.contains('back'))apHome();});
-/* ============ المشاهدات ============ */
-const VIEWS=[['إنستجرام',1181898],['تليجرام',1085479],['بودكاست منصت',570600],['يوتيوب',401781],['ساوند كلاود',117621],['فيسبوك',34617],['تيك توك',33596]];
-function renderViews(){
-  const tot=VIEWS.reduce((a,v)=>a+v[1],0), mx=VIEWS[0][1];
-  document.getElementById('t-vw').innerHTML=`<div class="card big">إجمالي المشاهدات ٢٠٢٦ (حتى ديسمبر)<strong>${AR(tot)}</strong></div>
-  <div class="card tw"><div class="ct"><h3>حسب المنصة (من الأعلى إلى الأقل)</h3></div><table class="tbl"><tr><th>المنصة</th><th>المشاهدات</th></tr>${VIEWS.map(v=>`<tr><td>${v[0]}<div class="bar" style="width:${v[1]/mx*100}%"></div></td><td>${AR(v[1])}</td></tr>`).join('')}</table></div>`;
-}
 /* ============ تحليل مرايا وسيرة ============ */
 const SITE={"m": {"title": "تحليل موقع مراية", "per": "بيانات آخر ٣٠ يومًا: من ٢٧ نوفمبر إلى ٢٧ ديسمبر ٢٠٢٦", "secs": [{"t": "المؤشرات الرئيسية", "rows": [["المؤشر", "القيمة"], ["الزوار", "٧٥٧"], ["مشاهدات الصفحات", "٨٧٩"], ["معدل الارتداد", "٦٢٫٢٪"], ["متوسط الزيارة", "دقيقة و٢٥ ثانية"], ["أعلى يوم في المشاهدات", "١٥١"]], "p": "أكثر الزوار يشاهدون صفحة واحدة ثم يغادرون، لكنهم يبقون دقيقة و٢٥ ثانية، وهي مدة جيدة لصفحة تعريفية وتدل على أنهم يقرؤون فعلًا. والزيارات كانت هادئة من أواخر نوفمبر إلى أوائل ديسمبر، ثم قفزت قفزة حادة واحدة حول منتصف ديسمبر، ثم تراجعت خلال الأيام التالية. شكل القفزة يدل على حدث واحد دفع الزيارات، كمنشور أو حملة أو ذكر خارجي، لا على نمو متواصل."}, {"t": "مصادر الزيارات", "rows": [["المصدر", "الزوار"], ["بحث جوجل", "٢٣٧"], ["إنستجرام", "٤٣"], ["تليجرام", "٨"], ["إكس", "٦"], ["تطبيق بحث جوجل", "٥"], ["فيسبوك", "٤"]], "p": "بحث جوجل هو المحرك الأول بفارق كبير، وهذا يعني أن هناك من يبحث فيصل إلى مراية. إنستجرام ثانيًا لكنه بعيد جدًا عن البحث، وتليجرام وإكس وفيسبوك أثرها ضعيف جدًا، أي أن متابعينا على هذه القنوات لا يتحولون إلى زيارات للموقع بشكل يذكر. والمصادر الظاهرة لا تغطي كل الزوار، فجزء كبير منهم لا يُعرف من أين جاء، وغالبًا دخلوا مباشرة أو من روابط في تطبيقات لا تظهر مصدرها مثل واتساب."}, {"t": "الصفحات", "rows": [["الصفحة", "الزوار"], ["الرئيسية", "٧٤٦"], ["الشروط والأحكام", "١٤"], ["السياسة", "٨"]], "p": "الموقع عمليًا صفحة هبوط واحدة، فالزيارات تكاد تكون كلها للرئيسية، وصفحتا الشروط والسياسة لا يصلهما إلا القليل. لذلك كل ما يقنع الزائر بالتطبيق يجب أن يكون في الصفحة الرئيسية، ووجود صفحة واحدة يضيّق فرص ظهور الموقع في البحث."}, {"t": "الدول", "rows": [["الدولة", "الزوار"], ["السعودية", "٤٠٢"], ["العراق", "٤٧"], ["الولايات المتحدة", "٤٦"], ["مصر", "٤٤"], ["سوريا", "٣٦"], ["اليمن", "١٦"]], "p": "أكثر من نصف الزوار من السعودية، فهي السوق الأساسي. وبعدها بفارق كبير العراق والولايات المتحدة ومصر وسوريا بأعداد متقاربة، ثم اليمن. فإن كانت خدمة مراية تقبل مستخدمين من خارج السعودية فهذه شريحة تستحق المخاطبة، وإن لم تكن فزياراتهم لن تتحول إلى استخدام."}, {"t": "الأجهزة", "rows": [["الجهاز", "الزوار"], ["جوال", "٦٢٣"], ["كمبيوتر", "١٢٧"], ["أخرى", "٤"], ["جهاز لوحي", "٣"]], "p": "الغالبية الكبرى تدخل من الجوال، فشكل الصفحة على الجوال وسرعة فتحها وظهور زر التحميل هي ما يحكم انطباع الزائر وقراره."}], "concl": ["مراية موقع يجده الناس بالبحث أكثر مما نرسلهم إليه. بحث جوجل هو أقوى مصادره، والقنوات الاجتماعية أثرها ضعيف، وجزء كبير من الزوار لا يُعرف مصدرهم.", "جمهوره سعودي في المقام الأول ويدخل من الجوال، ويقرأ الصفحة ثم يخرج. وأكبر حدث في الفترة قفزة منتصف ديسمبر، ومعرفة سببها تتيح تكرارها.", "وأهم ما ينقصنا أننا لا نعرف كم زائرًا ضغط زر تحميل التطبيق، لأن تتبّع الأزرار غير مفعّل. فالأرقام الحالية تقول من دخل، ولا تقول من حمّل."], "rec": ["تتبّع زر التحميل أولًا. تفعيله لكل من آبل ستور وجوجل بلاي ولأزرار التواصل، ليكون لنا رقم تحويل من الزيارة إلى التحميل.", "رابط متتبَّع لكل قناة ولكل منشور. في بايو إنستجرام وتليجرام وواتساب وإكس، ليُعرف من أين يأتي الزوار وما الذي يصنع القفزات.", "معرفة سبب قفزة منتصف ديسمبر. مطابقة تاريخها مع ما نُشر في ذلك الأسبوع على قنوات مراية أو أي ذكر خارجي.", "الاستثمار في البحث. تحسين عنوان الصفحة ووصفها وكلماتها، وإضافة صفحات خفيفة لأنواع الاستشارات والأسئلة الشائعة.", "تقوية إنستجرام. رابط واضح في البايو وروابط في القصص ودعوة صريحة في المنشورات لزيارة الموقع أو تحميل التطبيق.", "زر التحميل في أول شاشة على الجوال. مع التأكد من سرعة فتح الصفحة."]}, "s": {"title": "تحليل موقع سيرة (قافلة النور)", "per": "بيانات آخر ٣٠ يومًا: من ٢٧ نوفمبر إلى ٢٧ ديسمبر ٢٠٢٦", "secs": [{"t": "المؤشرات الرئيسية", "rows": [["المؤشر", "القيمة"], ["الزوار", "٣٩٤"], ["مشاهدات الصفحات", "٤٦٩"], ["معدل الارتداد", "٥٦٪"], ["متوسط الزيارة", "٤٣ ثانية"], ["أعلى يوم في المشاهدات", "٥٧"]], "p": "الزيارة قصيرة، فالزائر يأخذ فكرة سريعة ثم يخرج، وهذا إما لأنه جاء ليحمّل التطبيق مباشرة، أو لأن الصفحة لا تمسك اهتمامه، ولا يمكن الحسم دون تتبّع زر التحميل. والزيارات متذبذبة طوال الفترة بقمم صغيرة متكررة، أبرزها في النصف الأول من ديسمبر، وأعلاها قرب ٢٥ ديسمبر، ثم تهبط سريعًا. هذا يرجّح أن كل قمة وراءها نشر، وأن أثر النشرة لا يدوم أكثر من يوم أو يومين."}, {"t": "مصادر الزيارات", "rows": [["المصدر", "الزوار"], ["بحث جوجل", "٤٩"], ["يوتيوب", "١٥"], ["إنستجرام", "٧"], ["تليجرام", "٥"], ["فيسبوك", "٣"], ["إكس", "٣"]], "p": "المصادر الظاهرة قليلة قياسًا بعدد الزوار، فأغلبهم لا يُعرف من أين جاء، وغالبًا يصلون من روابط متداولة في تطبيقات المراسلة أو بكتابة الرابط مباشرة، فأثر قنواتنا شبه غير مقيس. وظهور سيرة في بحث جوجل ما زال محدودًا. ويوتيوب هو ثاني مصدر ظاهر، ومعناه أن محتوى الفيديو يدفع جزءًا من جمهوره إلى الموقع وأن روابطه تعمل. أما إنستجرام وتليجرام وفيسبوك وإكس فأثرها ضعيف."}, {"t": "الصفحات", "rows": [["الصفحة", "الزوار"], ["الرئيسية", "٣٩٠"], ["الشروط والأحكام", "٩"], ["السياسة", "٧"]], "p": "كل الزيارات تقريبًا للصفحة الرئيسية، فهي المدخل الفعلي الوحيد للتطبيق، وكل ما يقنع الزائر بالتحميل يجب أن يكون فيها. ووجود صفحة محتوى واحدة يقلل فرص ظهور الموقع عند البحث عن موضوعات السيرة."}, {"t": "الدول", "rows": [["الدولة", "الزوار"], ["السعودية", "١٨٣"], ["مصر", "٥٦"], ["سوريا", "٣٣"], ["الولايات المتحدة", "٣٢"], ["تركيا", "١٠"], ["ألمانيا", "٩"]], "p": "السعودية أولًا بما يقارب نصف الزوار، لكن الجمهور موزّع، فمصر وسوريا والولايات المتحدة لها حضور واضح، ثم تركيا وألمانيا. وهذا متوقع لمحتوى في السيرة يهم المسلمين في كل مكان، فرسالة الموقع ينبغي ألا تفترض أن الزائر سعودي."}, {"t": "الأجهزة", "rows": [["الجهاز", "الزوار"], ["جوال", "٣٣٨"], ["كمبيوتر", "٥٥"], ["جهاز لوحي", "١"]], "p": "الجوال هو المدخل شبه الوحيد للموقع، فالموقع بالنسبة لسيرة بوابة إلى التطبيق أكثر منه مكانًا للقراءة، وزر التحميل على الجوال هو أهم عنصر فيه."}], "concl": ["سيرة موقع يتحرك مع النشر، فزياراته قمم متكررة ترتفع ثم تهبط سريعًا، وظهوره في البحث ما زال محدودًا، وأغلب زواره لا يُعرف مصدرهم.", "جمهوره سعودي أولًا مع انتشار واضح خارج السعودية، ويكاد يدخل كله من الجوال، وزيارته قصيرة. ويوتيوب فرصة قائمة لأنه يعمل فعلًا.", "وأهم ما ينقصنا أننا لا نعرف كم زائرًا انتقل إلى متجر التطبيقات، لأن تتبّع الأزرار غير مفعّل. فلا نعرف هل الزيارة القصيرة تنتهي بتحميل أم بخروج."], "rec": ["تتبّع زر التحميل أولًا. تفعيله لكل من آبل ستور وجوجل بلاي، ليصبح لكل قمة زيارات رقم تحميل مقابل.", "رابط متتبَّع لكل قناة ولكل نشرة. في يوتيوب وتليجرام وواتساب وإنستجرام، ليظهر أي محتوى يصنع القمم.", "توسيع أثر يوتيوب. رابط الموقع في أول سطر من الوصف وفي تعليق مثبت، مع دعوة منطوقة داخل الفيديو.", "إطالة القمم. متابعة كل نشرة ناجحة بمنشورات تذكير وقصص في اليومين التاليين.", "تقوية الظهور في البحث. تحسين عنوان الصفحة ووصفها، وإضافة صفحات خفيفة لموضوعات السيرة الأكثر بحثًا.", "مخاطبة من هم خارج السعودية. التأكد من إتاحة التطبيق في متاجر دولهم، وألا تفترض رسالة الموقع أن الزائر سعودي."]}};
 function siteView(a){
@@ -1187,17 +1179,90 @@ const PD=document.getElementById('t-pd');
 const thumb=(id,w)=>`https://drive.google.com/thumbnail?id=${id}&sz=w${w}`;
 function pdHome(k=0){
   const g=PRO[k];
-  PD.innerHTML=`<div class="card mt"><div class="ct"><h3>خطة الإنتاج</h3></div><p>ما ننتجه من مادتنا، مقسّمًا على دليلين. ترتيب العمل: الخطة، ثم تحليل الجمهور والمنافسين، ثم الاختيار من الأرشيف، ثم الإنتاج، ثم المراجعة والنشر.</p>
-  <p>كل فكرة تمر بثلاثة أسئلة: هل تحقق تفاعلًا مقارنةً بالمنشور الآن؟ هل إنتاجها سهل؟ هل تناسب القالب؟</p></div>
-  <div class="chips">${PRO.map((x,i)=>`<button class="fb ${k===i?'on':''}" data-g="${i}">${x.n}</button>`).join('')}</div>
+  PD.innerHTML=`<div class="chips">${PRO.map((x,i)=>`<button class="fb ${k===i?'on':''}" data-g="${i}">${x.n}</button>`).join('')}</div>
   ${g.g.map(s=>`<h2 class="ph2">${s.k}: ${s.t}</h2><p>${AR(s.v.length)} ${s.v.length===1?'فيديو':'مقاطع'} · ${s.ini}</p><div class="pdg">${s.v.map(([id,t])=>`<figure><button class="pdv" data-v="${id}" aria-label="تشغيل ${t}"><img loading="lazy" src="${thumb(id,400)}" alt=""><i>▶</i></button><figcaption>${t}</figcaption></figure>`).join('')}</div>`).join('')}
   ${g.c.map(c=>`<h2 class="ph2">كاروسيل: ${c.t}</h2><p>${c.ini}</p><div class="pdg">${c.img.map((id,n)=>`<a href="https://drive.google.com/file/d/${id}/view" target="_blank" rel="noopener"><img loading="lazy" src="${thumb(id,600)}" alt="شريحة ${n+1}"></a>`).join('')}</div><div class="card mt"><p style="white-space:pre-line">${c.cap}</p><a href="https://drive.google.com/file/d/${c.pdf}/view" target="_blank" rel="noopener">فتح ملف PDF</a></div>`).join('')}`;
 }
 PD.addEventListener('click',e=>{const t=e.target.closest('button'); if(!t)return;
   if(t.dataset.g!=null)pdHome(+t.dataset.g);
   else if(t.dataset.v)t.outerHTML=`<iframe class="pdv" src="https://drive.google.com/file/d/${t.dataset.v}/preview" allow="autoplay; fullscreen" allowfullscreen></iframe>`;});
-mqHome(); apHome(); renderViews(); pdHome();
+mqHome(); apHome(); pdHome();
 
+</script>
+
+<style>
+#vw{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.93);display:none;direction:ltr}
+#vw.on{display:block}
+#vw .stage{position:absolute;inset:56px 64px 48px;display:flex;align-items:center;justify-content:center}
+#vw .stage img{max-width:100%;max-height:100%;object-fit:contain}
+#vw .stage iframe{border:0;background:#000;border-radius:8px}
+#vw button{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;cursor:pointer;font:inherit;font-size:22px;width:44px;height:44px}
+#vw .x{top:8px;right:12px}
+#vw .fs{top:8px;left:12px;width:auto;padding:0 16px;font-size:14px}
+#vw .prev,#vw .next{top:50%;margin-top:-22px}
+#vw .prev{left:10px}#vw .next{right:10px}
+#vw .cap{position:absolute;bottom:10px;left:0;right:0;text-align:center;color:#fff;font-size:14px;direction:rtl}
+@media(max-width:600px){#vw .stage{inset:56px 4px 100px}#vw .prev,#vw .next{top:auto;bottom:44px}}
+.pdg img,.mq-gal img,img.plimg{cursor:zoom-in}
+</style>
+<script>
+(function(){
+const v=document.createElement('div');v.id='vw';
+v.innerHTML='<div class="stage"></div><button class="x" aria-label="إغلاق">✕</button><button class="fs">ملء الشاشة</button><button class="prev" aria-label="السابق">‹</button><button class="next" aria-label="التالي">›</button><div class="cap"></div>';
+document.body.appendChild(v);
+const q=c=>v.querySelector(c), stage=q('.stage');
+let list=[], i=0;
+const driveId=u=>(u.match(/drive\.google\.com\/(?:thumbnail\?id=|file\/d\/)([\w-]+)/)||[])[1];
+function fit(){
+  const f=stage.querySelector('iframe'); if(!f) return;
+  const r=+f.dataset.r, W=stage.clientWidth, H=stage.clientHeight, w=Math.min(W,H*r);
+  f.style.width=w+'px'; f.style.height=(f.dataset.doc?H:w/r)+'px';
+}
+function show(n){
+  i=(n+list.length)%list.length; const m=list[i];
+  if(m.type==='img') stage.innerHTML='<img src="'+m.src+'" alt="">';
+  else stage.innerHTML='<iframe src="'+m.src+'" data-r="'+m.ratio+'"'+(m.type==='doc'?' data-doc="1"':'')+' allow="autoplay; fullscreen" allowfullscreen></iframe>';
+  fit();
+  q('.prev').hidden=q('.next').hidden=list.length<2;
+  q('.cap').textContent=(m.cap?m.cap+'  ':'')+(list.length>1?(i+1).toLocaleString('ar-EG')+' من '+list.length.toLocaleString('ar-EG'):'');
+}
+function open(items,n){list=items;v.classList.add('on');document.body.style.overflow='hidden';show(n);}
+function close(){if(document.fullscreenElement)document.exitFullscreen();v.classList.remove('on');stage.innerHTML='';document.body.style.overflow='';}
+function imgItem(im){const id=driveId(im.src);return {type:'img',src:id?'https://drive.google.com/thumbnail?id='+id+'&sz=w2000':im.src};}
+function videoItem(b){
+  const t=b.querySelector('img'), r=t&&t.naturalWidth?t.naturalWidth/t.naturalHeight:9/16;
+  return {type:'video',src:'https://drive.google.com/file/d/'+b.dataset.v+'/preview',ratio:r,cap:b.getAttribute('aria-label').replace(/^تشغيل /,'')};
+}
+/* capture: يسبق معالجات الأقسام */
+document.addEventListener('click',e=>{
+  if(v.contains(e.target)) return;
+  let el, items, n;
+  if(el=e.target.closest('button[data-v]')){
+    const all=[...el.closest('.pdg').querySelectorAll('button[data-v]')];items=all.map(videoItem);n=all.indexOf(el);
+  }else if(el=e.target.closest('a[href*="drive.google.com/file/d/"]')){
+    const im=el.querySelector('img');
+    if(im){const all=[...el.closest('.pdg').querySelectorAll('a img')];items=all.map(imgItem);n=all.indexOf(im);}
+    else{items=[{type:'doc',src:'https://drive.google.com/file/d/'+driveId(el.href)+'/preview',ratio:1}];n=0;}
+  }else if(el=e.target.closest('.mq-gal img, img.plimg')){
+    const all=el.classList.contains('plimg')?[...el.parentNode.querySelectorAll('img.plimg')]:[...el.closest('.mq-gal').querySelectorAll('img')];
+    items=all.map(imgItem);n=all.indexOf(el);
+  }else return;
+  e.preventDefault();e.stopPropagation();open(items,n);
+},true);
+q('.x').onclick=close;
+q('.next').onclick=()=>show(i+1);
+q('.prev').onclick=()=>show(i-1);
+q('.fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():v.requestFullscreen&&v.requestFullscreen();};
+v.addEventListener('click',e=>{if(e.target===v||e.target===stage)close();});
+document.addEventListener('keydown',e=>{
+  if(!v.classList.contains('on'))return;
+  if(e.key==='Escape')close();else if(e.key==='ArrowRight')show(i+1);else if(e.key==='ArrowLeft')show(i-1);
+});
+let x0=null;
+v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
+v.addEventListener('touchend',e=>{if(x0===null||list.length<2)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)show(i+(d<0?1:-1));},{passive:true});
+window.addEventListener('resize',fit);
+})();
 </script>
 </body>
 </html>
