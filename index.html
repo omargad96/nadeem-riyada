@@ -1152,8 +1152,8 @@ function apHome(k=0){
   if(k===1||k===2){AP.innerHTML=chips+siteView(k);return;}
   if(k){AP.innerHTML=chips+'<div class="card big">يضاف في التحديث القادم</div>';return;}
   AP.innerHTML=chips+`<p>${APD.intro.join('<br>')}</p>
-  <div class="card mt"><div class="ct"><h3>المقترحات</h3></div><ol>${li(APD.rec)}</ol></div>
   <div class="card mt"><div class="ct"><h3>أبرز المشكلات</h3></div>${APD.prob.map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>
+  <div class="card mt"><div class="ct"><h3>المقترحات</h3></div><ol>${li(APD.rec)}</ol></div>
   <h2 class="ph2">أبرز الأرقام</h2><div class="kp">${APD.nums.map(r=>`<div class="card">${r[0]}<strong>${r[1]}</strong><small>${r[3]}${r[2]!=='—'?' · '+r[2].replace(/\\/g,''):''}</small></div>`).join('')}</div>
   <h2 class="ph2">التفاصيل</h2><div class="pg">${APD.secs.map((x,i)=>card(`data-s="${i}"`,x.t)).join('')}</div>`;
 }
@@ -1183,8 +1183,8 @@ function siteView(k){
   const a=siteData(k), kp=a.secs[0].rows.slice(1);
   const top=a.secs.slice(1).map((x,i)=>{const r=x.rows[1];return [['أكبر مصدر','أكثر صفحة زيارة','أول دولة','أكثر جهاز'][i]+': '+r[0],r[1],x.rows[0][1]];});
   return `<p>${a.title}<br>${a.per}</p>
-  <div class="card mt"><div class="ct"><h3>المقترحات</h3></div><ol>${li(a.rec)}</ol></div>
   <div class="card mt"><div class="ct"><h3>أبرز المشكلات</h3></div>${SITE_PROB[k].map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>
+  <div class="card mt"><div class="ct"><h3>المقترحات</h3></div><ol>${li(a.rec)}</ol></div>
   <h2 class="ph2">أبرز الأرقام</h2><div class="kp">${kp.map(r=>`<div class="card">${r[0]}<strong>${r[1]}</strong><small>آخر ٣٠ يومًا</small></div>`).join('')}${top.map(r=>`<div class="card">${r[0]}<strong>${r[1]}</strong><small>${r[2]}</small></div>`).join('')}</div>
   <h2 class="ph2">التفاصيل</h2><div class="pg">${card(`data-site="${k}" data-x="c"`,'الاستنتاج الكامل')}${a.secs.map((x,i)=>card(`data-site="${k}" data-x="${i}"`,x.t)).join('')}</div>`;
 }
