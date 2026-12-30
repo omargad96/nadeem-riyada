@@ -1174,11 +1174,10 @@ function apHome(k=0){
     ['صفحات الجلسة','٣٣','في المتوسط'],['الكتب المكتملة','كتابان','لكل مستخدم تقريبًا في ٣٠ يومًا']];
   const weeks=[['٢٣ نوفمبر','٤٬٦٢٣',4623],['٣٠ نوفمبر','٤٬٩٨٤',4984],['٧ ديسمبر','٥٬٠١٢',5012],['١٤ ديسمبر','٤٬٩٦٧',4967]];
   AP.innerHTML=chips+`<p>${APD.intro.join('<br>')}</p>
-  ${summ('القراءة نشطة: حوالي ٥ آلاف قارئ في الأسبوع. والمشكلة أن كثيرين يتوقفون مبكرًا.')}
-  <h2 class="ph2">أبرز الأرقام</h2><div class="kp">${nums.map(r=>`<div class="card">${r[0]}<strong>${r[1]}</strong><small>${r[2]}</small></div>`).join('')}</div>
-  <div class="grid g2">${chart('القراء كل أسبوع',hb(weeks))}${chart('جلسات القراءة في آخر ٧ أيام',hb([['بدأوا جلسة','٤٬٥٥١',4551],['أكملوا ٥ دقائق','٣٬٨٧٣',3873]]))}</div>
   ${probCard(APD.prob)}
   <div class="grid g2 mt">${chart('أيام القراءة المتتالية',hb([['يوم واحد','٢٬٧٠٥',2705],['٥ أيام','٩٨٠',980],['٣٠ يومًا','٢٩٤',294]]))}${chart('العودة في اليوم السابع (من كل ١٠٠)',hb([['معه شارة','٦٩',69],['بدون شارة','٤١',41]],100))}</div>
+  <h2 class="ph2">أبرز الأرقام</h2><div class="kp">${nums.map(r=>`<div class="card">${r[0]}<strong>${r[1]}</strong><small>${r[2]}</small></div>`).join('')}</div>
+  <div class="grid g2">${chart('القراء كل أسبوع',hb(weeks))}${chart('جلسات القراءة في آخر ٧ أيام',hb([['بدأوا جلسة','٤٬٥٥١',4551],['أكملوا ٥ دقائق','٣٬٨٧٣',3873]]))}</div>
   <h2 class="ph2">التفاصيل</h2><div class="pg">${APD.secs.map((x,i)=>i?card(`data-s="${i}"`,x.t):'').join('')}</div>
   ${recCard(APD.rec)}`;
 }
@@ -1202,7 +1201,6 @@ const SITE_PROB={1:['لا نعرف كم زائرًا حمّل التطبيق، �
  'الزيارات ترتفع يومًا ثم تنزل سريعًا، فأثر النشر لا يستمر.']};
 /* رسوم أفقية بسيطة */
 const hb=(rows,max)=>`<div class="hb">${rows.map(([l,v,n])=>`<div><span>${l}</span><i><b style="width:${Math.max(2,n/(max||Math.max(...rows.map(r=>r[2])))*100)}%"></b></i><em>${v}</em></div>`).join('')}</div>`;
-const summ=t=>`<div class="card mt sum"><div class="ct"><h3>الخلاصة</h3></div><p>${t}</p></div>`;
 const probCard=a=>`<h2 class="ph2">أبرز المشكلات</h2><div class="card">${a.map(t=>`<div class="sl"><i class="bad">!</i>${t}</div>`).join('')}</div>`;
 const recCard=a=>`<h2 class="ph2">المقترحات</h2><div class="card"><ol>${li(a)}</ol></div>`;
 const chart=(t,body)=>`<div class="card"><div class="ct"><h3>${t}</h3></div>${body}</div>`;
@@ -1217,10 +1215,9 @@ function siteView(k){
     ['معدل الارتداد',bounce+' من ١٠٠','شاهدوا صفحة واحدة ثم خرجوا'],['متوسط الزيارة',v['متوسط الزيارة'],'الوقت الذي يقضيه الزائر في الموقع'],
     ['أعلى يوم',v['أعلى يوم في المشاهدات'],'مشاهدة للصفحات في يوم واحد']];
   return `<p>${a.title}<br>${a.per}</p>
-  ${summ(k===1?'يصل الناس إلى مراية من بحث جوجل أكثر مما يصلون من قنواتنا، ولا نعرف كم منهم حمّل التطبيق.':'الزيارة قصيرة، وأغلب الزوار لا نعرف من أين جاؤوا، ولا كم منهم حمّل التطبيق.')}
+  ${probCard(SITE_PROB[k])}
   <h2 class="ph2">أبرز الأرقام</h2><div class="kp">${nums.map(r=>`<div class="card">${r[0]}<strong>${r[1]}</strong><small>${r[2]}</small></div>`).join('')}</div>
   <div class="grid g2">${chart('من أين جاء الزوار',hb(src))}${chart('دول زوار الموقع',hb(geo))}</div>
-  ${probCard(SITE_PROB[k])}
   <h2 class="ph2">التفاصيل</h2><div class="pg">${card(`data-site="${k}" data-x="c"`,'الاستنتاج الكامل')}${a.secs.map((x,i)=>card(`data-site="${k}" data-x="${i}"`,x.t)).join('')}</div>
   ${recCard(a.rec)}`;
 }
