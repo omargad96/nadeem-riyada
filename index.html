@@ -331,7 +331,8 @@ table.pdt{min-width:0}
     </div>
   </div>
   <nav class="tabs" role="tablist">
-    <button role="tab" data-t="ov" aria-selected="true">النظرة المجمّعة</button>
+    <button role="tab" data-t="sh" aria-selected="true">العرض</button>
+    <button role="tab" data-t="ov" aria-selected="false">النظرة المجمّعة</button>
     <button role="tab" data-t="pr" aria-selected="false">المنتجات<span class="c n">22</span></button>
     <button role="tab" data-t="st" aria-selected="false">المواقع<span class="c n">3</span></button>
     <button role="tab" data-t="sa" aria-selected="false">متجر سلة</button>
@@ -344,7 +345,8 @@ table.pdt{min-width:0}
 </div></header>
 
 <main class="wrap">
-  <section class="tab on" id="t-ov"></section>
+  <section class="tab on" id="t-sh"></section>
+  <section class="tab" id="t-ov"></section>
   <section class="tab" id="t-pr"></section>
   <section class="tab" id="t-st"></section>  <section class="tab" id="t-sa"></section>
   <section class="tab" id="t-nl"></section>
@@ -1323,6 +1325,153 @@ let x0=null;
 v.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 v.addEventListener('touchend',e=>{if(x0===null||list.length<2)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)show(i+(d<0?1:-1));},{passive:true});
 window.addEventListener('resize',fit);
+})();
+</script>
+<style>
+#t-sh{padding-bottom:8px}
+.dk{position:relative;background:var(--bg);display:flex;flex-direction:column;gap:12px;min-height:calc(100vh - 190px)}
+.dk:fullscreen{padding:24px clamp(16px,4vw,64px);overflow:auto;min-height:100vh}
+.dk .stage{flex:1;background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:clamp(18px,3.4vw,44px);animation:dkin .35s ease}
+@keyframes dkin{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.dk .stage{animation:none}}
+.dk h1{font-size:clamp(28px,4.6vw,54px);margin:0 0 6px;line-height:1.4}.dk h2{font-size:clamp(22px,2.8vw,34px);margin:0 0 4px}.dk h3{font-size:18px;margin:18px 0 8px}
+.dk .sub{color:var(--muted);font-size:clamp(14px,1.4vw,18px);margin:0 0 18px}
+.dk button{font:inherit;cursor:pointer}
+.dk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.dk-bar .nv{min-height:44px;padding:8px 20px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700}
+.dk-bar .nv.pri{background:var(--brand);border-color:var(--brand);color:#fff}.dk-bar .nv:disabled{opacity:.4;cursor:default}
+.dk-dots{flex:1;display:flex;justify-content:center;gap:6px;flex-wrap:wrap}
+.dk-dots button{width:12px;height:12px;padding:0;border-radius:99px;border:0;background:var(--line)}.dk-dots button.on{width:30px;background:var(--brand)}
+.gl3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.gl3 button{text-align:start;border:0;border-radius:20px;padding:26px;color:#fff;background:var(--c);min-height:170px;transition:transform .2s}.gl3 button:hover{transform:translateY(-6px)}
+.gl3 b{display:block;font-size:clamp(20px,2.2vw,28px);margin-bottom:8px}.gl3 small{display:block;font-size:15px;opacity:.92}
+.kn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:14px 0}
+.kn div{border:1px solid var(--line);border-radius:16px;padding:14px 16px;border-top:5px solid var(--c,var(--brand))}.kn b{display:block;font-size:clamp(26px,3vw,40px);line-height:1.3}.kn span{color:var(--muted);font-size:14px}
+.tg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin:8px 0 14px}
+.tg button{border:0;background:none;color:var(--ink);padding:8px 18px;border-radius:9px;min-height:40px}.tg button[aria-pressed=true]{background:var(--brand);color:#fff;font-weight:700}
+.cloud{display:flex;flex-wrap:wrap;gap:8px;align-items:center;align-content:flex-start}.cp{display:inline-block;padding:7px 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px;white-space:nowrap}
+.cp.big{font-size:19px;font-weight:700}.cp.mid{font-size:16px}
+.ums{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.um{border:2px solid var(--c);border-radius:16px;padding:12px}.um>b{display:block;color:var(--c);margin-bottom:8px;font-size:17px}.um .cp{border-color:var(--c)}
+.dn{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.dn>div{border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.dn h3{margin:0 0 8px}.dn ul{list-style:none;margin:0;padding:0}.dn li{padding:5px 0;display:flex;gap:10px}.dn li::before{content:"✓";color:var(--brand);font-weight:700}.dn .rm li::before{content:"○";color:#d97706}
+.go{margin:14px 0 0 8px;min-height:44px;padding:9px 20px;border-radius:12px;border:1.5px solid var(--brand);background:none;color:var(--brand);font-weight:700}.go:hover{background:var(--brand);color:#fff}
+.stk{display:flex;height:46px;border-radius:12px;overflow:hidden;background:var(--line)}.stk i{display:block;transition:width .5s}
+.lg{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px;font-size:14px}.lg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-inline-end:6px}
+.cols{display:flex;align-items:flex-end;gap:10px;height:190px;margin-top:8px}.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;min-width:0}
+.cols i{display:block;width:100%;border-radius:8px 8px 0 0;background:var(--c,var(--brand))}.cols b{font-size:14px}.cols span{font-size:12px;color:var(--muted);white-space:nowrap}
+.two2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:28px}
+.rt button{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--ink);padding:5px 0;text-align:start}
+.rt i{display:block;height:16px;border-radius:99px;background:var(--line);overflow:hidden}.rt u{display:block;height:100%;background:var(--brand);border-radius:99px}.rt button.on{font-weight:700}.rtx{min-height:26px;color:var(--brand);font-weight:700}
+.pie{width:180px;height:180px;border-radius:50%;margin:0 auto;background:conic-gradient(#dc2626 0 84%,var(--line) 84% 100%);display:grid;place-items:center}.pie b{width:124px;height:124px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-size:36px}
+.apc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.apc button,.pu button{text-align:start;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;background:var(--card);color:var(--ink);padding:18px;transition:transform .2s}.apc button:hover,.pu button:hover{transform:translateY(-5px)}
+.apc b{display:block;font-size:20px}.apc strong{display:block;font-size:34px;color:var(--c);line-height:1.6}.apc p{margin:6px 0 0;font-size:14px}
+.pu{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}.pu strong{display:block;font-size:34px;color:var(--c)}
+.thm{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}.thm button{border:0;background:none;color:var(--ink);padding:0;text-align:start}
+.thm span{display:block;aspect-ratio:9/13;border-radius:14px;background:linear-gradient(160deg,var(--brand),#2563eb) center/cover;position:relative}.thm span::after{content:"▶";position:absolute;inset:auto 10px 10px auto;background:rgba(0,0,0,.55);color:#fff;border-radius:99px;width:34px;height:34px;display:grid;place-items:center}
+.thm img{width:100%;height:100%;object-fit:cover;border-radius:14px}.thm small{display:block;margin-top:6px}
+.tgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tgs div{border:1px solid var(--line);border-radius:16px;padding:14px}.tgs span{color:var(--muted);font-size:14px}.tgs p{margin:6px 0 0;font-size:24px;font-weight:700}.tgs em{font-style:normal;color:var(--brand)}
+.vt{display:flex;gap:10px;flex-wrap:wrap}.vt button{min-height:54px;padding:10px 22px;border-radius:14px;border:2px solid var(--brand);background:none;color:var(--ink);font-weight:700}.vt b{display:inline-block;margin-inline-start:10px;background:var(--brand);color:#fff;border-radius:99px;min-width:28px}
+#dk-back{position:fixed;inset-inline-start:16px;bottom:16px;z-index:60;min-height:46px;padding:10px 20px;border-radius:99px;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.25);cursor:pointer}
+@media(max-width:760px){.gl3,.apc,.dn,.two2{grid-template-columns:minmax(0,1fr)}.rt button{grid-template-columns:96px minmax(0,1fr) 36px}.cols{gap:4px}.cols span{font-size:9px}.gl3 button{min-height:0}}
+</style>
+<button id="dk-back" hidden>→ رجوع للعرض</button>
+<script>
+(()=>{
+const R=document.getElementById('t-sh'), A=n=>Number(n).toLocaleString('ar-EG'), C=['#0f766e','#2563eb','#d97706'];
+let k=0, after=true, ch=1, votes=[0,0,0];
+const nav=t=>document.querySelector('nav.tabs button[data-t="'+t+'"]');
+const go=(label,t,x='')=>`<button class="go" data-go="${t}" data-x="${x}">${label} ←</button>`;
+const done=(a,b)=>`<div class="dn"><div><h3>ما تم</h3><ul>${a.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="rm"><h3>المتبقي</h3><ul>${b.map(t=>`<li>${t}</li>`).join('')}</ul></div></div>`;
+const cp=o=>`<span class="cp ${o.tot>80000?'big':o.tot>20000?'mid':''}" data-id="${o.id}">${o.n}</span>`;
+const total=()=>INITS.reduce((s,o)=>s+o.tot,0);
+const nProps=()=>ROWS.reduce((s,r)=>s+r.l.length,0);
+const CH=[['منصت',[0,0,0,617]],['المحصّل',[119,249,0,0]],['نمير',[55,65,3,0]],['نديم',[49,569,29,0]]];
+const RT=[['التراث التيمي',3.4,67,'٩٠ يومًا'],['منصت',2.7,679,'آخر ٩٠ يومًا'],['سيرة',2.6,56,'٣٠ يومًا'],['تطبيق نديم',2.5,22339,'٣ سبتمبر إلى ١٨ ديسمبر'],['المحصّل',2.1,275,'٩٠ يومًا'],['نديم',2.0,1276,'٦ سبتمبر إلى ٥ ديسمبر'],['إرث',1.6,110,'٩٠ يومًا'],['قراء الجرد',1.3,83,'٩٠ يومًا']];
+const d1=x=>x.toFixed(1).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]).replace('.','٫');
+
+const S=[
+()=>`<h1>ما تم تنفيذه</h1><p class="sub">الريادة الاجتماعية · ديسمبر ٢٠٢٦ · الأهداف والمهام والمخرجات</p>
+<div class="gl3">${[['دمج الحسابات','تحليل الحسابات',1],['تنظيم الأرشيف','حصر الأرشيف وتصنيفه',2],['زيادة التفاعل والمبيعات','من التحليل والأرشيف إلى محتوى',3]].map((g,i)=>`<button style="--c:${C[i]}" data-s="${g[2]}"><b>${g[0]}</b><small>المهمة: ${g[1]}</small><small>اضغط للتفاصيل ←</small></button>`).join('')}</div>`,
+
+()=>{const g=UMB_CUR.map(u=>({u,m:INITS.filter(o=>o.u===u.k).sort((a,b)=>b.tot-a.tot)}));
+return `<h2>دمج الحسابات</h2><p class="sub">${A(INITS.length)} مبادرة على ٦١ حسابًا، و${A(total())} متابعًا على كل المنصات.</p>
+<div class="tg"><button data-af="0" aria-pressed="${!after}">قبل الدمج</button><button data-af="1" aria-pressed="${after}">بعد الدمج</button></div>
+${after?`<div class="ums">${g.map(x=>`<div class="um" style="--c:${x.u.c}"><b>${x.u.n.replace('مظلة ','')}</b><div class="cloud">${x.m.map(cp).join('')}</div></div>`).join('')}</div>`:`<div class="cloud">${[...INITS].sort((a,b)=>b.tot-a.tot).map(cp).join('')}</div>`}
+${done(['تحليل كل مبادرة على منصاتها','قرار لكل مبادرة: تبقى، أو تنضم، أو تُغلق','اعتماد خطة الدمج'],['تنفيذ الانتقال: إعلان، ثم منشورات تعريفية','سؤال فريق تطبيق نديم عن قناة مجلس نديم','حسم وضع أرجوحة'])}
+${go('خطة الدمج كاملة','mg')}${go('المنتجات وتحليلها','pr')}`},
+
+()=>{const v=CH[ch][1], t=v.reduce((a,b)=>a+b,0), col=['#0f766e','#d97706','#dc2626','#94a3b8'], nm=['عام','غير مدرج','خاص','غير مسجل'];
+return `<h2>تنظيم الأرشيف</h2><p class="sub">٨٨٣ فيديو من ١٬٧٥٥ غير مدرجة: لا تظهر في البحث ولا في صفحة القناة.</p>
+<div class="kn"><div style="--c:#2563eb"><b>١٬٧٥٥</b><span>فيديو على ٤ قنوات</span></div><div style="--c:#2563eb"><b>٢٬١٦٦</b><span>ساعة مسجلة</span></div><div style="--c:#2563eb"><b>٢٣٨</b><span>رسالة من ٢٤ برنامجًا</span></div><div style="--c:#2563eb"><b>٣</b><span>نشرات</span></div></div>
+<h3>من يستطيع مشاهدة الفيديوهات؟ اختر القناة</h3><div class="tg">${CH.map((c,i)=>`<button data-ch="${i}" aria-pressed="${i===ch}">${c[0]}</button>`).join('')}</div>
+<div class="stk">${v.map((n,i)=>`<i style="width:${n/t*100}%;background:${col[i]}"></i>`).join('')}</div><div class="lg">${v.map((n,i)=>n?`<span><i style="background:${col[i]}"></i>${nm[i]} ${A(n)}</span>`:'').join('')}</div>
+${done(['كل الفيديوهات والنشرات والرسائل في لوحة واحدة','تصنيف فيديوهات منصت والمحصّل ونمير حسب الموضوع','بحث باسم الفيديو والقناة والمحاضر'],['تصنيف ٦٤٧ فيديو في قناة نديم','فرز غير المدرج: ما يُنشر وما يبقى للمشتركين','موافقة المحاضرين قبل النشر'])}
+<a class="go" style="display:inline-flex;align-items:center;text-decoration:none" href="https://omargad96.github.io/nadeem-archive/" target="_blank" rel="noopener">لوحة الأرشيف ←</a>`},
+
+()=>`<h2>التفاعل</h2><p class="sub">تفاعل نديم على إنستجرام يتراجع، وهذا ما نعمل على عكسه.</p>
+<div class="two2"><div><h3>تفاعلات نديم في ٣ شهور</h3><div class="cols" style="--c:#d97706">${[[421,'سبتمبر'],[328,'أكتوبر'],[156,'نوفمبر']].map(m=>`<div><b>${A(m[0])}</b><i style="height:${m[0]/421*75}%"></i><span>${m[1]}</span></div>`).join('')}</div></div>
+<div><h3>تفاعل كل حساب من ١٠٠ مشاهدة</h3><div class="rt">${RT.map((r,i)=>`<button data-rt="${i}"><span>${r[0]}</span><i><u style="width:${r[1]/3.4*100}%"></u></i><b>${d1(r[1])}</b></button>`).join('')}</div><p class="rtx" id="rtx">اضغط على أي حساب</p></div></div>
+${go('تحليل تطبيق نديم والتطبيقات','ap')}`,
+
+()=>`<h2>المبيعات</h2><p class="sub">المبيعات موجودة، لكن لا نعرف من أين تأتي.</p>
+<div class="kn"><div style="--c:#d97706"><b>١٦٢٬٣٩٥</b><span>ريال صافي مبيعات ٢٠٢٦</span></div><div style="--c:#d97706"><b>١٬٣٢٨</b><span>طلبًا</span></div><div style="--c:#d97706"><b>٣٬٦٤٤</b><span>عميلًا سابقًا لم يشترِ منذ مدة</span></div></div>
+<div class="two2"><div style="text-align:center"><div class="pie"><b>٨٤٪</b></div><p>من الطلبات بلا مصدر معروف</p></div>
+<div><h3>المبيعات كل شهر بآلاف الريالات (ديسمبر غير مكتمل)</h3><div class="cols" style="--c:#d97706">${[25,3,2,16,10,25,25,10,11,25,7,4].map((v,i)=>`<div><b>${A(v)}</b><i style="height:${v/25*70}%"></i><span>${['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'][i]}</span></div>`).join('')}</div></div></div>
+${go('متجر سلة','sa')}`,
+
+()=>`<h2>التطبيقات</h2><p class="sub">حللنا التطبيق والموقعين. اضغط على أي واحد.</p><div class="apc">
+${[['تطبيق نديم','#0f766e','٥ آلاف','قارئ في الأسبوع. وأغلبهم يتوقف مبكرًا: ٢٬٧٠٥ قرأوا يومًا، و٢٩٤ وصلوا إلى ٣٠.',0],['مرايا','#2563eb','٧٥٧','زائرًا للموقع في شهر، ولا نعرف كم منهم حمّل التطبيق.',1],['سيرة','#d97706','٤٣ ثانية','متوسط الزيارة لموقع سيرة، من ٣٩٤ زائرًا.',2]].map(a=>`<button style="--c:${a[1]}" data-go="ap" data-x="${a[4]}"><b>${a[0]}</b><strong>${a[2]}</strong><p>${a[3]}</p><p>المشكلات والمقترحات ←</p></button>`).join('')}</div>`,
+
+()=>`<h2>المقترحات</h2><p class="sub">${A(nProps())} مقترحًا مع نظام متابعة. اضغط على المظلة لترى أبرزها.</p><div class="pu">${UM.map(u=>{const n=ROWS.filter(r=>r.u===u.k).reduce((s,r)=>s+r.l.length,0);return `<button style="--c:${u.c}" data-go="mq" data-x="${u.k}"><b>${u.n}</b><strong>${A(n)}</strong><span>مقترحًا ←</span></button>`}).join('')}</div>
+${go('كل المقترحات','mq')}`,
+
+()=>{const v=PRO.flatMap(p=>p.g).filter(s=>s.v&&s.v.length).slice(0,7);
+return `<h2>الإنتاج</h2><p class="sub">مواد من الأرشيف تحولت إلى ريلز وأنيميشن وسبورة.</p><div class="thm">${v.map(s=>`<button data-go="pd" data-x=""><span><img loading="lazy" src="${thumb(s.v[0][0],400)}" alt="" onerror="this.remove()"></span><small><b>${s.t}</b><br>${s.k}</small></button>`).join('')}</div>${go('خطة الإنتاج كاملة','pd')}`},
+
+()=>`<h2>أين نحن، وإلى أين نريد أن نصل؟</h2><p class="sub">مستهدفات ٢٠٢٧ مقترحة للنقاش، ولم تُعتمد بعد.</p><div class="tgs">
+${[['المبيعات بالريال','١٦٢٬٣٩٥','٢٠٠٬٠٠٠'],['طلبات بلا مصدر معروف','٨٤٪','أقل من ٤٠٪'],['غير المتابعين: نديم إنستجرام','٤٪','١٥٪'],['معدل تفاعل نديم إنستجرام','١٫٧٪','٣٪'],['إتمام رحلة قراء الجرد','٥٤ من ٣٣٣','ربع المشاركين'],['قراء التطبيق أسبوعيًا','٤٬٩٧٠','٦٬٥٠٠']].map(t=>`<div><span>${t[0]}</span><p>${t[1]} ← <em>${t[2]}</em></p></div>`).join('')}</div>`,
+
+()=>`<h2>المطلوب من الإدارة</h2><p class="sub">ثلاثة قرارات، ثم نقاش.</p><div class="kn"><div style="--c:#0f766e"><b style="font-size:22px">نشر الأرشيف</b><span>ما الذي يُفتح للجمهور، وما الذي يبقى للمشتركين، ومن يوافق؟</span></div><div style="--c:#2563eb"><b style="font-size:22px">أهداف ٢٠٢٧</b><span>وأولها هدف المبيعات.</span></div><div style="--c:#d97706"><b style="font-size:22px">أرجوحة</b><span>هل يستمر التطبيق وحسابه؟</span></div></div>
+<h3>سؤال للنقاش: بأي هدف نبدأ في يناير؟</h3><div class="vt">${['دمج الحسابات','تنظيم الأرشيف','التفاعل والمبيعات'].map((t,i)=>`<button data-vt="${i}">${t}<b>${A(votes[i])}</b></button>`).join('')}</div>`
+];
+
+function draw(anim=true){
+  R.innerHTML=`<div class="dk" id="dk"><div class="stage" style="${anim?'':'animation:none'}">${S[k]()}</div>
+  <div class="dk-bar"><button class="nv" data-nv="-1" ${k?'':'disabled'}>→ السابق</button><div class="dk-dots">${S.map((_,i)=>`<button data-s="${i}" class="${i===k?'on':''}" aria-label="شاشة ${i+1}"></button>`).join('')}</div><button class="nv" data-fs="1">⛶ ملء الشاشة</button><button class="nv pri" data-nv="1" ${k<S.length-1?'':'disabled'}>التالي ←</button></div></div>`;
+}
+/* نحافظ على عنصر العرض حتى لا يخرج من ملء الشاشة */
+function show(anim=true){
+  const old=R.querySelector('#dk');
+  if(!old){draw(anim);return;}
+  const stage=old.querySelector('.stage');
+  stage.style.animation='none'; stage.innerHTML=S[k](); if(anim){void stage.offsetWidth; stage.style.animation='';}
+  old.querySelector('[data-nv="-1"]').disabled=!k; old.querySelector('[data-nv="1"]').disabled=k===S.length-1;
+  old.querySelectorAll('.dk-dots button').forEach((b,i)=>b.classList.toggle('on',i===k));
+}
+const move=d=>{const n=Math.min(S.length-1,Math.max(0,k+d)); if(n!==k){k=n;show();window.scrollTo(0,0);}};
+const back=document.getElementById('dk-back');
+R.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return; const d=t.dataset;
+  if(d.nv){move(+d.nv);return;}
+  if(d.s!=null){k=+d.s;show();window.scrollTo(0,0);return;}
+  if(d.fs){const el=R.querySelector('#dk'); document.fullscreenElement?document.exitFullscreen():el.requestFullscreen&&el.requestFullscreen();return;}
+  if(d.af!=null){const pos={};R.querySelectorAll('.cp').forEach(c=>pos[c.dataset.id]=c.getBoundingClientRect());after=d.af==='1';show(false);
+    if(!matchMedia('(prefers-reduced-motion:reduce)').matches)R.querySelectorAll('.cp').forEach(c=>{const a=pos[c.dataset.id],b=c.getBoundingClientRect();if(a&&c.animate)c.animate([{transform:`translate(${a.left-b.left}px,${a.top-b.top}px)`},{transform:'none'}],{duration:700,easing:'ease'})});return;}
+  if(d.ch!=null){ch=+d.ch;show(false);return;}
+  if(d.rt!=null){const r=RT[+d.rt];R.querySelectorAll('.rt button').forEach((b,i)=>b.classList.toggle('on',i===+d.rt));R.querySelector('#rtx').textContent=r[0]+': '+A(r[2])+' تفاعلًا ('+r[3]+')';return;}
+  if(d.vt!=null){votes[+d.vt]++;show(false);return;}
+  if(d.go){ if(document.fullscreenElement)document.exitFullscreen(); nav(d.go).click(); back.hidden=false; window.scrollTo(0,0);
+    if(d.go==='ap'&&d.x!==''){document.querySelector('#t-ap [data-app="'+d.x+'"]')?.click();}
+    if(d.go==='mq'&&d.x){document.querySelector('#t-mq [data-u="'+d.x+'"]')?.click();} }
+});
+back.onclick=()=>{nav('sh').click();back.hidden=true;window.scrollTo(0,0);};
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.t==='sh')back.hidden=true;}));
+document.addEventListener('keydown',e=>{ if(!R.classList.contains('on')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.key==='ArrowLeft'||e.key==='PageDown'){e.preventDefault();move(1)} else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();move(-1)} });
+let x0=null,y0=0; R.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+R.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx>0?1:-1)},{passive:true});
+draw();
 })();
 </script>
 </body>
